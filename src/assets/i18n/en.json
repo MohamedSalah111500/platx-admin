@@ -1421,7 +1421,8 @@
         "RESET_PASSWORD": "Reset password",
         "DEACTIVATE": "Deactivate",
         "ACTIVATE": "Activate",
-        "PAGES": "Page permissions"
+        "PAGES": "Page permissions",
+        "DELETE": "Delete"
       },
       "TOAST": {
         "CREATED": "Agent account created",
@@ -1429,8 +1430,10 @@
         "ACTIVATED": "Agent activated",
         "DEACTIVATED": "Agent deactivated",
         "PASSWORD_RESET": "Password reset",
-        "PAGES_UPDATED": "Page permissions updated"
+        "PAGES_UPDATED": "Page permissions updated",
+        "DELETED": "Member deleted"
       },
+      "CONFIRM_DELETE": "Delete {{name}} permanently? Their account is removed, they receive no more emails, and their leads become unassigned.",
       "ROLE_SUPERVISOR": "Supervisor",
       "ROLE_AGENT_HINT": "Sees and follows up only the leads assigned to them.",
       "ROLE_SUPERVISOR_HINT": "Sees the whole team's leads, appointments and reports and assigns leads — without managing staff accounts.",

@@ -110,6 +110,10 @@ export class CrmService {
     return this.http.put<IGeneralSuccessMessageResponse>(CRM_URLS.AGENT(id), payload);
   }
 
+  deleteAgent(id: string): Observable<IGeneralSuccessMessageResponse> {
+    return this.http.delete<IGeneralSuccessMessageResponse>(CRM_URLS.AGENT(id));
+  }
+
   getTeamReport(range: CrmReportRange): Observable<CrmTeamReport> {
     return this.http.get<CrmTeamReport>(CRM_URLS.REPORT_TEAM, {
       params: rangeParams(range),

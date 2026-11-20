@@ -102,6 +102,11 @@
                         {{ (a.isActive ? 'CRM.AGENTS.ACTIONS.DEACTIVATE' : 'CRM.AGENTS.ACTIONS.ACTIVATE') | translate }}
                       </a>
                     </li>
+                    <li>
+                      <a href="javascript:void(0);" class="dropdown-item text-danger" (click)="askDelete(a)">
+                        <i class="mdi mdi-trash-can-outline me-2"></i> {{ 'CRM.AGENTS.ACTIONS.DELETE' | translate }}
+                      </a>
+                    </li>
                   </ul>
                 </div>
               </td>
@@ -287,4 +292,11 @@
       </form>
     </div>
   </div>
+</div>
+
+<div bsModal #removeModal="bs-modal" class="modal fade" tabindex="-1" aria-hidden="true">
+  <platx-confirm-model
+    [title]="'CRM.AGENTS.CONFIRM_DELETE' | translate: { name: ((deleteTarget?.firstName || '') + ' ' + (deleteTarget?.lastName || '')) }"
+    [busy]="deleting"
+    (confirm)="confirmDelete()" (cancel)="removeModal.hide()" />
 </div>

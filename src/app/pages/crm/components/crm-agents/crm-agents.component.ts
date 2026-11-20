@@ -38,6 +38,10 @@ export class CrmAgentsComponent implements OnInit {
   @ViewChild("editModal") editModal?: ModalDirective;
   @ViewChild("resetModal") resetModal?: ModalDirective;
   @ViewChild("pagesModal") pagesModal?: ModalDirective;
+  @ViewChild("removeModal") removeModal?: ModalDirective;
+
+  deleteTarget: CrmAgent | null = null;
+  deleting = false;
 
   constructor(
     private crm: CrmService,
@@ -130,6 +134,26 @@ export class CrmAgentsComponent implements OnInit {
         );
         this.load();
       });
+  }
+
+  askDelete(agent: CrmAgent) {
+    this.deleteTarget = agent;
+    this.removeModal?.show();
+  }
+
+  confirmDelete() {
+    if (!this.deleteTarget) return;
+    this.deleting = true;
+    this.crm.deleteAgent(this.deleteTarget.id).subscribe({
+      next: () => {
+        this.deleting = false;
+        this.removeModal?.hide();
+        this.deleteTarget = null;
+        this.toastr.success(this.t("CRM.AGENTS.TOAST.DELETED"), this.crmTitle());
+        this.load();
+      },
+      error: () => (this.deleting = false),
+    });
   }
 
   openPages(agent: CrmAgent) {
