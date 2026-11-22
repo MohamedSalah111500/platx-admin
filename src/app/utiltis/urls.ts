@@ -118,6 +118,8 @@ export const SUBSCRIPTION_LIMITS_URLS = {
 
 export const ONLINE_PAYMENTS_ADMIN_URLS = {
   SETTINGS: (tenantId: string) => `${environment.apiURL}api/payments/online/admin/tenants/${tenantId}/settings`,
+  GATEWAY_SETTINGS: (tenantId: string, provider: string) =>
+    `${environment.apiURL}api/payments/online/admin/tenants/${tenantId}/settings/${encodeURIComponent(provider)}`,
   LIST: `${environment.apiURL}api/payments/online/admin`,
   DETAIL: (id: number) => `${environment.apiURL}api/payments/online/admin/${id}`,
   RECHECK: (id: number) => `${environment.apiURL}api/payments/online/admin/${id}/recheck`,

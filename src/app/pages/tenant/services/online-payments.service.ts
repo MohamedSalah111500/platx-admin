@@ -24,25 +24,42 @@ export enum OnlinePaymentEventKind {
   ReceiptQueued = 10,
   CheckoutCreated = 11,
   SettlementFailed = 12,
+  Cancelled = 13,
+  AdminRecheck = 14,
+}
+
+export interface PaymentGatewayField {
+  key: string;
+  label: string;
+  secret: boolean;
+  isSet: boolean;
+  hint: string | null;
+}
+
+export interface PaymentGatewaySettings {
+  provider: string;
+  displayName: string;
+  enabled: boolean;
+  ready: boolean;
+  callbackUrl: string;
+  currencies: string[];
+  fields: PaymentGatewayField[];
 }
 
 export interface OnlinePaymentSettings {
-  enabled: boolean;
-  hasApiKey: boolean;
-  apiKeyHint: string | null;
-  hasHmacSecret: boolean;
-  callbackUrl: string;
+  activeProvider: string | null;
+  gateways: PaymentGatewaySettings[];
 }
 
 export interface UpdateOnlinePaymentSettings {
   enabled: boolean;
-  apiKey: string | null;
-  hmacSecret: string | null;
+  credentials: Record<string, string>;
 }
 
 export interface OnlinePaymentRow {
   id: number;
   reference: string;
+  provider: string;
   tenantId: string | null;
   tenantTitle: string | null;
   status: OnlinePaymentStatus;
@@ -86,8 +103,8 @@ export class OnlinePaymentsAdminService {
     return this.http.get<OnlinePaymentSettings>(ONLINE_PAYMENTS_ADMIN_URLS.SETTINGS(tenantId));
   }
 
-  saveSettings(tenantId: string, payload: UpdateOnlinePaymentSettings): Observable<OnlinePaymentSettings> {
-    return this.http.put<OnlinePaymentSettings>(ONLINE_PAYMENTS_ADMIN_URLS.SETTINGS(tenantId), payload);
+  saveSettings(tenantId: string, provider: string, payload: UpdateOnlinePaymentSettings): Observable<OnlinePaymentSettings> {
+    return this.http.put<OnlinePaymentSettings>(ONLINE_PAYMENTS_ADMIN_URLS.GATEWAY_SETTINGS(tenantId, provider), payload);
   }
 
   search(tenantId: string, status: OnlinePaymentStatus | null, page: number, size: number): Observable<PagedOnlinePayments> {

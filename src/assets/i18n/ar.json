@@ -1695,28 +1695,24 @@
     "LABEL": "القالب"
   },
   "ONLINE_PAYMENTS": {
-    "TITLE": "الدفع الإلكتروني (EasyKash)",
-    "HINT": "مفاتيح حساب EasyKash الخاص بهذه المنصة. تُحفظ مشفّرة ولا تُعرض بعد الحفظ.",
-    "ACTIVE": "مفعّل",
+    "TITLE": "الدفع الإلكتروني",
+    "HINT": "اختر بوابة الدفع لهذه المنصة وأدخل مفاتيح حسابها. تُحفظ المفاتيح مشفّرة ولا تُعرض بعد الحفظ.",
     "INACTIVE": "غير مفعّل",
     "LOAD_FAILED": "تعذّر تحميل إعدادات الدفع.",
-    "API_KEY": "مفتاح API",
-    "HMAC_SECRET": "المفتاح السري HMAC",
     "SAVED_KEY": "محفوظ ({{hint}}) — اتركه فارغًا للإبقاء عليه",
-    "SAVED_SECRET": "محفوظ — اتركه فارغًا للإبقاء عليه",
     "CALLBACK_URL": "رابط الـ Callback",
-    "CALLBACK_HINT": "انسخ هذا الرابط وضعه في خانة Callback URL في إعدادات التكامل داخل لوحة EasyKash.",
-    "ENABLE": "تفعيل الدفع الإلكتروني للطلاب",
+    "CALLBACK_HINT": "انسخ هذا الرابط وضعه في خانة Callback URL في إعدادات التكامل داخل لوحة {{name}}.",
+    "ENABLE": "تفعيل الدفع عبر {{name}} للطلاب",
     "SAVE": "حفظ",
     "SAVED": "تم حفظ إعدادات الدفع.",
     "COPIED": "تم نسخ الرابط.",
-    "KEYS_REQUIRED": "أدخل مفتاح API والمفتاح السري قبل التفعيل.",
+    "KEYS_REQUIRED": "أدخل جميع مفاتيح البوابة قبل التفعيل.",
     "PAYMENTS": "عمليات الدفع",
     "ALL": "الكل",
     "EMPTY": "لا توجد عمليات دفع.",
     "DETAILS": "التفاصيل",
-    "RECHECK": "إعادة التحقق من EasyKash",
-    "PROVIDER_REF": "مرجع EasyKash",
+    "RECHECK": "إعادة التحقق من بوابة الدفع",
+    "PROVIDER_REF": "مرجع البوابة",
     "METHOD": "الوسيلة",
     "PAID_AMOUNT": "المدفوع",
     "COL": {
@@ -1736,8 +1732,8 @@
     "EVENT": {
       "Created": "إنشاء العملية",
       "CheckoutFailed": "فشل إنشاء صفحة الدفع",
-      "Callback": "إشعار من EasyKash",
-      "Inquiry": "استعلام من EasyKash",
+      "Callback": "إشعار من بوابة الدفع",
+      "Inquiry": "استعلام من بوابة الدفع",
       "InquiryFailed": "فشل الاستعلام",
       "Paid": "تم الدفع وفتح المحتوى",
       "NeedsReview": "تحتاج مراجعة",
@@ -1745,7 +1741,17 @@
       "Expired": "انتهت المهلة",
       "ReceiptQueued": "أُرسل الإيصال للطالب",
       "CheckoutCreated": "فُتحت صفحة الدفع",
-      "SettlementFailed": "دفعة مؤكدة تعذّر تفعيلها"
+      "SettlementFailed": "دفعة مؤكدة تعذّر تفعيلها",
+      "Cancelled": "ألغاها الطالب",
+      "AdminRecheck": "إعادة تحقق يدوية من الإدارة"
+    },
+    "ACTIVE_WITH": "مفعّل عبر {{name}}",
+    "GATEWAY": "بوابة الدفع",
+    "CURRENCIES": "العملات المدعومة",
+    "REPLACES_ACTIVE": "عند الحفظ ستتوقف {{name}} عن استقبال مدفوعات جديدة، وتُتابَع عملياتها المفتوحة حتى تكتمل.",
+    "FIELDS": {
+      "apiKey": "مفتاح API",
+      "hmacSecret": "المفتاح السري HMAC"
     }
   },
   "WHATSAPP_COUNTRIES": {

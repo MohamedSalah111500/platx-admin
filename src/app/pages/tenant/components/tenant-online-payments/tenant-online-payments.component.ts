@@ -7,6 +7,8 @@ import {
   OnlinePaymentRow,
   OnlinePaymentSettings,
   OnlinePaymentStatus,
+  PaymentGatewayField,
+  PaymentGatewaySettings,
   OnlinePaymentsAdminService,
 } from "../../services/online-payments.service";
 
@@ -25,9 +27,9 @@ export class TenantOnlinePaymentsComponent implements OnChanges {
   readonly pageSize = PageSize;
 
   settings: OnlinePaymentSettings | null = null;
+  provider = "";
   enabled = false;
-  apiKey = "";
-  hmacSecret = "";
+  values: Record<string, string> = {};
   loading = false;
   failed = false;
   saving = false;
@@ -55,12 +57,36 @@ export class TenantOnlinePaymentsComponent implements OnChanges {
     }
   }
 
+  get gateway(): PaymentGatewaySettings | null {
+    return this.settings?.gateways.find((g) => g.provider === this.provider) ?? null;
+  }
+
+  get activeGateway(): PaymentGatewaySettings | null {
+    return this.settings?.gateways.find((g) => g.provider === this.settings?.activeProvider) ?? null;
+  }
+
   get dirty(): boolean {
-    return !!this.settings && (this.enabled !== this.settings.enabled || !!this.apiKey.trim() || !!this.hmacSecret.trim());
+    const gateway = this.gateway;
+    return !!gateway && (this.enabled !== gateway.enabled || Object.values(this.values).some((value) => !!value.trim()));
   }
 
   get canEnable(): boolean {
-    return (!!this.settings?.hasApiKey || !!this.apiKey.trim()) && (!!this.settings?.hasHmacSecret || !!this.hmacSecret.trim());
+    return !!this.gateway && this.gateway.fields.every((field) => field.isSet || !!this.values[field.key]?.trim());
+  }
+
+  get replacesActive(): boolean {
+    return this.enabled && !!this.activeGateway && this.activeGateway.provider !== this.provider;
+  }
+
+  selectProvider(provider: string): void {
+    this.provider = provider;
+    this.resetForm();
+  }
+
+  fieldLabel(field: PaymentGatewayField): string {
+    const key = `ONLINE_PAYMENTS.FIELDS.${field.key}`;
+    const text = this.translate.instant(key);
+    return text === key ? field.label : text;
   }
 
   load(): void {
@@ -77,13 +103,14 @@ export class TenantOnlinePaymentsComponent implements OnChanges {
 
   save(): void {
     if (!this.dirty || this.saving || (this.enabled && !this.canEnable)) return;
+    const credentials = Object.fromEntries(
+      Object.entries(this.values)
+        .map(([key, value]) => [key, value.trim()] as const)
+        .filter(([, value]) => !!value)
+    );
     this.saving = true;
     this.payments
-      .saveSettings(this.tenantId, {
-        enabled: this.enabled,
-        apiKey: this.apiKey.trim() || null,
-        hmacSecret: this.hmacSecret.trim() || null,
-      })
+      .saveSettings(this.tenantId, this.provider, { enabled: this.enabled, credentials })
       .subscribe({
         next: (settings) => {
           this.saving = false;
@@ -95,12 +122,12 @@ export class TenantOnlinePaymentsComponent implements OnChanges {
   }
 
   reset(): void {
-    if (this.settings) this.apply(this.settings);
+    this.resetForm();
   }
 
   copyCallback(): void {
-    if (!this.settings) return;
-    navigator.clipboard?.writeText(this.settings.callbackUrl).then(() => this.toastr.success(this.translate.instant("ONLINE_PAYMENTS.COPIED")));
+    if (!this.gateway) return;
+    navigator.clipboard?.writeText(this.gateway.callbackUrl).then(() => this.toastr.success(this.translate.instant("ONLINE_PAYMENTS.COPIED")));
   }
 
   filter(status: OnlinePaymentStatus | null): void {
@@ -167,7 +194,7 @@ export class TenantOnlinePaymentsComponent implements OnChanges {
   }
 
   canRecheck(status: OnlinePaymentStatus): boolean {
-    return status === OnlinePaymentStatus.Pending || status === OnlinePaymentStatus.Failed || status === OnlinePaymentStatus.Expired;
+    return status !== OnlinePaymentStatus.NeedsReview;
   }
 
   statusKey(status: OnlinePaymentStatus): string {
@@ -180,9 +207,14 @@ export class TenantOnlinePaymentsComponent implements OnChanges {
 
   private apply(settings: OnlinePaymentSettings): void {
     this.settings = settings;
-    this.enabled = settings.enabled;
-    this.apiKey = "";
-    this.hmacSecret = "";
+    if (!settings.gateways.some((g) => g.provider === this.provider))
+      this.provider = settings.activeProvider ?? settings.gateways[0]?.provider ?? "";
+    this.resetForm();
     this.loading = false;
+  }
+
+  private resetForm(): void {
+    this.enabled = this.gateway?.enabled ?? false;
+    this.values = Object.fromEntries((this.gateway?.fields ?? []).map((field) => [field.key, ""]));
   }
 }

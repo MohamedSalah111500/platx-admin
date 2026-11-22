@@ -6,8 +6,12 @@
         <p class="text-muted mb-0">{{ 'ONLINE_PAYMENTS.HINT' | translate }}</p>
       </div>
       @if (settings) {
-      <span class="badge font-size-14" [class]="settings.enabled ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'">
-        {{ (settings.enabled ? 'ONLINE_PAYMENTS.ACTIVE' : 'ONLINE_PAYMENTS.INACTIVE') | translate }}
+      <span class="badge font-size-14" [class]="activeGateway ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'">
+        @if (activeGateway) {
+        {{ 'ONLINE_PAYMENTS.ACTIVE_WITH' | translate: { name: activeGateway.displayName } }}
+        } @else {
+        {{ 'ONLINE_PAYMENTS.INACTIVE' | translate }}
+        }
       </span>
       }
     </div>
@@ -21,30 +25,37 @@
       <p class="text-muted mb-3">{{ 'ONLINE_PAYMENTS.LOAD_FAILED' | translate }}</p>
       <button type="button" class="btn btn-primary" (click)="load()">{{ 'LIMITS.RETRY' | translate }}</button>
     </div>
-    } @else if (settings) {
+    } @else if (settings && gateway) {
     <div class="row g-3">
       <div class="col-md-6">
-        <label class="form-label" for="ekApiKey">{{ 'ONLINE_PAYMENTS.API_KEY' | translate }}</label>
-        <input id="ekApiKey" type="password" class="form-control" autocomplete="off" maxlength="500" [(ngModel)]="apiKey"
-          [placeholder]="settings.hasApiKey ? ('ONLINE_PAYMENTS.SAVED_KEY' | translate: { hint: settings.apiKeyHint }) : ''" />
+        <label class="form-label" for="pgProvider">{{ 'ONLINE_PAYMENTS.GATEWAY' | translate }}</label>
+        <select id="pgProvider" class="form-select" [ngModel]="provider" (ngModelChange)="selectProvider($event)" [disabled]="saving">
+          @for (item of settings.gateways; track item.provider) {
+          <option [value]="item.provider">{{ item.displayName }}{{ item.enabled ? ' ✓' : '' }}</option>
+          }
+        </select>
+        <div class="form-text">{{ 'ONLINE_PAYMENTS.CURRENCIES' | translate }}: <span dir="ltr">{{ gateway.currencies.join(', ') }}</span></div>
       </div>
+      @for (field of gateway.fields; track field.key) {
       <div class="col-md-6">
-        <label class="form-label" for="ekSecret">{{ 'ONLINE_PAYMENTS.HMAC_SECRET' | translate }}</label>
-        <input id="ekSecret" type="password" class="form-control" autocomplete="off" maxlength="500" [(ngModel)]="hmacSecret"
-          [placeholder]="settings.hasHmacSecret ? ('ONLINE_PAYMENTS.SAVED_SECRET' | translate) : ''" />
+        <label class="form-label" [for]="'pg-' + field.key">{{ fieldLabel(field) }}</label>
+        <input [id]="'pg-' + field.key" [type]="field.secret ? 'password' : 'text'" class="form-control" dir="ltr" autocomplete="off" maxlength="2000"
+          [(ngModel)]="values[field.key]"
+          [placeholder]="field.isSet ? ('ONLINE_PAYMENTS.SAVED_KEY' | translate: { hint: field.hint || '••••' }) : ''" />
       </div>
+      }
       <div class="col-12">
-        <label class="form-label" for="ekCallback">{{ 'ONLINE_PAYMENTS.CALLBACK_URL' | translate }}</label>
+        <label class="form-label" for="pgCallback">{{ 'ONLINE_PAYMENTS.CALLBACK_URL' | translate }}</label>
         <div class="input-group">
-          <input id="ekCallback" type="text" class="form-control" dir="ltr" readonly [value]="settings.callbackUrl" />
+          <input id="pgCallback" type="text" class="form-control" dir="ltr" readonly [value]="gateway.callbackUrl" />
           <button type="button" class="btn btn-light" (click)="copyCallback()"><i class="mdi mdi-content-copy"></i></button>
         </div>
-        <div class="form-text">{{ 'ONLINE_PAYMENTS.CALLBACK_HINT' | translate }}</div>
+        <div class="form-text">{{ 'ONLINE_PAYMENTS.CALLBACK_HINT' | translate: { name: gateway.displayName } }}</div>
       </div>
       <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div class="form-check form-switch mb-0">
-          <input class="form-check-input" type="checkbox" id="ekEnabled" [(ngModel)]="enabled" />
-          <label class="form-check-label" for="ekEnabled">{{ 'ONLINE_PAYMENTS.ENABLE' | translate }}</label>
+          <input class="form-check-input" type="checkbox" id="pgEnabled" [(ngModel)]="enabled" />
+          <label class="form-check-label" for="pgEnabled">{{ 'ONLINE_PAYMENTS.ENABLE' | translate: { name: gateway.displayName } }}</label>
         </div>
         <div class="d-flex gap-2">
           @if (dirty) {
@@ -60,6 +71,9 @@
       </div>
       @if (enabled && !canEnable) {
       <div class="col-12"><p class="text-danger mb-0">{{ 'ONLINE_PAYMENTS.KEYS_REQUIRED' | translate }}</p></div>
+      }
+      @if (replacesActive) {
+      <div class="col-12"><p class="text-warning mb-0">{{ 'ONLINE_PAYMENTS.REPLACES_ACTIVE' | translate: { name: activeGateway?.displayName } }}</p></div>
       }
     </div>
     }
@@ -129,7 +143,8 @@
         <div>
           <div class="fw-semibold" dir="ltr">{{ detail.payment.reference }}</div>
           <div class="text-muted">
-            {{ 'ONLINE_PAYMENTS.PROVIDER_REF' | translate }}: <span dir="ltr">{{ detail.payment.providerReference || '-' }}</span>
+            {{ 'ONLINE_PAYMENTS.GATEWAY' | translate }}: {{ detail.payment.provider }}
+            · {{ 'ONLINE_PAYMENTS.PROVIDER_REF' | translate }}: <span dir="ltr">{{ detail.payment.providerReference || '-' }}</span>
             · {{ 'ONLINE_PAYMENTS.METHOD' | translate }}: {{ detail.payment.providerMethod || '-' }}
             · {{ 'ONLINE_PAYMENTS.PAID_AMOUNT' | translate }}: <span dir="ltr">{{ detail.payment.paidAmount ?? '-' }}</span>
           </div>

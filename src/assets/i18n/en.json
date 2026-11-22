@@ -1695,28 +1695,24 @@
     "LABEL": "Theme"
   },
   "ONLINE_PAYMENTS": {
-    "TITLE": "Online payment (EasyKash)",
-    "HINT": "This platform's EasyKash account keys. They are stored encrypted and never shown after saving.",
-    "ACTIVE": "On",
+    "TITLE": "Online payments",
+    "HINT": "Choose this platform's payment gateway and enter its account keys. Keys are stored encrypted and never shown again.",
     "INACTIVE": "Off",
     "LOAD_FAILED": "Payment settings could not be loaded.",
-    "API_KEY": "API key",
-    "HMAC_SECRET": "HMAC secret",
     "SAVED_KEY": "Saved ({{hint}}) — leave empty to keep it",
-    "SAVED_SECRET": "Saved — leave empty to keep it",
     "CALLBACK_URL": "Callback URL",
-    "CALLBACK_HINT": "Copy this link into the Callback URL field of the EasyKash integration settings.",
-    "ENABLE": "Let students pay online",
+    "CALLBACK_HINT": "Copy this URL into the Callback URL field of the integration settings in the {{name}} dashboard.",
+    "ENABLE": "Let students pay via {{name}}",
     "SAVE": "Save",
     "SAVED": "Payment settings saved.",
     "COPIED": "Link copied.",
-    "KEYS_REQUIRED": "Enter the API key and the HMAC secret before turning it on.",
+    "KEYS_REQUIRED": "Enter all the gateway keys before switching it on.",
     "PAYMENTS": "Payments",
     "ALL": "All",
     "EMPTY": "No payments yet.",
     "DETAILS": "Details",
-    "RECHECK": "Check again with EasyKash",
-    "PROVIDER_REF": "EasyKash ref",
+    "RECHECK": "Re-check with the gateway",
+    "PROVIDER_REF": "Gateway reference",
     "METHOD": "Method",
     "PAID_AMOUNT": "Paid",
     "COL": {
@@ -1736,8 +1732,8 @@
     "EVENT": {
       "Created": "Payment created",
       "CheckoutFailed": "Checkout failed",
-      "Callback": "EasyKash callback",
-      "Inquiry": "EasyKash inquiry",
+      "Callback": "Gateway notification",
+      "Inquiry": "Gateway inquiry",
       "InquiryFailed": "Inquiry failed",
       "Paid": "Paid and content opened",
       "NeedsReview": "Needs review",
@@ -1745,7 +1741,17 @@
       "Expired": "Expired",
       "ReceiptQueued": "Receipt emailed to student",
       "CheckoutCreated": "Payment page opened",
-      "SettlementFailed": "Paid but could not be settled"
+      "SettlementFailed": "Paid but could not be settled",
+      "Cancelled": "Cancelled by the student",
+      "AdminRecheck": "Manual re-check by an admin"
+    },
+    "ACTIVE_WITH": "Active via {{name}}",
+    "GATEWAY": "Payment gateway",
+    "CURRENCIES": "Supported currencies",
+    "REPLACES_ACTIVE": "On save, {{name}} stops taking new payments; its open payments are still followed until they finish.",
+    "FIELDS": {
+      "apiKey": "API key",
+      "hmacSecret": "HMAC secret"
     }
   },
   "WHATSAPP_COUNTRIES": {
