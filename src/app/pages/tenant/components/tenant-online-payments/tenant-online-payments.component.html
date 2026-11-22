@@ -1,0 +1,165 @@
+<div class="card">
+  <div class="card-body border-bottom">
+    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+      <div>
+        <h4 class="card-title mb-1"><i class="mdi mdi-credit-card-outline text-primary me-1"></i>{{ 'ONLINE_PAYMENTS.TITLE' | translate }}</h4>
+        <p class="text-muted mb-0">{{ 'ONLINE_PAYMENTS.HINT' | translate }}</p>
+      </div>
+      @if (settings) {
+      <span class="badge font-size-14" [class]="settings.enabled ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'">
+        {{ (settings.enabled ? 'ONLINE_PAYMENTS.ACTIVE' : 'ONLINE_PAYMENTS.INACTIVE') | translate }}
+      </span>
+      }
+    </div>
+  </div>
+
+  <div class="card-body">
+    @if (loading) {
+    <div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>
+    } @else if (failed) {
+    <div class="text-center py-4">
+      <p class="text-muted mb-3">{{ 'ONLINE_PAYMENTS.LOAD_FAILED' | translate }}</p>
+      <button type="button" class="btn btn-primary" (click)="load()">{{ 'LIMITS.RETRY' | translate }}</button>
+    </div>
+    } @else if (settings) {
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="ekApiKey">{{ 'ONLINE_PAYMENTS.API_KEY' | translate }}</label>
+        <input id="ekApiKey" type="password" class="form-control" autocomplete="off" maxlength="500" [(ngModel)]="apiKey"
+          [placeholder]="settings.hasApiKey ? ('ONLINE_PAYMENTS.SAVED_KEY' | translate: { hint: settings.apiKeyHint }) : ''" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="ekSecret">{{ 'ONLINE_PAYMENTS.HMAC_SECRET' | translate }}</label>
+        <input id="ekSecret" type="password" class="form-control" autocomplete="off" maxlength="500" [(ngModel)]="hmacSecret"
+          [placeholder]="settings.hasHmacSecret ? ('ONLINE_PAYMENTS.SAVED_SECRET' | translate) : ''" />
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="ekCallback">{{ 'ONLINE_PAYMENTS.CALLBACK_URL' | translate }}</label>
+        <div class="input-group">
+          <input id="ekCallback" type="text" class="form-control" dir="ltr" readonly [value]="settings.callbackUrl" />
+          <button type="button" class="btn btn-light" (click)="copyCallback()"><i class="mdi mdi-content-copy"></i></button>
+        </div>
+        <div class="form-text">{{ 'ONLINE_PAYMENTS.CALLBACK_HINT' | translate }}</div>
+      </div>
+      <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="form-check form-switch mb-0">
+          <input class="form-check-input" type="checkbox" id="ekEnabled" [(ngModel)]="enabled" />
+          <label class="form-check-label" for="ekEnabled">{{ 'ONLINE_PAYMENTS.ENABLE' | translate }}</label>
+        </div>
+        <div class="d-flex gap-2">
+          @if (dirty) {
+          <button type="button" class="btn btn-light" [disabled]="saving" (click)="reset()">{{ 'COMMON.CANCEL' | translate }}</button>
+          }
+          <button type="button" class="btn btn-primary" [disabled]="!dirty || saving || (enabled && !canEnable)" (click)="save()">
+            @if (saving) {
+            <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+            }
+            {{ 'ONLINE_PAYMENTS.SAVE' | translate }}
+          </button>
+        </div>
+      </div>
+      @if (enabled && !canEnable) {
+      <div class="col-12"><p class="text-danger mb-0">{{ 'ONLINE_PAYMENTS.KEYS_REQUIRED' | translate }}</p></div>
+      }
+    </div>
+    }
+  </div>
+
+  <div class="card-body border-top">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <h5 class="mb-0">{{ 'ONLINE_PAYMENTS.PAYMENTS' | translate }} <span class="text-muted">({{ total }})</span></h5>
+      <div class="d-flex flex-wrap gap-1">
+        <button type="button" class="btn btn-sm" [class.btn-primary]="status === null" [class.btn-light]="status !== null" (click)="filter(null)">{{ 'ONLINE_PAYMENTS.ALL' | translate }}</button>
+        @for (item of statuses; track item) {
+        <button type="button" class="btn btn-sm" [class.btn-primary]="status === item" [class.btn-light]="status !== item" (click)="filter(item)">{{ statusKey(item) | translate }}</button>
+        }
+      </div>
+    </div>
+
+    @if (listLoading) {
+    <div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>
+    } @else if (!rows.length) {
+    <p class="text-muted text-center py-4 mb-0">{{ 'ONLINE_PAYMENTS.EMPTY' | translate }}</p>
+    } @else {
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>{{ 'ONLINE_PAYMENTS.COL.DATE' | translate }}</th>
+            <th>{{ 'ONLINE_PAYMENTS.COL.STUDENT' | translate }}</th>
+            <th>{{ 'ONLINE_PAYMENTS.COL.ITEM' | translate }}</th>
+            <th>{{ 'ONLINE_PAYMENTS.COL.AMOUNT' | translate }}</th>
+            <th>{{ 'ONLINE_PAYMENTS.COL.STATUS' | translate }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows; track row.id) {
+          <tr>
+            <td class="text-nowrap" dir="ltr">{{ row.createdAt | date: 'yyyy-MM-dd HH:mm' }}</td>
+            <td>
+              <div class="fw-semibold">{{ row.studentName }}</div>
+              <div class="text-muted" dir="ltr">{{ row.studentEmail || '-' }}</div>
+            </td>
+            <td>{{ row.itemTitle }}</td>
+            <td class="text-nowrap" dir="ltr">{{ row.amount | number: '1.0-2' }} {{ row.currencyCode }}</td>
+            <td><span class="badge font-size-14" [class]="statusClass(row.status)">{{ statusKey(row.status) | translate }}</span></td>
+            <td class="text-end">
+              <button type="button" class="btn btn-light btn-sm" (click)="open(row)">{{ 'ONLINE_PAYMENTS.DETAILS' | translate }}</button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (pages > 1) {
+    <div class="d-flex justify-content-center align-items-center gap-2 mt-3">
+      <button type="button" class="btn btn-light btn-sm" [disabled]="page <= 1" (click)="loadPayments(page - 1)"><i class="mdi mdi-chevron-left"></i></button>
+      <span>{{ page }} / {{ pages }}</span>
+      <button type="button" class="btn btn-light btn-sm" [disabled]="page >= pages" (click)="loadPayments(page + 1)"><i class="mdi mdi-chevron-right"></i></button>
+    </div>
+    }
+    }
+
+    @if (detailLoading) {
+    <div class="text-center py-3"><div class="spinner-border spinner-border-sm text-primary" role="status"></div></div>
+    } @else if (detail) {
+    <div class="border rounded p-3 mt-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+        <div>
+          <div class="fw-semibold" dir="ltr">{{ detail.payment.reference }}</div>
+          <div class="text-muted">
+            {{ 'ONLINE_PAYMENTS.PROVIDER_REF' | translate }}: <span dir="ltr">{{ detail.payment.providerReference || '-' }}</span>
+            · {{ 'ONLINE_PAYMENTS.METHOD' | translate }}: {{ detail.payment.providerMethod || '-' }}
+            · {{ 'ONLINE_PAYMENTS.PAID_AMOUNT' | translate }}: <span dir="ltr">{{ detail.payment.paidAmount ?? '-' }}</span>
+          </div>
+          @if (detail.payment.note) {
+          <div class="text-danger mt-1">{{ detail.payment.note }}</div>
+          }
+        </div>
+        @if (canRecheck(detail.payment.status)) {
+        <button type="button" class="btn btn-primary btn-sm" [disabled]="rechecking" (click)="recheck()">
+          @if (rechecking) {
+          <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+          }
+          {{ 'ONLINE_PAYMENTS.RECHECK' | translate }}
+        </button>
+        }
+      </div>
+      <ul class="list-unstyled mb-0">
+        @for (event of detail.events; track $index) {
+        <li class="border-top py-2">
+          <div class="d-flex justify-content-between gap-2">
+            <span class="fw-semibold">{{ eventKey(event.kind) | translate }}</span>
+            <span class="text-muted text-nowrap" dir="ltr">{{ event.at | date: 'yyyy-MM-dd HH:mm:ss' }}</span>
+          </div>
+          @if (event.detail) {
+          <div class="text-muted text-break font-monospace" dir="ltr">{{ event.detail }}</div>
+          }
+        </li>
+        }
+      </ul>
+    </div>
+    }
+  </div>
+</div>

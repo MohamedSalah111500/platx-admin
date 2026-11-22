@@ -116,6 +116,13 @@ export const SUBSCRIPTION_LIMITS_URLS = {
     `${environment.apiURL.concat(SUBSCRIPTION_LIMITS_BASE)}/tenants/${tenantId}/overrides/${key}`,
 };
 
+export const ONLINE_PAYMENTS_ADMIN_URLS = {
+  SETTINGS: (tenantId: string) => `${environment.apiURL}api/payments/online/admin/tenants/${tenantId}/settings`,
+  LIST: `${environment.apiURL}api/payments/online/admin`,
+  DETAIL: (id: number) => `${environment.apiURL}api/payments/online/admin/${id}`,
+  RECHECK: (id: number) => `${environment.apiURL}api/payments/online/admin/${id}/recheck`,
+};
+
 export const WHATSAPP_ADMIN_URLS = {
   COUNTRIES: (tenantId: string) => `${environment.apiURL}api/whatsapp/admin/tenants/${tenantId}/countries`,
 };
