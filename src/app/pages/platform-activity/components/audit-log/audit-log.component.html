@@ -1,0 +1,143 @@
+<div class="container-fluid">
+  <app-page-title [title]="'PLATFORM_ACTIVITY.AUDIT.TITLE' | translate" [breadcrumbItems]="breadCrumbItems"></app-page-title>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+          <h4 class="card-title mb-1">
+            <i class="bx bx-history text-primary me-1"></i>
+            {{ "PLATFORM_ACTIVITY.AUDIT.HEADING" | translate }}
+          </h4>
+          <p class="text-muted mb-0">{{ "PLATFORM_ACTIVITY.AUDIT.SUBTITLE" | translate }}</p>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="status-tabs">
+            @for (period of periods; track period) {
+            <button type="button" class="status-tab" [class.active]="query.days === period" (click)="selectPeriod(period)">
+              {{ "PLATFORM_ACTIVITY.AUDIT.PERIOD_" + period | translate }}
+            </button>
+            }
+          </div>
+          <button type="button" class="btn btn-light" [disabled]="refreshing || loading" (click)="load()">
+            <i class="bx bx-refresh" [class.bx-spin]="refreshing"></i>
+            {{ "COMMON.REFRESH" | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-2 mt-3">
+        <div class="col-lg-4 col-md-6">
+          <select class="form-select" [(ngModel)]="query.tenantId" (ngModelChange)="applyFilters()">
+            <option value="">{{ "PLATFORM_ACTIVITY.AUDIT.ALL_PLATFORMS" | translate }}</option>
+            @for (tenant of tenants; track tenant.id) {
+            <option [value]="tenant.id">{{ tenant.title }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <select class="form-select" [(ngModel)]="query.entityType" (ngModelChange)="applyFilters()">
+            <option value="">{{ "PLATFORM_ACTIVITY.AUDIT.ALL_TYPES" | translate }}</option>
+            @for (type of entityTypes; track type) {
+            <option [value]="type">{{ entityLabel(type) }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-lg-5">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bx bx-search-alt"></i></span>
+            <input
+              type="search"
+              class="form-control"
+              [placeholder]="'PLATFORM_ACTIVITY.AUDIT.SEARCH' | translate"
+              [(ngModel)]="query.search"
+              (ngModelChange)="onSearch($event)" />
+          </div>
+        </div>
+      </div>
+
+      <p class="text-muted mb-0 mt-3">
+        <i class="bx bx-info-circle me-1"></i>
+        {{ "PLATFORM_ACTIVITY.AUDIT.RETENTION" | translate: { days: log?.retentionDays || 14 } }}
+      </p>
+    </div>
+  </div>
+
+  @if (loading) {
+  <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+  }
+
+  <platx-load-error *ngIf="!loading && loadError" (retry)="load()"></platx-load-error>
+
+  @if (log && !loading && !loadError) {
+  <div class="card">
+    <div class="card-body">
+      <h5 class="mb-3">{{ "PLATFORM_ACTIVITY.AUDIT.TOTAL" | translate: { count: (log.totalCount | number) } }}</h5>
+
+      <div class="table-responsive">
+        <table class="table align-middle table-nowrap mb-0">
+          <thead>
+            <tr>
+              <th>{{ "PLATFORM_ACTIVITY.AUDIT.COL_WHEN" | translate }}</th>
+              <th>{{ "PLATFORM_ACTIVITY.COL_PLATFORM" | translate }}</th>
+              <th>{{ "PLATFORM_ACTIVITY.AUDIT.COL_WHO" | translate }}</th>
+              <th>{{ "PLATFORM_ACTIVITY.AUDIT.COL_WHAT" | translate }}</th>
+              <th>{{ "PLATFORM_ACTIVITY.AUDIT.COL_ITEM" | translate }}</th>
+              <th>{{ "PLATFORM_ACTIVITY.AUDIT.COL_DETAILS" | translate }}</th>
+              <th>{{ "PLATFORM_ACTIVITY.AUDIT.COL_SOURCE" | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (entry of log.items; track entry.id) {
+            <tr>
+              <td><span [title]="entry.at | date: 'medium'">{{ entry.at | date: "short" }}</span></td>
+              <td>{{ entry.tenantTitle || "—" }}</td>
+              <td>
+                <div class="fw-semibold text-dark">{{ entry.actorName || "—" }}</div>
+                @if (entry.actorEmail) {
+                <div class="text-muted">{{ entry.actorEmail }}</div>
+                }
+                @if (roleLabel(entry)) {
+                <div class="text-primary">{{ roleLabel(entry) }}</div>
+                }
+              </td>
+              <td>
+                <div class="fw-semibold text-dark">{{ actionLabel(entry) }}</div>
+                <div class="text-muted">{{ entityLabel(entry.entityType) }}</div>
+              </td>
+              <td class="text-wrap">{{ entry.entityName || "—" }}</td>
+              <td class="text-wrap">{{ entry.details || "—" }}</td>
+              <td>{{ sourceLabel(entry) }}</td>
+            </tr>
+            }
+            @if (!log.items.length) {
+            <tr>
+              <td colspan="7">
+                <div class="empty-state">
+                  <div class="empty-icon empty-icon-sm mx-auto mb-3"><i class="mdi mdi-history"></i></div>
+                  <h6 class="mb-1">{{ "PLATFORM_ACTIVITY.AUDIT.EMPTY" | translate }}</h6>
+                  <p class="text-muted mb-0">{{ "PLATFORM_ACTIVITY.AUDIT.EMPTY_HINT" | translate }}</p>
+                </div>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (log.totalCount > log.size) {
+      <div class="d-flex justify-content-end mt-3">
+        <pagination
+          [totalItems]="log.totalCount"
+          [itemsPerPage]="log.size"
+          [maxSize]="5"
+          [(ngModel)]="query.page"
+          (pageChanged)="pageChanged($event)"
+          class="pagination-wrap hstack gap-2"></pagination>
+      </div>
+      }
+    </div>
+  </div>
+  }
+</div>

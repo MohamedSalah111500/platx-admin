@@ -9,9 +9,10 @@ import { UIModule } from "src/app/shared/ui/ui.module";
 import { PlatformActivityRoutingModule } from "./platform-activity-routing.module";
 import { PlatformActivityComponent } from "./components/platform-activity/platform-activity.component";
 import { SignInLogComponent } from "./components/sign-in-log/sign-in-log.component";
+import { AuditLogComponent } from "./components/audit-log/audit-log.component";
 
 @NgModule({
-  declarations: [PlatformActivityComponent, SignInLogComponent],
+  declarations: [PlatformActivityComponent, SignInLogComponent, AuditLogComponent],
   imports: [
     CommonModule,
     FormsModule,

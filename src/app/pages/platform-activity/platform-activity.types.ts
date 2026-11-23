@@ -88,3 +88,38 @@ export interface EngagementSummary {
   activeUsers30d: number;
   recentActiveUsers: RecentUser[];
 }
+
+export interface AuditLogEntry {
+  id: string;
+  at: string;
+  action: string;
+  entityType: string;
+  entityId: string | null;
+  entityName: string | null;
+  details: string | null;
+  source: number;
+  userId: string | null;
+  actorName: string | null;
+  actorEmail: string | null;
+  actorRole: string;
+  tenantId: string | null;
+  tenantTitle: string | null;
+}
+
+export interface AuditLogResult {
+  days: number;
+  retentionDays: number;
+  totalCount: number;
+  page: number;
+  size: number;
+  items: AuditLogEntry[];
+}
+
+export interface AuditLogQuery {
+  tenantId: string;
+  days: number;
+  entityType: string;
+  search: string;
+  page: number;
+  size: number;
+}

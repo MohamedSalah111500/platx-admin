@@ -31,6 +31,12 @@ export const MENU: MenuItem[] = [
         parentId: 5,
       },
       {
+        id: 54,
+        label: "MENUITEMS.PLATFORM_ACTIVITY_AUDIT.TEXT",
+        link: "/platform-activity/audit-log",
+        parentId: 5,
+      },
+      {
         id: 53,
         label: "MENUITEMS.EXTERNAL_USAGE.TEXT",
         link: "/external-usage",

@@ -1,9 +1,11 @@
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { silentRequest } from "src/app/core/helpers/http-context";
 import { COMPANY_ANALYTICS_URLS } from "src/app/utiltis/urls";
 import {
+  AuditLogQuery,
+  AuditLogResult,
   EngagementSummary,
   PlatformActivityResult,
   SignInLogResult,
@@ -32,5 +34,20 @@ export class PlatformActivityService {
       COMPANY_ANALYTICS_URLS.SIGN_INS(days, page, size),
       silentRequest()
     );
+  }
+
+  auditLogs(query: AuditLogQuery): Observable<AuditLogResult> {
+    let params = new HttpParams()
+      .set("days", query.days)
+      .set("page", query.page)
+      .set("size", query.size);
+    if (query.tenantId) params = params.set("tenantId", query.tenantId);
+    if (query.entityType) params = params.set("entityType", query.entityType);
+    if (query.search.trim()) params = params.set("search", query.search.trim());
+
+    return this.http.get<AuditLogResult>(COMPANY_ANALYTICS_URLS.AUDIT_LOGS, {
+      ...silentRequest(),
+      params,
+    });
   }
 }
