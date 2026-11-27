@@ -442,7 +442,7 @@
       </div>
       <div class="modal-footer">
         @if (canCreatePlatform && selectedMessage.platformRequest && !selectedMessage.createdTenantId) {
-        <button type="button" class="btn btn-success" (click)="createPlatformFromRequest(selectedMessage)">
+        <button type="button" class="btn btn-primary" (click)="createPlatformFromRequest(selectedMessage)">
           <i class="mdi mdi-web-plus me-1"></i> {{ 'CONTACT.ACTIONS.CREATE_PLATFORM' | translate }}
         </button>
         }

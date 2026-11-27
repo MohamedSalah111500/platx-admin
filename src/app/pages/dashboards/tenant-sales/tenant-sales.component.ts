@@ -153,7 +153,7 @@ export class TenantSalesComponent implements OnInit, OnDestroy {
         labels: { style: { fontSize: '14px' }, formatter: (value: number) => amountFormat.format(value) },
       },
       tooltip: { y: { formatter: (value: number) => `${amountFormat.format(value)} ${currency}` } },
-      colors: ['#556ee6'],
+      colors: [getComputedStyle(document.body).getPropertyValue('--bs-emphasis-color').trim() || '#1f1f1f'],
       fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.05 } },
       legend: { show: false },
     };
