@@ -1,0 +1,171 @@
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body font-size-14">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+          <div>
+            <h4 class="card-title mb-1">
+              <i class="bx bx-cart text-primary me-1"></i> {{ 'DASHBOARD.SALES.TITLE' | translate }}
+            </h4>
+            <p class="text-muted mb-0">{{ 'DASHBOARD.SALES.SUBTITLE' | translate }}</p>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="status-tabs">
+              @for (p of periods; track p) {
+              <button type="button" class="status-tab" [class.active]="period === p" (click)="selectPeriod(p)">
+                {{ 'DASHBOARD.SALES.PERIOD.' + p | translate }}
+              </button>
+              }
+            </div>
+            <button type="button" class="btn btn-light" [disabled]="loading || refreshing" (click)="load()">
+              <i class="bx bx-refresh" [class.bx-spin]="refreshing"></i> {{ 'COMMON.REFRESH' | translate }}
+            </button>
+          </div>
+        </div>
+
+        @if (loading) {
+        <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+        } @else if (loadError && !result) {
+        <platx-load-error [compact]="true" (retry)="load()"></platx-load-error>
+        } @else if (result) {
+        @if (loadError) {
+        <platx-load-error [compact]="true" (retry)="load()"></platx-load-error>
+        }
+
+        <div class="row g-3">
+          @for (total of result.totals; track total.currency) {
+          <div class="col-xl-3 col-md-6">
+            <div class="border rounded p-3 h-100">
+              <p class="text-muted mb-1">{{ 'DASHBOARD.SALES.TOTAL_IN' | translate: { currency: total.currency } }}</p>
+              <h3 class="mb-1">{{ total.amount | currency: total.currency : 'code' : '1.0-0' }}</h3>
+              <p class="text-muted mb-0">{{ 'DASHBOARD.SALES.SALES_COUNT' | translate: { count: (total.count | number) } }}</p>
+            </div>
+          </div>
+          }
+          <div class="col-xl-3 col-md-6">
+            <div class="border rounded p-3 h-100">
+              <p class="text-muted mb-1">{{ 'DASHBOARD.SALES.PLATFORMS_WITH_SALES' | translate }}</p>
+              <h3 class="mb-1">{{ result.platformsWithSales | number }}</h3>
+              <p class="text-muted mb-0">{{ 'DASHBOARD.SALES.SALES_COUNT' | translate: { count: (result.totalSales | number) } }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-xl-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h5 class="font-size-15 mb-0">{{ 'DASHBOARD.SALES.TREND' | translate }}</h5>
+              @if (result.trendCurrencies.length > 1) {
+              <div class="status-tabs">
+                @for (c of result.trendCurrencies; track c) {
+                <button type="button" class="status-tab" [class.active]="trendCurrency === c" (click)="selectTrendCurrency(c)">
+                  {{ c }}
+                </button>
+                }
+              </div>
+              }
+            </div>
+            @if (trendChart) {
+            <apx-chart dir="ltr" class="apex-charts"
+              [chart]="trendChart.chart"
+              [series]="trendChart.series"
+              [xaxis]="trendChart.xaxis"
+              [yaxis]="trendChart.yaxis"
+              [stroke]="trendChart.stroke"
+              [tooltip]="trendChart.tooltip"
+              [colors]="trendChart.colors"
+              [fill]="trendChart.fill"
+              [legend]="trendChart.legend"
+              [dataLabels]="trendChart.dataLabels">
+            </apx-chart>
+            } @else {
+            <div class="empty-state">
+              <div class="empty-icon empty-icon-sm mx-auto mb-3"><i class="bx bx-line-chart"></i></div>
+              <p class="text-muted mb-0">{{ 'DASHBOARD.SALES.NO_TREND' | translate }}</p>
+            </div>
+            }
+          </div>
+
+          <div class="col-xl-7">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h5 class="font-size-15 mb-0">{{ 'DASHBOARD.SALES.TOP_PLATFORMS' | translate }}</h5>
+              <div class="input-group w-auto">
+                <span class="input-group-text bg-transparent font-size-14"><i class="bx bx-search-alt"></i></span>
+                <input type="search" class="form-control font-size-14"
+                  [placeholder]="'DASHBOARD.SALES.SEARCH' | translate"
+                  [attr.aria-label]="'DASHBOARD.SALES.SEARCH' | translate"
+                  [ngModel]="search" (ngModelChange)="searchChanged($event)">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table align-middle table-nowrap table-hover mb-0 font-size-14">
+                <thead class="table-light">
+                  <tr>
+                    <th>{{ 'DASHBOARD.SALES.COL_PLATFORM' | translate }}</th>
+                    <th class="text-end">{{ 'DASHBOARD.SALES.COL_COUNT' | translate }}</th>
+                    <th class="text-end">{{ 'DASHBOARD.SALES.COL_AMOUNT' | translate }}</th>
+                    <th>{{ 'DASHBOARD.SALES.COL_LAST' | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of result.items; track row.tenantId) {
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        @if (row.logoUrl) {
+                        <img [src]="row.logoUrl" alt="" class="avatar-xs rounded bg-light flex-shrink-0" loading="lazy">
+                        } @else {
+                        <div class="avatar-xs flex-shrink-0">
+                          <span class="avatar-title rounded bg-light text-primary font-size-14">{{ initials(row.title) }}</span>
+                        </div>
+                        }
+                        <div>
+                          <div class="fw-semibold">{{ row.title || '—' }}</div>
+                          <div class="text-muted">{{ row.domain }}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-end">{{ row.salesCount | number }}</td>
+                    <td class="text-end fw-semibold">
+                      @for (a of row.amounts; track a.currency) {
+                      <div>{{ a.amount | currency: a.currency : 'code' : '1.0-0' }}</div>
+                      }
+                    </td>
+                    <td>{{ row.lastSaleAt | date: 'mediumDate' }}</td>
+                  </tr>
+                  }
+                  @if (!result.items.length) {
+                  <tr>
+                    <td colspan="4">
+                      <div class="empty-state">
+                        <div class="empty-icon empty-icon-sm mx-auto mb-3"><i class="bx bx-cart"></i></div>
+                        <p class="text-muted mb-0">
+                          {{ (search.trim() ? 'DASHBOARD.SALES.NO_MATCH' : 'DASHBOARD.SALES.EMPTY') | translate }}
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            @if (result.totalCount > result.size) {
+            <div class="d-flex justify-content-end mt-3">
+              <pagination
+                [totalItems]="result.totalCount"
+                [itemsPerPage]="result.size"
+                [maxSize]="5"
+                [(ngModel)]="page"
+                (pageChanged)="pageChanged($event)"
+                class="pagination-wrap hstack gap-2"></pagination>
+            </div>
+            }
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

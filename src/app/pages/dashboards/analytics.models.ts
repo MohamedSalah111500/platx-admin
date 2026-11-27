@@ -188,3 +188,47 @@ export interface TenantActivityResult {
   neverCount: number;
   tenants: TenantActivity[];
 }
+
+export interface TenantSalesQuery {
+  from?: string;
+  search?: string;
+  page: number;
+  size: number;
+}
+
+export interface SalesCurrencyTotal {
+  currency: string;
+  amount: number;
+  count: number;
+}
+
+export interface TenantSalesRow {
+  tenantId: string;
+  title: string;
+  domain: string;
+  logoUrl?: string | null;
+  salesCount: number;
+  lastSaleAt: string;
+  amounts: CurrencyAmount[];
+}
+
+export interface SalesTrendPoint {
+  year: number;
+  month: number;
+  label: string;
+  amounts: CurrencyAmount[];
+}
+
+export interface TenantSalesResult {
+  from?: string | null;
+  to: string;
+  totals: SalesCurrencyTotal[];
+  totalSales: number;
+  platformsWithSales: number;
+  totalCount: number;
+  page: number;
+  size: number;
+  items: TenantSalesRow[];
+  trendCurrencies: string[];
+  trend: SalesTrendPoint[];
+}

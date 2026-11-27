@@ -514,6 +514,30 @@
     "DONE": "Done"
   },
   "DASHBOARD": {
+    "SALES": {
+      "TITLE": "Platform sales",
+      "SUBTITLE": "What students paid each academy, per currency. Refunds are not deducted.",
+      "PERIOD": {
+        "MONTH": "This month",
+        "QUARTER": "Last 3 months",
+        "YEAR": "This year",
+        "ALL": "All time"
+      },
+      "TOTAL_IN": "Sales in {{currency}}",
+      "SALES_COUNT": "{{count}} sales",
+      "PLATFORMS_WITH_SALES": "Academies with sales",
+      "TREND": "Monthly sales (last 12 months)",
+      "SERIES": "Sales",
+      "NO_TREND": "No sales in the last 12 months.",
+      "TOP_PLATFORMS": "Top academies",
+      "SEARCH": "Search by academy name or domain",
+      "COL_PLATFORM": "Academy",
+      "COL_COUNT": "Sales",
+      "COL_AMOUNT": "Amount",
+      "COL_LAST": "Last sale",
+      "EMPTY": "No sales in this period.",
+      "NO_MATCH": "No academy matches your search."
+    },
     "TITLE": "Company Dashboard",
     "SUBTITLE": "Cross-tenant analytics for the whole platform",
     "MOST_ACTIVE": "Most active month",

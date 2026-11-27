@@ -1,4 +1,4 @@
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { COMPANY_ANALYTICS_URLS } from "src/app/utiltis/urls";
@@ -12,6 +12,8 @@ import {
   TenantStats,
   TenantActivityResult,
   TenantBreakdownResult,
+  TenantSalesQuery,
+  TenantSalesResult,
 } from "./analytics.models";
 
 @Injectable({
@@ -62,5 +64,12 @@ export class AnalyticsService {
 
   getTenantStats(): Observable<TenantStats> {
     return this.http.get<TenantStats>(COMPANY_ANALYTICS_URLS.TENANT_STATS);
+  }
+
+  getTenantSales(query: TenantSalesQuery): Observable<TenantSalesResult> {
+    let params = new HttpParams().set("page", query.page).set("size", query.size);
+    if (query.from) params = params.set("from", query.from);
+    if (query.search) params = params.set("search", query.search);
+    return this.http.get<TenantSalesResult>(COMPANY_ANALYTICS_URLS.TENANT_SALES, { params });
   }
 }

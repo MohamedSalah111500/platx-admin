@@ -8,6 +8,8 @@ export interface ChartType {
     dataLabels?: any;
     legend?: any;
     xaxis?: any;
+    yaxis?: any;
+    tooltip?: any;
     stroke?: any;
     labels?: any;
 }

@@ -13,13 +13,15 @@ import { BsDropdownModule,BsDropdownConfig} from 'ngx-bootstrap/dropdown';
 import { CarouselModule } from 'ngx-bootstrap/carousel';
 import { TabsModule } from 'ngx-bootstrap/tabs';
 import { ModalModule } from 'ngx-bootstrap/modal';
+import { PaginationModule } from 'ngx-bootstrap/pagination';
 
 import { TranslateModule } from '@ngx-translate/core';
 
 import { DefaultComponent } from './default/default.component';
+import { TenantSalesComponent } from './tenant-sales/tenant-sales.component';
 
 @NgModule({
-  declarations: [DefaultComponent],
+  declarations: [DefaultComponent, TenantSalesComponent],
   imports: [
     CommonModule,
     FormsModule,
@@ -33,6 +35,7 @@ import { DefaultComponent } from './default/default.component';
     CarouselModule.forRoot(),
     NgApexchartsModule,
     ModalModule.forRoot(),
+    PaginationModule.forRoot(),
     TranslateModule
   ],
   providers: [BsDropdownConfig],
