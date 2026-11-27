@@ -16,7 +16,7 @@ button.env-chip {
   padding: 6px 12px !important;
   border-radius: 999px !important;
   border: 1px solid transparent;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.4px;
   line-height: 1;
@@ -80,10 +80,10 @@ button.env-chip {
   min-width: 440px !important;
   max-width: calc(100vw - 24px);
   padding: 20px !important;
-  border: 1px solid #e5e7eb !important;
+  border: 1px solid var(--bs-border-color) !important;
   border-radius: 14px !important;
   box-shadow: 0 16px 40px rgba(17, 24, 39, 0.16) !important;
-  background: #fff !important;
+  background: var(--bs-secondary-bg) !important;
   text-align: center;
 }
 
@@ -96,10 +96,10 @@ button.env-chip {
 .env-menu-title {
   font-size: 15px;
   font-weight: 700;
-  color: #111827;
+  color: var(--bs-emphasis-color);
   margin: 0 0 4px;
 }
-.env-menu-head small { font-size: 12px; }
+.env-menu-head small { font-size: 14px; }
 
 .env-menu-grid {
   display: grid;
@@ -116,7 +116,7 @@ button.env-chip {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid #f1f3f5;
-  font-size: 12px;
+  font-size: 14px;
   color: #b91c1c;
   text-align: center;
   i { font-size: 14px; }
@@ -135,29 +135,29 @@ button.env-chip {
   width: 100%;
   padding: 16px;
   border-radius: 12px;
-  border: 1.5px solid #e5e7eb;
-  background: #fff;
-  color: #111827 !important;
+  border: 1.5px solid var(--bs-border-color);
+  background: var(--bs-secondary-bg);
+  color: var(--bs-emphasis-color) !important;
   text-align: left;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
   box-shadow: none;
 
-  small { color: #6b7280 !important; font-size: 11px; }
+  small { color: var(--bs-secondary-color) !important; font-size: 14px; }
 }
 
 .env-option:hover {
-  background: #f9fafb !important;
-  border-color: #d1d5db !important;
+  background: var(--bs-tertiary-bg) !important;
+  border-color: var(--bs-border-color) !important;
 }
 
 .env-option.active,
 .env-option.active:hover,
 .env-option.active:focus {
-  background: #eef2ff !important;
-  border-color: #6366f1 !important;
-  color: #4338ca !important;
-  small { color: #6366f1 !important; }
+  background: rgba(var(--bs-primary-rgb), .08) !important;
+  border-color: var(--bs-primary) !important;
+  color: var(--bs-primary) !important;
+  small { color: var(--bs-primary) !important; }
 }
 
 .env-option-text { flex: 1; min-width: 0; }
@@ -181,10 +181,10 @@ button.env-chip {
 // Card variant (login screen layout)
 // ---------------------------------------------------------------------------
 .env-card {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bs-border-color);
   border-radius: 14px;
   padding: 16px;
-  background: #fff;
+  background: var(--bs-secondary-bg);
 }
 .env-card-head {
   display: flex;
@@ -195,7 +195,7 @@ button.env-chip {
   flex-wrap: wrap;
 }
 .env-card-host {
-  font-size: 11px;
+  font-size: 14px;
   font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 }
 .env-card-grid {

@@ -100,7 +100,7 @@
             <a href="javascript:void(0);" class="tenant-link fw-medium" (click)="openTenant(item)">
               {{ item.tenantTitle || "—" }}
             </a>
-            <div class="text-muted font-size-12" *ngIf="item.note">{{ item.note }}</div>
+            <div class="text-muted font-size-14" *ngIf="item.note">{{ item.note }}</div>
           </div>
           <div>{{ item.dueDate | date: "d MMM yyyy" }}</div>
           <div class="text-end fw-medium" [class.text-danger]="item.isRefund">{{ item.amount | number: '1.0-2' }} {{ 'INST.EGP' | translate }}</div>
@@ -123,7 +123,7 @@
               <span class="spinner-border spinner-border-sm me-1" *ngIf="markingId === item.id"></span>
               {{ 'INST.MARK_PAID' | translate }}
             </button>
-            <span class="text-muted font-size-12" *ngIf="item.isPaid && item.paidDate">
+            <span class="text-muted font-size-14" *ngIf="item.isPaid && item.paidDate">
               {{ item.paidDate | date: "d MMM yyyy" }}
             </span>
           </div>

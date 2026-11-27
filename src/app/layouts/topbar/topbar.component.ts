@@ -5,6 +5,7 @@ import { LanguageService } from "../../core/services/language.service";
 import { TranslateService } from "@ngx-translate/core";
 import { User } from "src/app/auth/types";
 import { AuthenticationService } from "src/app/auth/services/auth.service";
+import { ThemeModeService } from "src/app/core/services/theme-mode.service";
 
 @Component({
   selector: "app-topbar",
@@ -34,7 +35,8 @@ export class TopbarComponent implements OnInit {
     private authService: AuthenticationService,
     public languageService: LanguageService,
     public translate: TranslateService,
-    public _cookiesService: CookieService
+    public _cookiesService: CookieService,
+    public themeMode: ThemeModeService
   ) {}
 
   listLang: any = [

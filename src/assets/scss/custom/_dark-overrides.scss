@@ -2,7 +2,7 @@
 // CRM, subscription section, installments, renewal-requests, dashboards).
 //
 // These pages were originally styled with hardcoded light colors (#fff cards,
-// #111827 text, #e5e7eb borders). Bootstrap 5.3 switches CSS variables on
+// var(--bs-body-bg) text, var(--bs-emphasis-color) borders). Bootstrap 5.3 switches CSS variables on
 // `[data-bs-theme="dark"]` but those custom rules bypass the variables, so we
 // re-declare them here inside a dark-theme guard.
 
@@ -22,15 +22,15 @@
   .env-menu,
   .dropdown-menu.env-menu,
   .message-box {
-    background-color: #1f2937 !important;
-    border-color: #374151 !important;
-    color: #e5e7eb !important;
+    background-color: var(--bs-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
+    color: var(--bs-emphasis-color) !important;
   }
 
   .kpi-card.kpi-clickable:hover,
   .plan-card:hover {
-    background-color: #232f42 !important;
-    border-color: #4b5563 !important;
+    background-color: var(--bs-tertiary-bg) !important;
+    border-color: var(--bs-gray-700) !important;
   }
 
   // ------------------------------------------------------------------
@@ -39,19 +39,19 @@
   .smart-table thead th,
   .history-row.history-head,
   .inst-row.inst-head {
-    background-color: #111827 !important;
-    color: #9ca3af !important;
-    border-color: #374151 !important;
+    background-color: var(--bs-body-bg) !important;
+    color: var(--bs-secondary-color) !important;
+    border-color: var(--bs-border-color) !important;
   }
 
   .smart-table tbody td,
   .history-row,
   .inst-row {
-    border-color: #2d3748 !important;
-    color: #e5e7eb;
+    border-color: var(--bs-tertiary-bg) !important;
+    color: var(--bs-emphasis-color);
   }
   .smart-table tbody tr:hover {
-    background-color: #232f42 !important;
+    background-color: var(--bs-tertiary-bg) !important;
   }
 
   .smart-table tbody td .fw-semibold.text-dark,
@@ -59,7 +59,7 @@
   .tenant-page .fw-semibold.text-dark,
   .contact-page .fw-semibold.text-dark,
   .crm-page .fw-semibold.text-dark {
-    color: #f3f4f6 !important;
+    color: var(--bs-emphasis-color) !important;
   }
 
   // ------------------------------------------------------------------
@@ -70,14 +70,14 @@
   .info-row-label,
   .plan-desc,
   .env-card-host {
-    color: #9ca3af !important;
+    color: var(--bs-secondary-color) !important;
   }
   .kpi-value,
   .info-value,
   .info-value-sm,
   .plan-name,
   .env-option-title {
-    color: #f9fafb !important;
+    color: var(--bs-emphasis-color) !important;
   }
   .kpi-sub,
   .info-sub,
@@ -86,7 +86,7 @@
   .plan-price-period,
   .plan-price-secondary,
   small.text-muted {
-    color: #9ca3af !important;
+    color: var(--bs-secondary-color) !important;
   }
 
   // ------------------------------------------------------------------
@@ -99,12 +99,12 @@
   .filter-select,
   .page-size-select,
   .form-select-clean {
-    background-color: #111827 !important;
-    color: #e5e7eb !important;
-    border-color: #374151 !important;
-    &::placeholder { color: #6b7280 !important; }
+    background-color: var(--bs-body-bg) !important;
+    color: var(--bs-emphasis-color) !important;
+    border-color: var(--bs-border-color) !important;
+    &::placeholder { color: var(--bs-secondary-color) !important; }
   }
-  .search-box .search-icon { color: #6b7280 !important; }
+  .search-box .search-icon { color: var(--bs-secondary-color) !important; }
 
   // ------------------------------------------------------------------
   // Dropdown menus (action menus, status dropdowns, env switcher)
@@ -113,37 +113,37 @@
   .contact-page .dropdown-menu,
   .crm-page .dropdown-menu,
   .env-menu {
-    background-color: #1f2937 !important;
-    border-color: #374151 !important;
+    background-color: var(--bs-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
 
     .dropdown-item {
-      color: #e5e7eb !important;
+      color: var(--bs-emphasis-color) !important;
       &:hover, &:focus {
-        background-color: #232f42 !important;
-        color: #ffffff !important;
+        background-color: var(--bs-tertiary-bg) !important;
+        color: var(--bs-emphasis-color) !important;
       }
     }
     .dropdown-divider {
-      border-color: #374151 !important;
+      border-color: var(--bs-border-color) !important;
     }
   }
 
   // Env-switcher options
   .env-option {
-    background-color: #1f2937 !important;
-    border-color: #374151 !important;
-    color: #e5e7eb !important;
-    small { color: #9ca3af !important; }
+    background-color: var(--bs-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
+    color: var(--bs-emphasis-color) !important;
+    small { color: var(--bs-secondary-color) !important; }
     &:hover {
-      background-color: #232f42 !important;
-      border-color: #4b5563 !important;
+      background-color: var(--bs-tertiary-bg) !important;
+      border-color: var(--bs-gray-700) !important;
     }
     &.active {
-      background-color: rgba(99, 102, 241, 0.18) !important;
-      border-color: #6366f1 !important;
-      color: #c7d2fe !important;
-      small { color: #a5b4fc !important; }
+      background-color: rgba(var(--bs-primary-rgb), 0.18) !important;
+      border-color: var(--bs-emphasis-color) !important;
+      color: var(--bs-emphasis-color) !important;
+      small { color: var(--bs-emphasis-color) !important; }
     }
   }
 
@@ -151,19 +151,19 @@
   // Pagination
   // ------------------------------------------------------------------
   .pagination-wrap .page-link {
-    background-color: #1f2937 !important;
-    border-color: #374151 !important;
-    color: #e5e7eb !important;
-    &:hover { background-color: #2d3748 !important; }
+    background-color: var(--bs-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
+    color: var(--bs-emphasis-color) !important;
+    &:hover { background-color: var(--bs-tertiary-bg) !important; }
   }
   .pagination-wrap .page-item.active .page-link {
-    background-color: #4f46e5 !important;
-    border-color: #4f46e5 !important;
+    background-color: var(--bs-emphasis-color) !important;
+    border-color: var(--bs-emphasis-color) !important;
     color: #fff !important;
   }
   .pagination-wrap .page-item.disabled .page-link {
-    background-color: #1f2937 !important;
-    color: #4b5563 !important;
+    background-color: var(--bs-secondary-bg) !important;
+    color: var(--bs-gray-700) !important;
   }
 
   // ------------------------------------------------------------------
@@ -172,9 +172,9 @@
   // ------------------------------------------------------------------
   .pill.pill-soft,
   .pill.pill-muted {
-    background-color: #374151 !important;
-    color: #d1d5db !important;
-    .pill-dot { background-color: #9ca3af; }
+    background-color: var(--bs-border-color) !important;
+    color: var(--bs-body-color) !important;
+    .pill-dot { background-color: var(--bs-secondary-color); }
   }
   .pill.pill-success   { background-color: rgba(16, 185, 129, 0.18) !important; color: #6ee7b7 !important; }
   .pill.pill-warning   { background-color: rgba(245, 158, 11, 0.18) !important; color: #fcd34d !important; }
@@ -211,92 +211,92 @@
   .smart-table .action-btn,
   a.action-btn,
   .btn-action {
-    background-color: #1f2937 !important;
-    border-color: #374151 !important;
-    color: #e5e7eb !important;
+    background-color: var(--bs-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
+    color: var(--bs-emphasis-color) !important;
     &:hover, &:focus {
-      background-color: #2d3748 !important;
-      border-color: #4b5563 !important;
-      color: #ffffff !important;
+      background-color: var(--bs-tertiary-bg) !important;
+      border-color: var(--bs-gray-700) !important;
+      color: var(--bs-emphasis-color) !important;
     }
   }
   .icon-btn {
-    color: #9ca3af !important;
-    &:hover { background-color: #2d3748 !important; color: #a5b4fc !important; }
+    color: var(--bs-secondary-color) !important;
+    &:hover { background-color: var(--bs-tertiary-bg) !important; color: var(--bs-emphasis-color) !important; }
   }
 
   // ------------------------------------------------------------------
   // Empty state text
   // ------------------------------------------------------------------
-  .empty-block .fw-semibold.text-dark { color: #f3f4f6 !important; }
-  .empty-block i.text-muted { color: #6b7280 !important; }
+  .empty-block .fw-semibold.text-dark { color: var(--bs-emphasis-color) !important; }
+  .empty-block i.text-muted { color: var(--bs-secondary-color) !important; }
 
   // ------------------------------------------------------------------
   // Section separators inside sub-shells (subscription, installments)
   // ------------------------------------------------------------------
   .sub-section, .sub-header, .inst-section, .inst-header {
-    border-color: #2d3748 !important;
+    border-color: var(--bs-tertiary-bg) !important;
   }
-  .history-table { border-color: #374151 !important; }
+  .history-table { border-color: var(--bs-border-color) !important; }
 
   // ------------------------------------------------------------------
   // Modal content when used from body-portal (env menu, etc.)
   // ------------------------------------------------------------------
   .modal-content {
-    background-color: #1f2937 !important;
-    border-color: #374151 !important;
-    color: #e5e7eb !important;
+    background-color: var(--bs-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
+    color: var(--bs-emphasis-color) !important;
   }
-  .modal-header, .modal-footer { border-color: #2d3748 !important; }
+  .modal-header, .modal-footer { border-color: var(--bs-tertiary-bg) !important; }
 
   // ------------------------------------------------------------------
-  // CRM Pipeline board — columns + cards were hardcoded to `#f5f6f8` and
+  // CRM Pipeline board — columns + cards were hardcoded to `var(--bs-emphasis-color)` and
   // `#fff` in their component SCSS. Re-declare them here for dark mode.
   // ------------------------------------------------------------------
   .crm-page .board-column {
-    background-color: #111827 !important;
-    border-color: #374151 !important;
+    background-color: var(--bs-body-bg) !important;
+    border-color: var(--bs-border-color) !important;
   }
   .crm-page .board-column .column-header {
-    background-color: #111827 !important;
-    border-color: #374151 !important;
-    color: #f3f4f6 !important;
+    background-color: var(--bs-body-bg) !important;
+    border-color: var(--bs-border-color) !important;
+    color: var(--bs-emphasis-color) !important;
 
     .count {
-      background-color: #1f2937 !important;
-      border-color: #374151 !important;
-      color: #9ca3af !important;
+      background-color: var(--bs-secondary-bg) !important;
+      border-color: var(--bs-border-color) !important;
+      color: var(--bs-secondary-color) !important;
     }
   }
   .crm-page .lead-card {
-    background-color: #1f2937 !important;
-    border-color: #374151 !important;
+    background-color: var(--bs-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
 
-    .lead-name  { color: #f9fafb !important; }
-    .lead-org   { color: #9ca3af !important; }
-    .lead-meta  { color: #9ca3af !important; }
-    .text-body  { color: #e5e7eb !important; }
+    .lead-name  { color: var(--bs-emphasis-color) !important; }
+    .lead-org   { color: var(--bs-secondary-color) !important; }
+    .lead-meta  { color: var(--bs-secondary-color) !important; }
+    .text-body  { color: var(--bs-emphasis-color) !important; }
   }
   .crm-page .lead-card:hover {
-    border-color: #4b5563 !important;
+    border-color: var(--bs-gray-700) !important;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
   }
-  .crm-page .column-empty { color: #6b7280 !important; }
+  .crm-page .column-empty { color: var(--bs-secondary-color) !important; }
 
   // ------------------------------------------------------------------
   // Lead-details: activity chips, status strip, timeline, notes
   // ------------------------------------------------------------------
   .crm-page .chip,
   .crm-page .step {
-    background-color: #1f2937 !important;
-    border-color: #374151 !important;
-    color: #e5e7eb !important;
+    background-color: var(--bs-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
+    color: var(--bs-emphasis-color) !important;
 
-    &.active, &.current { background-color: rgba(99, 102, 241, 0.2) !important; border-color: #6366f1 !important; color: #c7d2fe !important; }
+    &.active, &.current { background-color: rgba(var(--bs-primary-rgb), 0.2) !important; border-color: var(--bs-emphasis-color) !important; color: var(--bs-emphasis-color) !important; }
     &.done              { background-color: rgba(16, 185, 129, 0.18) !important; border-color: rgba(16, 185, 129, 0.45) !important; color: #6ee7b7 !important; }
   }
-  .crm-page .timeline-icon { background-color: #1f2937 !important; }
-  .crm-page .notes-box     { background-color: #111827 !important; color: #e5e7eb !important; border-color: #374151 !important; }
+  .crm-page .timeline-icon { background-color: var(--bs-secondary-bg) !important; }
+  .crm-page .notes-box     { background-color: var(--bs-body-bg) !important; color: var(--bs-emphasis-color) !important; border-color: var(--bs-border-color) !important; }
   .crm-page .wa-btn        { background-color: rgba(37, 211, 102, 0.15) !important; color: #34d399 !important; }
 
   // ------------------------------------------------------------------
@@ -309,16 +309,16 @@
   .tenant-page a.text-body,
   .contact-page a.text-body,
   .crm-page a.text-body {
-    color: #e5e7eb !important;
-    &:hover { color: #ffffff !important; }
+    color: var(--bs-emphasis-color) !important;
+    &:hover { color: var(--bs-emphasis-color) !important; }
   }
 
   // ------------------------------------------------------------------
   // Statistic mini blocks (agents page: Leads / Open / Won)
   // ------------------------------------------------------------------
-  .crm-page .stat-mini .v { color: #f9fafb !important; }
-  .crm-page .metric        { color: #f3f4f6 !important; }
-  .crm-page .metric.muted  { color: #6b7280 !important; }
+  .crm-page .stat-mini .v { color: var(--bs-emphasis-color) !important; }
+  .crm-page .metric        { color: var(--bs-emphasis-color) !important; }
+  .crm-page .metric.muted  { color: var(--bs-secondary-color) !important; }
   .crm-page .metric.danger { color: #fca5a5 !important; }
   .crm-page .metric.success { color: #6ee7b7 !important; }
 
@@ -329,82 +329,82 @@
   .smart-table tbody td,
   .history-row,
   .inst-row {
-    color: #e5e7eb !important;
+    color: var(--bs-emphasis-color) !important;
 
-    .fw-medium { color: #f3f4f6 !important; }
-    .text-muted { color: #9ca3af !important; }
+    .fw-medium { color: var(--bs-emphasis-color) !important; }
+    .text-muted { color: var(--bs-secondary-color) !important; }
   }
-  .smart-table tbody td.text-muted { color: #9ca3af !important; }
+  .smart-table tbody td.text-muted { color: var(--bs-secondary-color) !important; }
 
   // Renewal / installment pages — history rows numbers
   .history-row .fw-medium,
-  .inst-row .fw-medium { color: #f3f4f6 !important; }
+  .inst-row .fw-medium { color: var(--bs-emphasis-color) !important; }
 
   // ------------------------------------------------------------------
   // Info-tile numbers (subscription section, installments summary)
   // ------------------------------------------------------------------
   .info-tile .info-value,
   .info-tile .info-value-sm {
-    color: #f9fafb !important;
+    color: var(--bs-emphasis-color) !important;
   }
 
   // ------------------------------------------------------------------
   // KPI icon backgrounds — soften the pastel tints so they don't glow
   // ------------------------------------------------------------------
-  .kpi-icon.kpi-icon-primary  { background-color: rgba(99, 102, 241, 0.18) !important; color: #a5b4fc !important; }
+  .kpi-icon.kpi-icon-primary  { background-color: rgba(var(--bs-primary-rgb), 0.18) !important; color: var(--bs-emphasis-color) !important; }
   .kpi-icon.kpi-icon-success  { background-color: rgba(16, 185, 129, 0.18) !important; color: #6ee7b7 !important; }
   .kpi-icon.kpi-icon-info     { background-color: rgba(6, 182, 212, 0.18)  !important; color: #67e8f9 !important; }
   .kpi-icon.kpi-icon-warning  { background-color: rgba(245, 158, 11, 0.18) !important; color: #fcd34d !important; }
   .kpi-icon.kpi-icon-danger   { background-color: rgba(239, 68, 68, 0.18)  !important; color: #fca5a5 !important; }
-  .kpi-icon.kpi-icon-muted    { background-color: #374151 !important; color: #9ca3af !important; }
+  .kpi-icon.kpi-icon-muted    { background-color: var(--bs-border-color) !important; color: var(--bs-secondary-color) !important; }
 
   // ------------------------------------------------------------------
   // Tenant subscription page — tenant header card
   // ------------------------------------------------------------------
   .tenant-header {
-    background-color: #1f2937 !important;
-    border-color: #374151 !important;
-    .tenant-avatar { background-color: #4f46e5 !important; color: #fff !important; }
+    background-color: var(--bs-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
+    .tenant-avatar { background-color: var(--bs-emphasis-color) !important; color: #fff !important; }
   }
 
   // ------------------------------------------------------------------
   // Subscription section — limits (usage bars, badges)
   // ------------------------------------------------------------------
-  .limits-section .limit-row { background-color: transparent !important; border-color: #374151 !important; }
+  .limits-section .limit-row { background-color: transparent !important; border-color: var(--bs-border-color) !important; }
   .limit-badge {
-    background-color: #374151 !important;
-    color: #d1d5db !important;
+    background-color: var(--bs-border-color) !important;
+    color: var(--bs-body-color) !important;
     &.limit-badge-override { background-color: rgba(245, 158, 11, 0.18) !important; color: #fcd34d !important; }
-    &.limit-badge-period   { background-color: rgba(99, 102, 241, 0.18) !important; color: #a5b4fc !important; }
+    &.limit-badge-period   { background-color: rgba(var(--bs-primary-rgb), 0.18) !important; color: var(--bs-emphasis-color) !important; }
   }
-  .limit-bar  { background-color: #374151 !important; }
-  .limit-fill { background-color: #6366f1 !important;
+  .limit-bar  { background-color: var(--bs-border-color) !important; }
+  .limit-fill { background-color: var(--bs-emphasis-color) !important;
     &.limit-fill-warn   { background-color: #f59e0b !important; }
     &.limit-fill-danger { background-color: #ef4444 !important; }
   }
-  .limit-name    { color: #f3f4f6 !important; }
-  .limit-numbers { color: #9ca3af !important; }
+  .limit-name    { color: var(--bs-emphasis-color) !important; }
+  .limit-numbers { color: var(--bs-secondary-color) !important; }
 
   // ------------------------------------------------------------------
   // Tenant Domains modal (custom domains list, checklist)
   // ------------------------------------------------------------------
   .domain-row {
-    background-color: #1f2937 !important;
-    border-color: #374151 !important;
+    background-color: var(--bs-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
   }
-  .host-link { color: #a5b4fc !important; &:hover { color: #c7d2fe !important; } }
-  .checklist { color: #e5e7eb !important; }
+  .host-link { color: var(--bs-emphasis-color) !important; &:hover { color: var(--bs-emphasis-color) !important; } }
+  .checklist { color: var(--bs-emphasis-color) !important; }
   .checklist code {
-    background-color: #111827 !important;
+    background-color: var(--bs-body-bg) !important;
     color: #fcd34d !important;
-    border: 1px solid #374151;
+    border: 1px solid var(--bs-border-color);
     padding: 1px 4px;
     border-radius: 4px;
   }
   .pill.pill-primary {
-    background-color: rgba(99, 102, 241, 0.18) !important;
-    color: #a5b4fc !important;
-    .status-dot { background-color: #6366f1 !important; }
+    background-color: rgba(var(--bs-primary-rgb), 0.18) !important;
+    color: var(--bs-emphasis-color) !important;
+    .status-dot { background-color: var(--bs-emphasis-color) !important; }
   }
 
   // ------------------------------------------------------------------
@@ -418,9 +418,9 @@
   .installments-page .card,
   .subscription-section .card,
   .installments-section .card {
-    background-color: #1f2937 !important;
-    border-color: #374151 !important;
-    color: #e5e7eb !important;
+    background-color: var(--bs-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
+    color: var(--bs-emphasis-color) !important;
   }
 
   // Ensure any generic `.fw-bold`/`.fw-semibold` heading inside our cards is
@@ -433,7 +433,7 @@
   .installments-page .text-dark,
   .subscription-section .text-dark,
   .installments-section .text-dark {
-    color: #f3f4f6 !important;
+    color: var(--bs-emphasis-color) !important;
   }
 
   // ------------------------------------------------------------------
@@ -444,26 +444,26 @@
   .appointments-page .appointment-row,
   .crm-page .appointment-row,
   button.appointment-row {
-    background-color: #1f2937 !important;
-    border-color: #374151 !important;
-    color: #e5e7eb !important;
+    background-color: var(--bs-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
+    color: var(--bs-emphasis-color) !important;
 
     .fw-semibold.text-dark,
-    .text-dark { color: #f3f4f6 !important; }
-    .text-muted { color: #9ca3af !important; }
+    .text-dark { color: var(--bs-emphasis-color) !important; }
+    .text-muted { color: var(--bs-secondary-color) !important; }
   }
   .appointments-page .appointment-row:hover,
   .crm-page .appointment-row:hover,
   button.appointment-row:hover {
-    background-color: #232f42 !important;
-    border-color: #4b5563 !important;
+    background-color: var(--bs-tertiary-bg) !important;
+    border-color: var(--bs-gray-700) !important;
   }
 
   .appointments-page .appointment-when {
-    background-color: rgba(99, 102, 241, 0.15) !important;
-    border-color: rgba(99, 102, 241, 0.4) !important;
-    color: #e5e7eb !important;
-    > i { color: #a5b4fc !important; }
+    background-color: rgba(var(--bs-primary-rgb), 0.15) !important;
+    border-color: rgba(var(--bs-primary-rgb), 0.4) !important;
+    color: var(--bs-emphasis-color) !important;
+    > i { color: var(--bs-emphasis-color) !important; }
 
     &.fu-overdue  { background-color: rgba(239, 68, 68, 0.15) !important;
                     border-color: rgba(239, 68, 68, 0.4) !important;
@@ -471,37 +471,37 @@
     &.fu-today    { background-color: rgba(245, 158, 11, 0.15) !important;
                     border-color: rgba(245, 158, 11, 0.4) !important;
                     > i { color: #fcd34d !important; } }
-    &.fu-upcoming { background-color: rgba(99, 102, 241, 0.15) !important;
-                    border-color: rgba(99, 102, 241, 0.4) !important;
-                    > i { color: #a5b4fc !important; } }
+    &.fu-upcoming { background-color: rgba(var(--bs-primary-rgb), 0.15) !important;
+                    border-color: rgba(var(--bs-primary-rgb), 0.4) !important;
+                    > i { color: var(--bs-emphasis-color) !important; } }
   }
 
   .appointments-page .reminder-note {
-    background-color: rgba(99, 102, 241, 0.15) !important;
-    color: #c7d2fe !important;
-    border-color: rgba(99, 102, 241, 0.4) !important;
+    background-color: rgba(var(--bs-primary-rgb), 0.15) !important;
+    color: var(--bs-emphasis-color) !important;
+    border-color: rgba(var(--bs-primary-rgb), 0.4) !important;
   }
 
   // FullCalendar surfaces
   .appointments-page .fc {
-    --fc-border-color: #374151;
-    --fc-today-bg-color: rgba(99, 102, 241, 0.15);
-    --fc-neutral-bg-color: #111827;
-    --fc-button-bg-color: #1f2937;
-    --fc-button-border-color: #374151;
-    --fc-button-text-color: #e5e7eb;
-    --fc-button-hover-bg-color: #2d3748;
-    --fc-button-hover-border-color: #4b5563;
-    color: #e5e7eb;
+    --fc-border-color: var(--bs-border-color);
+    --fc-today-bg-color: rgba(var(--bs-primary-rgb), 0.15);
+    --fc-neutral-bg-color: var(--bs-body-bg);
+    --fc-button-bg-color: var(--bs-secondary-bg);
+    --fc-button-border-color: var(--bs-border-color);
+    --fc-button-text-color: var(--bs-emphasis-color);
+    --fc-button-hover-bg-color: var(--bs-tertiary-bg);
+    --fc-button-hover-border-color: var(--bs-gray-700);
+    color: var(--bs-emphasis-color);
 
-    .fc-toolbar-title    { color: #f3f4f6; }
+    .fc-toolbar-title    { color: var(--bs-emphasis-color); }
     .fc-daygrid-day-number,
     .fc-col-header-cell-cushion,
-    .fc-list-day-cushion { color: #d1d5db !important; }
-    .fc-list-day-cushion { background-color: #111827 !important; }
-    .fc-list-event:hover td { background-color: #232f42 !important; }
+    .fc-list-day-cushion { color: var(--bs-body-color) !important; }
+    .fc-list-day-cushion { background-color: var(--bs-body-bg) !important; }
+    .fc-list-event:hover td { background-color: var(--bs-tertiary-bg) !important; }
     .fc-list-event-title,
-    .fc-list-event-time  { color: #e5e7eb !important; }
+    .fc-list-event-time  { color: var(--bs-emphasis-color) !important; }
     .fc-day-other        { background-color: rgba(255, 255, 255, 0.02); }
   }
 
@@ -511,12 +511,12 @@
   .crm-page .pill.fu-today,
   .appointments-page .pill.fu-today    { background-color: rgba(245, 158, 11, 0.18) !important; color: #fcd34d !important; }
   .crm-page .pill.fu-upcoming,
-  .appointments-page .pill.fu-upcoming { background-color: rgba(99, 102, 241, 0.18) !important; color: #a5b4fc !important; }
+  .appointments-page .pill.fu-upcoming { background-color: rgba(var(--bs-primary-rgb), 0.18) !important; color: var(--bs-emphasis-color) !important; }
   .crm-page .pill.fu-none,
-  .appointments-page .pill.fu-none     { background-color: #374151 !important; color: #9ca3af !important; }
+  .appointments-page .pill.fu-none     { background-color: var(--bs-border-color) !important; color: var(--bs-secondary-color) !important; }
 
   // ------------------------------------------------------------------
   // Cairo font stays crisp on dark bg
   // ------------------------------------------------------------------
-  body { color: #e5e7eb; }
+  body { color: var(--bs-emphasis-color); }
 }

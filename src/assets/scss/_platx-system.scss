@@ -8,17 +8,17 @@
 // belongs here too, not in a component file where the next screen cannot find it.
 
 :root {
-  --px-surface: #ffffff;
-  --px-surface-muted: #f9fafb;
-  --px-border: #e9ecef;
+  --px-surface: var(--bs-secondary-bg);
+  --px-surface-muted: var(--bs-tertiary-bg);
+  --px-border: var(--bs-border-color);
 
-  --px-text: #111827;
-  --px-text-secondary: #374151;
-  --px-text-muted: #6b7280;
+  --px-text: var(--bs-emphasis-color);
+  --px-text-secondary: var(--bs-body-color);
+  --px-text-muted: var(--bs-secondary-color);
 
-  --px-primary: #556ee6;
-  --px-primary-soft: #f5f7ff;
-  --px-primary-border: #c7d2fe;
+  --px-primary: var(--bs-primary);
+  --px-primary-soft: rgba(var(--bs-primary-rgb), .06);
+  --px-primary-border: rgba(var(--bs-primary-rgb), .25);
 
   --px-success: #10b981;
   --px-success-soft: #ecfdf5;
@@ -34,7 +34,7 @@
   --px-danger-border: #fecaca;
   --px-danger-bg: #fef2f2;
 
-  --px-neutral-soft: #f3f4f6;
+  --px-neutral-soft: var(--bs-tertiary-bg);
 
   --px-radius: 10px;
   --px-radius-lg: 12px;
@@ -102,7 +102,7 @@
 }
 
 .info-label {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--px-text-muted);
   font-weight: 500;
 }
@@ -116,7 +116,7 @@
 }
 
 .info-sub {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--px-text-muted);
   margin-top: 2px;
 }
@@ -133,7 +133,7 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: var(--px-radius-pill);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
@@ -185,7 +185,7 @@
 
   &.pill-sm {
     padding: 3px 9px;
-    font-size: 11px;
+    font-size: 14px;
   }
 }
 
@@ -266,7 +266,7 @@
   background: var(--px-surface);
   border-radius: var(--px-radius-pill);
   padding: 3px 12px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--px-text-secondary);
 
   &:hover {

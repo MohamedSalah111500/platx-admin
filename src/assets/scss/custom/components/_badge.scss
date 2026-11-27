@@ -1,70 +1,44 @@
-// 
-// _badge.scss
-// 
-
-
 .badge {
-  &[href] {
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}secondary-bg);
-    }
-  }
+  line-height: 1.3;
+  vertical-align: middle;
+  font-weight: $font-weight-medium;
 }
 
-// Soft badge
-@mixin badge-variant-soft($bg) {
-  color: $bg;
-  background-color: rgba($bg, 0.18);
-
-  &[href] {
-    &:hover,
-    &:focus {
-      color: $bg;
-      text-decoration: none;
-      background-color: rgba($bg, 0.4);
-    }
-  }
-}
-
+// Status tags are neutral chips with a colored status dot; pill badges stay
+// solid because they are counters (notification counts).
 @each $color, $value in $theme-colors {
-  .badge {
-  &.bg-#{$color} {
-    &[href] {
-      &:hover,
-      &:focus {
-        background-color: darken($value, 4%) !important;
+  @if $color != "light" and $color != "dark" {
+    .badge.bg-#{$color}:not(.rounded-pill),
+    .badge.text-bg-#{$color}:not(.rounded-pill),
+    .badge-soft-#{$color} {
+      display: inline-flex;
+      align-items: center;
+      gap: .4em;
+      color: var(--#{$prefix}body-color) !important;
+      background-color: var(--#{$prefix}tertiary-bg) !important;
+      border: 1px solid var(--#{$prefix}border-color);
+
+      &::before {
+        content: "";
+        width: .5em;
+        height: .5em;
+        border-radius: 50%;
+        background-color: $value;
+        flex-shrink: 0;
       }
     }
   }
 }
 
-.badge{
-  &.bg-light{
-    color: var(--#{$prefix}body-color);
-
-    &[href] {
-      &:hover,
-      &:focus {
-        color: var(--#{$prefix}body-color);
-      }
-    }
-  }
+.badge.bg-light {
+  color: var(--#{$prefix}body-color);
 }
 
-.badge-soft-#{$color} {
-      @include badge-variant-soft($value);
-  }
-  
-}
-
-.rounded-pill{
-   padding-right: .6em;
-    padding-left: .6em;
-}
-
-// Dark badge
-
-.badge.bg-dark{
+.badge.bg-dark {
   color: var(--#{$prefix}light);
+}
+
+.rounded-pill {
+  padding-right: .65em;
+  padding-left: .65em;
 }

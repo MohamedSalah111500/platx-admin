@@ -168,7 +168,7 @@
   <div class="modal-header">
     <div>
       <h5 class="modal-title mb-1">{{ 'INST.PLAN.TITLE' | translate }}</h5>
-      <p class="text-muted mb-0 font-size-13">{{ 'INST.PLAN.SUBTITLE' | translate }}</p>
+      <p class="text-muted mb-0 font-size-14">{{ 'INST.PLAN.SUBTITLE' | translate }}</p>
     </div>
     <button type="button" class="btn-close" (click)="planModalRef?.hide()"></button>
   </div>
@@ -315,7 +315,7 @@
   </div>
   <form [formGroup]="form" (ngSubmit)="submit()">
     <div class="modal-body">
-      <div class="alert alert-info py-2 font-size-13" *ngIf="isRefundForm">
+      <div class="alert alert-info py-2 font-size-14" *ngIf="isRefundForm">
         <i class="mdi mdi-information-outline me-1"></i> {{ 'INST.REFUND_HINT' | translate }}
       </div>
       <div class="mb-3">

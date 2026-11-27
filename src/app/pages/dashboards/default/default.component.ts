@@ -186,7 +186,7 @@ export class DefaultComponent implements OnInit, OnDestroy {
         },
       ],
       xaxis: { categories: g.points.map((p) => this.monthLabel(p.label)) },
-      colors: ['#556ee6', '#34c38f', '#f1b44c'],
+      colors: ['#1f1f1f', '#34c38f', '#f1b44c'],
       legend: { position: 'bottom' },
       fill: { opacity: 1 },
     };

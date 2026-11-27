@@ -69,7 +69,7 @@
           <div class="fw-medium">#{{ item.id }}</div>
           <div>
             <div class="fw-medium">{{ item.tenantTitle || "—" }}</div>
-            <div class="text-muted font-size-12">{{ item.tenantId }}</div>
+            <div class="text-muted font-size-14">{{ item.tenantId }}</div>
           </div>
           <div>{{ item.requestedAt | date: "d MMM yyyy HH:mm" }}</div>
           <div>
@@ -88,7 +88,7 @@
             >
               {{ 'RENEWAL.HANDLE' | translate }}
             </button>
-            <span class="text-muted font-size-12" *ngIf="item.status !== RenewalRequestStatus.Pending">
+            <span class="text-muted font-size-14" *ngIf="item.status !== RenewalRequestStatus.Pending">
               {{ 'RENEWAL.HANDLED_AT' | translate }} {{ item.handledAt | date: "d MMM yyyy" }}
             </span>
           </div>

@@ -11,13 +11,13 @@
 .plan-price {
   font-size: 26px;
   font-weight: 700;
-  color: #111827;
+  color: var(--bs-emphasis-color);
   font-variant-numeric: tabular-nums;
 
   small {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
-    color: #6b7280;
+    color: var(--bs-secondary-color);
   }
 }
 
@@ -32,18 +32,18 @@
   li {
     padding: 8px 10px;
     border-radius: 8px;
-    background: #f9fafb;
+    background: var(--bs-tertiary-bg);
     text-align: center;
   }
 
   span {
     display: block;
-    font-size: 11px;
-    color: #6b7280;
+    font-size: 14px;
+    color: var(--bs-secondary-color);
   }
 
   strong {
     font-size: 14px;
-    color: #111827;
+    color: var(--bs-emphasis-color);
   }
 }

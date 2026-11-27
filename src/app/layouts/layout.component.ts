@@ -1,4 +1,5 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, inject } from "@angular/core";
+import { ThemeModeService } from "../core/services/theme-mode.service";
 
 @Component({
   selector: "app-layout",
@@ -6,10 +7,12 @@ import { Component, OnInit } from "@angular/core";
   styleUrls: ["./layout.component.scss"],
 })
 export class LayoutComponent implements OnInit {
+  private readonly themeMode = inject(ThemeModeService);
+
   ngOnInit(): void {
     const body = document.body;
-    body.setAttribute("data-bs-theme", "light");
-    body.setAttribute("data-sidebar", "dark");
+    this.themeMode.apply();
+    body.setAttribute("data-sidebar", "default");
     body.setAttribute("data-layout-size", "fluid");
     body.removeAttribute("data-topbar");
   }

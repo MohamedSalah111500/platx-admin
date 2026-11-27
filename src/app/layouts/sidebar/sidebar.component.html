@@ -6,8 +6,7 @@
   <div id="sidebar-menu">
     <!-- Left Menu Start -->
     <ul class="metismenu list-unstyled" id="side-menu" #sideMenu>
-      <!-- {{menuItems}} -->
-      @for (item of menuItems; track $index) {
+            @for (item of menuItems; track $index) {
       <ng-container>
         @if(item.isTitle){
         <li class="menu-title">{{ item.label | translate }}</li>
@@ -29,7 +28,7 @@
             @if(item.icon){
             <i class="bx {{ item.icon }}"></i>
             }
-            <span> {{ item.label | translate }}</span>
+            <span class="menu-item-label"> {{ item.label | translate }}</span>
             @if(item.badge){
             <span class="badge rounded-pill bg-{{item.badge.variant}} float-end">{{item.badge.text |
               translate}}</span>
@@ -49,17 +48,17 @@
                 @for (subSubitem of subitem.subItems; track $index) {
                 <li>
                   <a [attr.data-parent]="subSubitem.parentId" routerLink="{{subSubitem.link}}" routerLinkActive="active" class="side-nav-link-ref">
-                    {{ subSubitem.label | translate }}
+                    <span class="menu-item-label">{{ subSubitem.label | translate }}</span>
                   </a>
                 </li>
                 }
               </ul>}
               @else{
-              <a routerLink="{{subitem.link}}" class="side-nav-link-ref" [attr.data-parent]="subitem.parentId" routerLinkActive="active">
+              <a routerLink="{{subitem.link}}" class="side-nav-link-ref" [attr.data-parent]="subitem.parentId" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
                 @if(subitem.icon){
                   <i class="bx {{subitem.icon}}"></i>
                   }
-                 {{ subitem.label | translate}}
+                <span class="menu-item-label">{{ subitem.label | translate }}</span>
                 @if(subitem.badge){
                 <span class="badge rounded-pill bg-{{subitem.badge.variant}} float-end">{{subitem.badge.text |
                   translate}}</span>
@@ -80,7 +79,7 @@
 <!-- Sidebar -->
 
 <div class="vertical-menu">
-  <ngx-simplebar class="h-100" #componentRef>
+  <ngx-simplebar class="sidebar-scroll" #componentRef>
     @if(isCondensed){
     <div>
       <ng-container *ngTemplateOutlet="contentTemplate"></ng-container>

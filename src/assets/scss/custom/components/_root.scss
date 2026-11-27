@@ -1,116 +1,166 @@
-// 
-// root.scss
-//
-
-//theme-light
 :root {
-    // Topbar - Default Light
-    --#{$prefix}header-bg:                              #{$header-bg}; 
-    --#{$prefix}header-item-color:                      #{$header-item-color}; 
+    --#{$prefix}header-height:                          #{$header-height};
+    --#{$prefix}sidebar-width:                          #{$sidebar-width};
+    --#{$prefix}sidebar-collapsed-width:                #{$sidebar-collapsed-width};
+    --#{$prefix}footer-height:                          #{$footer-height};
 
-    // Topbar - Dark
-    --#{$prefix}header-dark-bg:                         #{$header-dark-bg}; 
-    --#{$prefix}header-dark-item-color:                 #{$header-dark-item-color}; 
-    
-    --#{$prefix}topbar-search-bg:                       #{$topbar-search-bg}; 
+    --#{$prefix}header-bg:                              #{$header-bg};
+    --#{$prefix}header-border-color:                    #{$header-border-color};
+    --#{$prefix}header-item-color:                      #{$header-item-color};
 
-    // Footer
-    --#{$prefix}footer-bg:                              #{$footer-bg}; 
-    --#{$prefix}footer-color:                           #{$footer-color}; 
+    --#{$prefix}sidebar-bg:                             #{$sidebar-bg};
+    --#{$prefix}sidebar-border-color:                   #{$sidebar-border-color};
+    --#{$prefix}sidebar-item-color:                     #{$sidebar-item-color};
+    --#{$prefix}sidebar-item-icon-color:                #{$sidebar-item-icon-color};
+    --#{$prefix}sidebar-item-hover-bg:                  #{$sidebar-item-hover-bg};
+    --#{$prefix}sidebar-item-hover-color:               #{$sidebar-item-hover-color};
+    --#{$prefix}sidebar-item-active-bg:                 #{$sidebar-item-active-bg};
+    --#{$prefix}sidebar-item-active-color:              #{$sidebar-item-active-color};
+    --#{$prefix}sidebar-title-color:                    #{$sidebar-title-color};
 
-    // Horizontal nav
-    --#{$prefix}topnav-bg:                              #{$topnav-bg}; 
-    --#{$prefix}menu-item-color:                        #{$menu-item-color}; 
-    --#{$prefix}menu-item-active-color:                 #{$menu-item-active-color}; 
+    --#{$prefix}footer-color:                           #{$footer-color};
 
-    // Boxed layout width
-    --#{$prefix}boxed-body-bg:                          #{$boxed-body-bg}; 
+    --#{$prefix}topnav-bg:                              #{$topnav-bg};
+    --#{$prefix}menu-item-color:                        #{$menu-item-color};
+    --#{$prefix}menu-item-active-color:                 #{$menu-item-active-color};
+
+    --#{$prefix}boxed-body-bg:                          #{$boxed-body-bg};
 
     --#{$prefix}display-none:                           #{$display-none};
     --#{$prefix}display-block:                          #{$display-block};
+
+    --app-header-bg:                                    #{$gray-900};
+    --app-header-bg-rgb:                                #{to-rgb($gray-900)};
 }
 
-//theme dark
+// Brand-derived tokens live on <body>: Bootstrap re-declares --bs-primary on
+// [data-bs-theme], and ThemeService writes the tenant color inline on body,
+// so anything computed from it must resolve at body level, not :root.
+body,
+body[data-bs-theme] {
+    --#{$prefix}primary-contrast:                       #{$white};
+    --#{$prefix}primary-hover:                          color-mix(in srgb, var(--#{$prefix}primary) 88%, #000);
+    --#{$prefix}primary-active:                         color-mix(in srgb, var(--#{$prefix}primary) 80%, #000);
+    --#{$prefix}primary-bg-subtle:                      color-mix(in srgb, var(--#{$prefix}primary) 10%, var(--#{$prefix}body-bg));
+    --#{$prefix}primary-border-subtle:                  color-mix(in srgb, var(--#{$prefix}primary) 35%, var(--#{$prefix}body-bg));
+    --#{$prefix}primary-text-emphasis:                  color-mix(in srgb, var(--#{$prefix}primary) 85%, #000);
+
+    --#{$prefix}link-color:                             var(--#{$prefix}primary);
+    --#{$prefix}link-color-rgb:                         var(--#{$prefix}primary-rgb);
+    --#{$prefix}link-hover-color:                       var(--#{$prefix}primary-hover);
+    --#{$prefix}link-hover-color-rgb:                   var(--#{$prefix}primary-rgb);
+
+    --tp-theme-9:                                       var(--#{$prefix}primary);
+    --tp-theme-7:                                       var(--#{$prefix}emphasis-color);
+    --tp-dashboard-secondary:                           #{$gray-900};
+    --tp-common-white:                                  var(--#{$prefix}secondary-bg);
+    --tp-heading-2:                                     var(--#{$prefix}emphasis-color);
+    --tp-text-body:                                     var(--#{$prefix}body-color);
+}
+
 @if $enable-dark-mode {
-    @include color-mode(dark, true) { 
-        // Topbar - Default Light
-        --#{$prefix}header-bg:                              #{$header-bg-dark}; 
-        --#{$prefix}header-item-color:                      #{$header-item-color-dark}; 
+    @include color-mode(dark, true) {
+        --#{$prefix}header-bg:                              #{$header-bg-dark};
+        --#{$prefix}header-border-color:                    #{$header-border-color-dark};
+        --#{$prefix}header-item-color:                      #{$header-item-color-dark};
 
-        // Topbar - Dark
-        --#{$prefix}header-dark-bg:                         #{$header-dark-bg-dark}; 
-        --#{$prefix}header-dark-item-color:                 #{$header-dark-item-color-dark}; 
-        --#{$prefix}topbar-search-bg:                       #{$topbar-search-bg-dark}; 
+        --#{$prefix}sidebar-bg:                             #{$sidebar-bg-dark};
+        --#{$prefix}sidebar-border-color:                   #{$sidebar-border-color-dark};
+        --#{$prefix}sidebar-item-color:                     #{$sidebar-item-color-dark};
+        --#{$prefix}sidebar-item-icon-color:                #{$sidebar-item-icon-color-dark};
+        --#{$prefix}sidebar-item-hover-bg:                  #{$sidebar-item-hover-bg-dark};
+        --#{$prefix}sidebar-item-hover-color:               #{$sidebar-item-hover-color-dark};
+        --#{$prefix}sidebar-item-active-bg:                 #{$sidebar-item-active-bg-dark};
+        --#{$prefix}sidebar-item-active-color:              #{$sidebar-item-active-color-dark};
+        --#{$prefix}sidebar-title-color:                    #{$sidebar-title-color-dark};
 
-        // Footer
-        --#{$prefix}footer-bg:                              #{$footer-bg-dark}; 
-        --#{$prefix}footer-color:                           #{$footer-color-dark}; 
+        --#{$prefix}footer-color:                           #{$footer-color-dark};
 
-        // Horizontal nav
-        --#{$prefix}topnav-bg:                              #{$topnav-bg-dark}; 
-        --#{$prefix}menu-item-color:                        #{$menu-item-color-dark}; 
-        --#{$prefix}menu-item-active-color:                 #{$menu-item-active-color-dark}; 
+        --#{$prefix}topnav-bg:                              #{$topnav-bg-dark};
+        --#{$prefix}menu-item-color:                        #{$menu-item-color-dark};
+        --#{$prefix}menu-item-active-color:                 #{$menu-item-active-color-dark};
 
-        // Boxed layout width
         --#{$prefix}boxed-body-bg:                          #{$boxed-body-bg-dark};
-
-        // component variable
-        --#{$prefix}light:                                      #{$body-tertiary-bg-dark};
-        --#{$prefix}light-rgb:                                  #{to-rgb($body-tertiary-bg-dark)};
-        --#{$prefix}dark:                                       #{$body-tertiary-color-dark};
-        --#{$prefix}dark-rgb:                                   #{to-rgb($body-tertiary-color-dark)};
 
         --#{$prefix}display-none:                           #{$display-none-dark};
         --#{$prefix}display-block:                          #{$display-block-dark};
 
-        .btn-light {
-            --#{$prefix}btn-color:                                         #{$body-secondary-color-dark};
-            --#{$prefix}btn-bg:                                            #{$body-tertiary-bg-dark};
-            --#{$prefix}btn-border-color:                                  #{$body-tertiary-bg-dark};
-        }
+        --#{$prefix}light:                                  #{$body-tertiary-bg-dark};
+        --#{$prefix}light-rgb:                              #{to-rgb($body-tertiary-bg-dark)};
+        --#{$prefix}dark:                                   #{$body-tertiary-color-dark};
+        --#{$prefix}dark-rgb:                               #{to-rgb($body-tertiary-color-dark)};
 
-        .btn-outline-light {
-            --#{$prefix}btn-color:                                         #{$body-secondary-color-dark};
-            --#{$prefix}btn-border-color:                                  #{$body-tertiary-bg-dark};
-        }
+        --app-header-bg:                                    #{$body-tertiary-bg-dark};
+        --app-header-bg-rgb:                                #{to-rgb($body-tertiary-bg-dark)};
 
         .btn-light,
         .btn-outline-light {
-            --#{$prefix}btn-hover-color:                        #{$body-secondary-color-dark};
-            --#{$prefix}btn-hover-bg:                           #{$body-tertiary-bg-dark};
-            --#{$prefix}btn-hover-border-color:                 #{$body-tertiary-bg-dark};
-            --#{$prefix}btn-active-color:                       #{$body-secondary-color-dark};
-            --#{$prefix}btn-active-bg:                          #{$body-tertiary-bg-dark};
-            --#{$prefix}btn-active-border-color:                #{$body-tertiary-bg-dark};
-            --#{$prefix}btn-focus-shadow-rgb:                   #{to-rgb($body-tertiary-bg-dark)};
+            --#{$prefix}btn-color:                          #{$body-color-dark};
+            --#{$prefix}btn-bg:                             #{$body-secondary-bg-dark};
+            --#{$prefix}btn-border-color:                   #{$border-color-translucent-dark};
+            --#{$prefix}btn-hover-color:                    #{$body-emphasis-color-dark};
+            --#{$prefix}btn-hover-bg:                       #{$body-tertiary-bg-dark};
+            --#{$prefix}btn-hover-border-color:             #{$border-color-translucent-dark};
+            --#{$prefix}btn-active-color:                   #{$body-emphasis-color-dark};
+            --#{$prefix}btn-active-bg:                      #{$body-tertiary-bg-dark};
+            --#{$prefix}btn-active-border-color:            #{$border-color-translucent-dark};
+            --#{$prefix}btn-focus-shadow-rgb:               #{to-rgb($body-tertiary-bg-dark)};
         }
 
         .btn-dark {
-            --#{$prefix}btn-bg:                                 #{$body-color-dark};
-            --#{$prefix}btn-border-color:                       #{$body-color-dark};
-            --#{$prefix}btn-hover-bg:                           #{$body-color-dark};
+            --#{$prefix}btn-bg:                             #{$body-emphasis-color-dark};
+            --#{$prefix}btn-border-color:                   #{$body-emphasis-color-dark};
+            --#{$prefix}btn-color:                          #{$body-bg-dark};
+            --#{$prefix}btn-hover-bg:                       #{$body-color-dark};
+            --#{$prefix}btn-hover-border-color:             #{$body-color-dark};
+            --#{$prefix}btn-hover-color:                    #{$body-bg-dark};
         }
 
         .btn-outline-dark {
-            --#{$prefix}btn-color:                              #{$body-color-dark};
-            --#{$prefix}btn-border-color:                       #{$body-color-dark};
-        }
-
-        .dropdown-menu { 
-            --#{$prefix}dropdown-border-width:                  1px;
+            --#{$prefix}btn-color:                          #{$body-color-dark};
+            --#{$prefix}btn-border-color:                   #{$border-color-translucent-dark};
         }
 
         .table-light {
-            --bs-table-color:                                   #a6b0cf;
-            --bs-table-bg:                                      #32394e;
-            --bs-table-border-color:                            #32394e;
+            --#{$prefix}table-color:                        #{$body-color-dark};
+            --#{$prefix}table-bg:                           #{$body-tertiary-bg-dark};
+            --#{$prefix}table-border-color:                 #{$border-color-dark};
         }
 
         .table-dark {
-            --bs-table-color:                                   #a6b0cf;
-            --bs-table-bg:                                      #32394e;
-            --bs-table-border-color:                            #3a425a;
+            --#{$prefix}table-color:                        #{$body-color-dark};
+            --#{$prefix}table-bg:                           #{$body-tertiary-bg-dark};
+            --#{$prefix}table-border-color:                 #{$border-color-translucent-dark};
         }
-
     }
+
+    body[data-bs-theme="dark"],
+    [data-bs-theme="dark"] body {
+        --#{$prefix}primary:                                #{$gray-200};
+        --#{$prefix}primary-rgb:                            #{to-rgb($gray-200)};
+        --#{$prefix}primary-contrast:                       #{$gray-900};
+        --#{$prefix}primary-hover:                          color-mix(in srgb, var(--#{$prefix}primary) 85%, #fff);
+        --#{$prefix}primary-active:                         color-mix(in srgb, var(--#{$prefix}primary) 75%, #fff);
+        --#{$prefix}primary-bg-subtle:                      color-mix(in srgb, var(--#{$prefix}primary) 18%, var(--#{$prefix}body-bg));
+        --#{$prefix}primary-border-subtle:                  color-mix(in srgb, var(--#{$prefix}primary) 40%, var(--#{$prefix}body-bg));
+        --#{$prefix}primary-text-emphasis:                  color-mix(in srgb, var(--#{$prefix}primary) 55%, #fff);
+
+        --#{$prefix}link-color:                             var(--#{$prefix}primary-text-emphasis);
+        --#{$prefix}link-hover-color:                       var(--#{$prefix}primary-active);
+
+        --tp-dashboard-secondary:                           #{$body-emphasis-color-dark};
+    }
+}
+
+body {
+    --#{$prefix}neutral-bg:                             #{$gray-900};
+    --#{$prefix}neutral-color:                          #{$white};
+    --#{$prefix}neutral-soft:                           #{$gray-200};
+}
+
+body[data-bs-theme="dark"],
+[data-bs-theme="dark"] body {
+    --#{$prefix}neutral-bg:                             #404040;
+    --#{$prefix}neutral-color:                          #ffffff;
+    --#{$prefix}neutral-soft:                           #333333;
 }

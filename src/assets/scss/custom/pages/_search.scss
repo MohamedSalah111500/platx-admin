@@ -1,0 +1,34 @@
+.search-box {
+    .form-control {
+        padding-inline-start: 2.25rem;
+    }
+
+    .search-icon {
+        font-size: 1rem;
+        position: absolute;
+        inset-inline-start: .75rem;
+        top: 0;
+        line-height: 38px;
+        color: var(--#{$prefix}tertiary-color);
+        pointer-events: none;
+    }
+
+    .search-box-input {
+        padding-inline-end: 2.25rem;
+    }
+
+    .search-action {
+        position: absolute;
+        inset-inline-end: .75rem;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+.contact-links a {
+    color: var(--#{$prefix}secondary-color);
+
+    &:hover {
+        color: var(--#{$prefix}emphasis-color);
+    }
+}

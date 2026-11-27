@@ -1,0 +1,26 @@
+.vertical-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+@media (max-width: 992px) {
+  .vertical-menu {
+    display: none;
+  }
+
+  body.sidebar-drawer-open .vertical-menu {
+    display: flex;
+  }
+}
+
+@media (min-width: 992.02px) {
+  body.sidebar-drawer-open .vertical-menu {
+    display: none;
+  }
+}

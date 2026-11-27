@@ -41,7 +41,7 @@ body[dir="rtl"] {
   }
 
   ol,
-  ul {
+  ul:not(.dropdown-menu) {
     padding-left: 0;
   }
 
@@ -60,25 +60,30 @@ body[dir="rtl"] {
     margin-right: 0;
   }
 
-  .btn-group > :not(.btn-check) + .btn {
-    border-radius: 0;
-    border-top-left-radius: $btn-border-radius;
-    border-bottom-left-radius: $btn-border-radius;
-  }
-
-  .btn-group > .btn:not(:last-child):not(.dropdown-toggle) {
-    border-radius: 0;
-    border-top-right-radius: $btn-border-radius;
-    border-bottom-right-radius: $btn-border-radius;
-  }
-
   .btn-group > {
+    .btn:not(:last-child):not(.dropdown-toggle),
+    .btn-group:not(:last-child) > .btn {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
     .btn:nth-child(n + 3),
     :not(.btn-check) + .btn,
     .btn-group:not(:first-child) > .btn {
-      border-radius: 0;
-      border-top-left-radius: $btn-border-radius;
-      border-bottom-left-radius: $btn-border-radius;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .btn:first-child,
+    .btn-check:first-child + .btn {
+      border-top-right-radius: var(--#{$prefix}btn-border-radius);
+      border-bottom-right-radius: var(--#{$prefix}btn-border-radius);
+    }
+
+    .btn:last-child,
+    .btn-group:last-child > .btn {
+      border-top-left-radius: var(--#{$prefix}btn-border-radius);
+      border-bottom-left-radius: var(--#{$prefix}btn-border-radius);
     }
 
     :not(.btn-check:first-child) + .btn,

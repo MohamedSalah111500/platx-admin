@@ -1,73 +1,8 @@
-//
-// _helper.scss
-//
-
-.font-size-10 {
-    font-size: 10px !important;
-}
-
-.font-size-11 {
-    font-size: 11px !important;
-}
-
-.font-size-12 {
-    font-size: 12px !important;
-}
-
-.font-size-13 {
-    font-size: 13px !important;
-}
-
-.font-size-14 {
-    font-size: 14px !important;
-}
-
-.font-size-15 {
-    font-size: 15px !important;
-}
-
-.font-size-16 {
-    font-size: 16px !important;
-}
-
-.font-size-17 {
-    font-size: 17px !important;
-}
-
-.font-size-18 {
-    font-size: 18px !important;
-}
-
-.font-size-20 {
-    font-size: 20px !important;
-}
-
-.font-size-22 {
-    font-size: 22px !important;
-}
-
-.font-size-24 {
-    font-size: 24px !important;
-}
-
-// Social
-.social-list-item {
-    height: 2rem;
-    width: 2rem;
-    line-height: calc(2rem - 4px);
-    display: block;
-    border: 2px solid $gray-500;
-    border-radius: 50%;
-    color: $gray-500;
-    text-align: center;
-    transition: all 0.4s;
-
-    &:hover {
-        color: var(--#{$prefix}secondary-color);
-        background-color: $gray-200;
+@each $size in 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24 {
+    .font-size-#{$size} {
+        font-size: #{$size}px !important;
     }
 }
-
 
 .w-xs {
     min-width: 80px;
@@ -89,16 +24,105 @@
     min-width: 160px;
 }
 
+.alert-dismissible .btn-close {
+    font-size: 10px;
+    padding: $alert-padding-y * 1.4 $alert-padding-x;
+}
 
-// alert
+.cursor-pointer,
+.c-pointer {
+    cursor: pointer !important;
+}
 
-.alert-dismissible {
-    .btn-close {
-        font-size: 10px;
-        padding: $alert-padding-y * 1.4 $alert-padding-x;
-    }
+.cursor-default {
+    cursor: default;
+}
+
+.max-w-fit {
+    max-width: fit-content;
+}
+
+.ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hide {
+    display: none !important;
+}
+
+.show {
+    display: block !important;
+}
+
+.bg-gray-100 {
+    background-color: var(--#{$prefix}tertiary-bg);
+}
+
+.text-secondary-color {
+    color: var(--tp-dashboard-secondary) !important;
+}
+
+.spinner-wrapper {
+    width: 100% !important;
+    display: flex;
+    min-height: 400px;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-img-background {
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 220px;
+    width: 300px;
+    border-radius: 0 0 var(--#{$prefix}border-radius) var(--#{$prefix}border-radius);
 }
 
 .chartjs-chart {
     max-height: 300px;
+}
+
+.rich-text {
+    overflow-wrap: anywhere;
+    unicode-bidi: plaintext;
+    max-width: 100%;
+
+    img,
+    video,
+    iframe,
+    svg {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    figure {
+        max-width: 100%;
+        margin: 0 0 0.75rem;
+    }
+
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        border-collapse: collapse;
+    }
+
+    td,
+    th {
+        border: 1px solid var(--#{$prefix}border-color);
+        padding: 0.375rem 0.75rem;
+        min-width: 5rem;
+        overflow-wrap: normal;
+    }
+
+    pre {
+        white-space: pre-wrap;
+    }
+
+    p:last-child {
+        margin-bottom: 0;
+    }
 }

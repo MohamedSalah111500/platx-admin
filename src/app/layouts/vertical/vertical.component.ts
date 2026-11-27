@@ -1,10 +1,8 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, HostListener } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 
 import { EventService } from '../../core/services/event.service';
 import { ApiEnvironmentService } from '../../core/services/api-environment.service';
-
-// import { SIDEBAR_TYPE } from "../layouts.model";
 
 @Component({
   selector: 'app-vertical',
@@ -27,13 +25,32 @@ export class VerticalComponent implements OnInit, AfterViewInit {
   ) {
     this.router.events.forEach((event) => {
       if (event instanceof NavigationEnd) {
-        document.body.classList.remove('sidebar-enable');
+        document.body.classList.remove('sidebar-drawer-open');
       }
     });
   }
 
   ngOnInit() {
     document.body.setAttribute('data-layout', 'vertical');
+    if (VerticalComponent.isMobileViewport()) {
+      document.body.classList.remove('sidebar-drawer-open', 'vertical-collpsed');
+    }
+  }
+
+  private static readonly MOBILE_MAX_WIDTH = 992;
+  private wasMobile = VerticalComponent.isMobileViewport();
+
+  private static isMobileViewport(): boolean {
+    return window.innerWidth <= VerticalComponent.MOBILE_MAX_WIDTH;
+  }
+
+  @HostListener('window:resize')
+  onResize() {
+    const isMobile = VerticalComponent.isMobileViewport();
+    if (isMobile === this.wasMobile) return;
+    this.wasMobile = isMobile;
+    document.body.classList.remove('sidebar-drawer-open', 'vertical-collpsed');
+    this.isCondensed = false;
   }
 
   isMobile() {
@@ -51,16 +68,9 @@ export class VerticalComponent implements OnInit, AfterViewInit {
     document.body.classList.toggle('right-bar-enabled');
   }
 
-  /**
-   * On mobile toggle button clicked
-   */
   onToggleMobileMenu() {
-    this.isCondensed = !this.isCondensed;
-    document.body.classList.toggle('sidebar-enable');
-    document.body.classList.toggle('vertical-collpsed');
-
-    if (window.screen.width <= 768) {
-      document.body.classList.remove('vertical-collpsed');
-    }
+    document.body.classList.remove('vertical-collpsed');
+    document.body.classList.toggle('sidebar-drawer-open');
+    this.isCondensed = document.body.classList.contains('sidebar-drawer-open');
   }
 }

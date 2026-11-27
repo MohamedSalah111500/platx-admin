@@ -1,0 +1,50 @@
+// Utilities pruned against actual template usage: unused groups are dropped,
+// groups only ever used without a breakpoint infix lose their responsive variants.
+
+@function static-utility($name) {
+    @return map-merge(map-get($utilities, $name), (responsive: false));
+}
+
+$utilities: map-merge(
+    $utilities,
+    (
+        "align-content": null,
+        "column-gap": static-utility("column-gap"),
+        "row-gap": null,
+        "gap": static-utility("gap"),
+        "align-self": static-utility("align-self"),
+        "flex-grow": static-utility("flex-grow"),
+        "flex-shrink": static-utility("flex-shrink"),
+        "flex-wrap": static-utility("flex-wrap"),
+        "flex": static-utility("flex"),
+        "float": static-utility("float"),
+        "object-fit": static-utility("object-fit"),
+        "margin": static-utility("margin"),
+        "margin-x": static-utility("margin-x"),
+        "margin-y": static-utility("margin-y"),
+        "padding-y": static-utility("padding-y"),
+        "padding-end": static-utility("padding-end"),
+        "padding-bottom": static-utility("padding-bottom"),
+        "padding-start": static-utility("padding-start"),
+        "link-opacity": null,
+        "link-offset": null,
+        "link-underline": null,
+        "link-underline-opacity": null,
+        "focus-ring": null,
+        "translate-middle": null,
+        "viewport-width": null,
+        "viewport-height": null,
+        "min-viewport-width": null,
+        "min-viewport-height": null,
+        "max-width": null,
+        "font-family": null,
+        "font-style": null,
+        "line-height": null,
+        "word-wrap": null,
+        "gradient": null,
+        "user-select": null,
+        "pointer-events": null,
+        "overflow-x": null,
+        "overflow-y": null,
+    )
+);

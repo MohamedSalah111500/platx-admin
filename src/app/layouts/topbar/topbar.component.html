@@ -8,19 +8,19 @@
       <div class="navbar-brand-box">
         <a routerLink="/" class="logo logo-dark">
           <span class="logo-sm">
-            <img src="assets/images/logo.svg" alt="" height="30" />
+            <img src="assets/images/brand/platx-icon.png" alt="PlatX" height="22" />
           </span>
           <span class="logo-lg">
-            <img src="assets/images/logo-color.png" alt="" height="30" />
+            <img src="assets/images/brand/platx-logo.png" alt="PlatX" height="34" />
           </span>
         </a>
 
         <a routerLink="/" class="logo logo-light">
           <span class="logo-sm">
-            <img src="assets/images/logo-light.svg" alt="" height="30" />
+            <img src="assets/images/brand/platx-icon.png" alt="PlatX" height="30" />
           </span>
           <span class="logo-lg">
-            <img src="assets/images/logo-color-white.png" alt="" height="30" />
+            <img src="assets/images/brand/platx-logo-white.png" alt="PlatX" height="34" />
           </span>
         </a>
       </div>
@@ -28,7 +28,6 @@
       <button
         type="button"
         class="btn btn-sm px-3 font-size-16 header-item"
-       
         id="vertical-menu-btn"
         (click)="toggleMobileMenu($event)">
         <i class="mdi mdi-menu"></i>
@@ -59,6 +58,17 @@
         </div>
       </div>
 
+      <div class="dropdown d-inline-block">
+        <button
+          type="button"
+          class="btn header-item noti-icon"
+          [attr.aria-label]="(themeMode.isDark ? 'HEADER.LIGHT_MODE' : 'HEADER.DARK_MODE') | translate"
+          [title]="(themeMode.isDark ? 'HEADER.LIGHT_MODE' : 'HEADER.DARK_MODE') | translate"
+          (click)="themeMode.toggle()">
+          <i class="bx" [ngClass]="themeMode.isDark ? 'bx-sun' : 'bx-moon'"></i>
+        </button>
+      </div>
+
       <div class="dropdown d-none d-lg-inline-block ms-1">
         <button
           type="button"
@@ -71,7 +81,7 @@
 
       <div class="dropdown d-inline-block" dropdown>
         <button type="button" class="btn header-item" dropdownToggle id="page-header-user-dropdown">
-          <span class="header-profile-initials rounded-circle">{{ userInitials }}</span>
+          <span class="avatar-xs d-inline-block align-middle"><span class="avatar-title rounded-circle font-size-14">{{ userInitials }}</span></span>
           <span class="d-none d-xl-inline-block ms-1">{{ user.firstName }} {{ user.lastName }}</span>
           <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
         </button>

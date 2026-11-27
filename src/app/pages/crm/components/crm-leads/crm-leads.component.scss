@@ -5,7 +5,7 @@
 
 .contact-cell {
   min-width: 190px;
-  a { color: #374151; font-size: 13px; }
+  a { color: var(--bs-body-color); font-size: 14px; }
   i.mdi { font-size: 14px; }
 }
 

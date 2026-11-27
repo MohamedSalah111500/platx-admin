@@ -1,97 +1,65 @@
-//
-// _buttons.scss
-//
-
 button,
 a {
     outline: none !important;
 }
 
-// Rounded Buttons
-.btn-rounded {
-    border-radius: 30px;
-}
-
 .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .375rem;
+    white-space: nowrap;
+
     &:focus {
         box-shadow: $btn-focus-box-shadow;
     }
 }
 
-// example 1
+.btn-rounded {
+    border-radius: var(--#{$prefix}btn-border-radius);
+}
 
-.btn-group-example {
-    .btn {
-        position: relative;
+.btn-light,
+.btn-secondary,
+.btn-outline-light,
+.btn-outline-secondary {
+    --#{$prefix}btn-color:                      var(--#{$prefix}emphasis-color);
+    --#{$prefix}btn-bg:                         var(--#{$prefix}secondary-bg);
+    --#{$prefix}btn-border-color:               var(--#{$prefix}border-color-translucent);
+    --#{$prefix}btn-hover-color:                var(--#{$prefix}emphasis-color);
+    --#{$prefix}btn-hover-bg:                   var(--#{$prefix}tertiary-bg);
+    --#{$prefix}btn-hover-border-color:         var(--#{$prefix}border-color-translucent);
+    --#{$prefix}btn-active-color:               var(--#{$prefix}emphasis-color);
+    --#{$prefix}btn-active-bg:                  var(--#{$prefix}tertiary-bg);
+    --#{$prefix}btn-active-border-color:        var(--#{$prefix}border-color-translucent);
+    --#{$prefix}btn-disabled-color:             var(--#{$prefix}tertiary-color);
+    --#{$prefix}btn-disabled-bg:                var(--#{$prefix}secondary-bg);
+    --#{$prefix}btn-disabled-border-color:      var(--#{$prefix}border-color);
+    --#{$prefix}btn-focus-shadow-rgb:           var(--#{$prefix}emphasis-color-rgb);
+}
 
-        &:first-child {
-            &::before {
-                display: none;
-            }
-        }
+.btn-link.text-danger {
+    color: var(--#{$prefix}secondary-color) !important;
 
-        &:before {
-            content: "OR";
-            position: absolute;
-            font-size: 10px;
-            width: 24px;
-            height: 24px;
-            line-height: 24px;
-            border-radius: 50%;
-            background-color: var(--#{$prefix}secondary-color);
-            color: var(--#{$prefix}secondary-bg);
-            border: 1px solid var(--#{$prefix}secondary-bg);
-            left: -12px;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 1;
-        }
+    &:hover,
+    &:focus {
+        color: var(--#{$prefix}danger) !important;
     }
 }
 
-// Example 2
-
-.btn-label {
-    position: relative;
-    padding-left: 44px;
-    .label-icon {
-        position: absolute;
-        width: 32px;
-        height: 100%;
-        left: 0;
-        top: 0;
-        background-color: rgba($white, 0.1);
-        border-right: 1px solid rgba($white, 0.1);
-        font-size: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    &.btn-light {
-        .label-icon {
-            background-color: rgba($dark, 0.1);
-            border-right: 1px solid rgba($dark, 0.2);
-        }
-    }
+.btn .label-icon {
+    font-size: 1rem;
 }
 
-
-.btn-group-vertical{
-    label {
-        margin-bottom: 0px;
-    }
+.btn-group-vertical label {
+    margin-bottom: 0;
 }
-
-
-//
-// Soft Buttons
-// 
 
 @mixin button-variant-soft($bg) {
     color: $bg;
-    background-color: rgba($bg, 0.1);
+    background-color: rgba($bg, .1);
     border-color: transparent;
-    transition: all 0.5s ease;
+
     &:hover,
     &:focus,
     &:active {
@@ -101,20 +69,18 @@ a {
     }
 }
 
-@each $color,
-$value in $theme-colors {
-    .btn-soft-#{$color} {
-        @include button-variant-soft($value);
+@each $color, $value in $theme-colors {
+    @if $color != "primary" {
+        .btn-soft-#{$color} {
+            @include button-variant-soft($value);
+        }
     }
 }
 
-.like-btn {
-    &.active {
-        .bx-heart {
-            color: $danger;
-            &:before {
-                content: "\ec8f";
-            }
-        }
+.like-btn.active .bx-heart {
+    color: $danger;
+
+    &:before {
+        content: "\ec8f";
     }
 }

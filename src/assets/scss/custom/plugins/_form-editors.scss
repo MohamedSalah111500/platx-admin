@@ -1,0 +1,61 @@
+.ck.ck-toolbar {
+  background-color: var(--#{$prefix}tertiary-bg) !important;
+  border: 1px solid var(--#{$prefix}border-color-translucent) !important;
+  border-radius: var(--#{$prefix}border-radius-sm) var(--#{$prefix}border-radius-sm) 0 0 !important;
+
+  .ck.ck-toolbar__separator {
+    background: var(--#{$prefix}border-color-translucent) !important;
+  }
+}
+
+.ck-reset_all :not(.ck-reset_all-excluded *),
+.ck.ck-reset_all {
+  color: var(--#{$prefix}body-color) !important;
+}
+
+.ck.ck-editor__main > .ck-editor__editable {
+  background-color: var(--#{$prefix}secondary-bg) !important;
+  color: var(--#{$prefix}body-color) !important;
+  border-radius: 0 0 var(--#{$prefix}border-radius-sm) var(--#{$prefix}border-radius-sm) !important;
+
+  &:not(.ck-focused) {
+    border-color: var(--#{$prefix}border-color-translucent) !important;
+  }
+
+  &.ck-focused {
+    border-color: var(--#{$prefix}primary) !important;
+    box-shadow: 0 0 0 3px rgba(var(--#{$prefix}primary-rgb), .15) !important;
+  }
+}
+
+.ck-editor__editable {
+  min-height: 100px !important;
+}
+
+.ck.ck-button:not(.ck-disabled):hover,
+a.ck.ck-button:not(.ck-disabled):hover,
+.ck.ck-button.ck-on,
+a.ck.ck-button.ck-on {
+  background-color: var(--#{$prefix}border-color) !important;
+}
+
+.ck-reset,
+.ck-input,
+.ck-link-form {
+  background-color: var(--#{$prefix}secondary-bg) !important;
+  border-color: var(--#{$prefix}border-color) !important;
+}
+
+.ck.ck-balloon-panel,
+.ck.ck-balloon-panel[class*="arrow_n"]::after {
+  border-color: var(--#{$prefix}border-color) !important;
+}
+
+.ck-powered-by {
+  display: none !important;
+}
+
+[dir="rtl"] .ck-content {
+  direction: rtl;
+  text-align: right;
+}

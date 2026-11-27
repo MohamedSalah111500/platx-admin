@@ -70,6 +70,8 @@
     },
     "LANGUAGE": "Language",
     "FULLSCREEN": "Full screen",
+    "DARK_MODE": "Dark mode",
+    "LIGHT_MODE": "Light mode",
     "TESTING_ENV": "Testing environment",
     "TESTING_ENV_HINT": "You are viewing data from the test API. Changes do not affect production."
   },

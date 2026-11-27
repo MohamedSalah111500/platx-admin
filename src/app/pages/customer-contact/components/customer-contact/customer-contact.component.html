@@ -146,7 +146,7 @@
                       </div>
                       <div class="name-wrap">
                         <div class="fw-semibold text-dark text-truncate">{{ item.name || '—' }}</div>
-                        <div class="font-size-12 text-muted text-truncate" *ngIf="item.email">
+                        <div class="font-size-14 text-muted text-truncate" *ngIf="item.email">
                           {{ (item.email || '').split('@')[1] }}
                         </div>
                       </div>
@@ -157,7 +157,7 @@
                     <div class="contact-cell">
                       <div class="d-flex align-items-center gap-2" *ngIf="item.email">
                         <i class="mdi mdi-email-outline text-primary"></i>
-                        <a href="mailto:{{ item.email }}" class="text-body font-size-13 text-truncate"
+                        <a href="mailto:{{ item.email }}" class="text-body font-size-14 text-truncate"
                           style="max-width:200px;">
                           {{ item.email }}
                         </a>
@@ -167,7 +167,7 @@
                       </div>
                       <div class="d-flex align-items-center gap-2 mt-1" *ngIf="item.phone">
                         <i class="mdi mdi-phone-outline text-success"></i>
-                        <a href="tel:{{ item.phone }}" class="text-body font-size-13">{{ item.phone }}</a>
+                        <a href="tel:{{ item.phone }}" class="text-body font-size-14">{{ item.phone }}</a>
                         <button type="button" class="icon-btn" [title]="'CONTACT.COPY_PHONE' | translate" (click)="copy(item.phone)">
                           <i class="mdi mdi-content-copy"></i>
                         </button>
@@ -178,8 +178,8 @@
 
                   <td>
                     <div class="message-preview" *ngIf="item.massage; else noMsg">
-                      <span class="text-body font-size-13">{{ truncate(item.massage, 70) }}</span>
-                      <a href="javascript:void(0)" class="ms-1 font-size-12" (click)="openMessage(item)"
+                      <span class="text-body font-size-14">{{ truncate(item.massage, 70) }}</span>
+                      <a href="javascript:void(0)" class="ms-1 font-size-14" (click)="openMessage(item)"
                         *ngIf="item.massage && item.massage.length > 70">
                         {{ 'CONTACT.READ_MORE' | translate }}
                       </a>
@@ -192,12 +192,12 @@
                       <span class="pill-dot"></span>
                       {{ typeLabel(item) | translate }}
                     </span>
-                    <div class="font-size-11 text-warning fw-medium mt-1" *ngIf="isConsultation(item)">
+                    <div class="font-size-14 text-warning fw-medium mt-1" *ngIf="isConsultation(item)">
                       <i class="mdi mdi-calendar-clock me-1"></i>
                       {{ item.preferredDate | date:'EEE, MMM d, y · h:mm a' }}
                     </div>
                     @if (item.platformRequest) {
-                    <div class="font-size-11 fw-semibold text-primary mt-1">
+                    <div class="font-size-14 fw-semibold text-primary mt-1">
                       {{ item.platformRequest.monthlyTotal | number }} {{ 'CONTACT.PLATFORM.CURRENCY' | translate }} / {{ 'CONTACT.PLATFORM.PER_MONTH' | translate }}
                     </div>
                     @if (item.createdTenantId) {
@@ -211,12 +211,12 @@
 
                   <td>
                     <div class="d-flex align-items-center gap-1">
-                      <span class="font-size-13 fw-medium text-dark">
+                      <span class="font-size-14 fw-medium text-dark">
                         {{ relativeCreated(item.createdAt) }}
                       </span>
                       <span *ngIf="isNew(item.createdAt)" class="pill pill-success new-badge">{{ 'CONTACT.NEW_BADGE' | translate }}</span>
                     </div>
-                    <div class="font-size-11 text-muted" *ngIf="item.createdAt">
+                    <div class="font-size-14 text-muted" *ngIf="item.createdAt">
                       {{ item.createdAt | date:'medium' }}
                     </div>
                   </td>
@@ -269,7 +269,7 @@
                     <div class="empty-block">
                       <i class="mdi mdi-email-search-outline font-size-32 text-muted mb-2 d-block"></i>
                       <div class="fw-semibold text-dark">{{ 'CONTACT.EMPTY_TITLE' | translate }}</div>
-                      <div class="text-muted font-size-13">{{ 'CONTACT.EMPTY_HINT' | translate }}</div>
+                      <div class="text-muted font-size-14">{{ 'CONTACT.EMPTY_HINT' | translate }}</div>
                     </div>
                   </td>
                 </tr>
@@ -353,7 +353,7 @@
               <div class="info-row-value">
                 <i class="mdi mdi-clock-outline text-muted me-1"></i>
                 {{ relativeCreated(selectedMessage.createdAt) }}
-                <span class="text-muted font-size-12 ms-1">
+                <span class="text-muted font-size-14 ms-1">
                   · {{ selectedMessage.createdAt | date:'medium' }}
                 </span>
               </div>
@@ -375,7 +375,7 @@
                 <span class="pill-dot"></span>
                 {{ (request.billingCycle === PLATFORM_BILLING_CYCLE.Annual ? 'CONTACT.PLATFORM.BILLING.ANNUAL' : 'CONTACT.PLATFORM.BILLING.SEMI_ANNUAL') | translate }}
               </span>
-              <div class="font-size-12 text-muted mt-1">
+              <div class="font-size-14 text-muted mt-1">
                 {{ 'CONTACT.PLATFORM.PERIOD_TOTAL' | translate: { months: billingPaidMonths(request) } }}:
                 <strong class="text-dark">{{ billingTotal(request) | number }} {{ 'CONTACT.PLATFORM.CURRENCY' | translate }}</strong>
               </div>

@@ -1,18 +1,13 @@
-
-// 
-// breadcrumb.scss
-//
-
-
-// Breadcrumb item arrow
 .breadcrumb-item {
     > a {
-        color: var(--#{$prefix}emphasis-color);
-    }
-    +.breadcrumb-item {
-        &::before {
-            font-family: "Material Design Icons";
+        color: var(--#{$prefix}secondary-color);
+
+        &:hover {
+            color: var(--#{$prefix}emphasis-color);
         }
     }
+
+    &.active {
+        color: var(--#{$prefix}emphasis-color);
+    }
 }
-  

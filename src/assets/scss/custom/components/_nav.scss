@@ -1,68 +1,127 @@
-// 
-// _nav.scss
-// 
-
-.nav-tabs,.nav-pills {
-  > li {
-      > a {
-          color: var(--#{$prefix}emphasis-color);
-          font-weight: $font-weight-medium;
-      }
-  }
-}
-
+.nav-tabs,
 .nav-pills {
+  > li > a,
   > a {
-      color: var(--#{$prefix}emphasis-color);  
-      font-weight: $font-weight-medium;
+    color: var(--#{$prefix}secondary-color);
+    font-weight: $font-weight-medium;
   }
 }
 
+.nav-tabs {
+  --#{$prefix}nav-tabs-border-width: 0;
+  --#{$prefix}nav-tabs-link-active-bg: transparent;
+  --#{$prefix}nav-tabs-link-active-border-color: transparent;
+  --#{$prefix}nav-tabs-link-hover-border-color: transparent;
+  gap: .25rem;
+  border-bottom: 1px solid var(--#{$prefix}border-color);
 
-.nav-tabs-custom {
-  border-bottom: 2px solid var(--#{$prefix}border-color);
-
-  .nav-item {
+  .nav-link {
     position: relative;
-    color: var(--#{$prefix}body-color);
-    .nav-link {
-      border: none;
+    padding: .625rem .75rem;
+    color: var(--#{$prefix}secondary-color);
+    font-weight: $font-weight-medium;
+    border: 0;
+    border-radius: 0;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: -1px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--#{$prefix}emphasis-color);
+      opacity: 0;
+    }
+
+    &:hover {
+      color: var(--#{$prefix}emphasis-color);
+    }
+
+    &.active {
+      color: var(--#{$prefix}emphasis-color);
+      background: transparent;
 
       &::after {
-        content: "";
-        background: $primary;
-        height: 2px;
-        position: absolute;
-        width: 100%;
-        left: 0;
-        bottom: -1px;
-        transition: all 250ms ease 0s;
-        transform: scale(0);
+        opacity: 1;
       }
-
-      &.active{
-        color: $primary;
-        &:after{
-          transform: scale(1);
-        }
-      }
-
     }
   }
 }
 
+.nav-tabs-custom {
+  border-bottom: 1px solid var(--#{$prefix}border-color);
 
-// vertical nav
+  .nav-item {
+    position: relative;
+    color: var(--#{$prefix}body-color);
 
-.vertical-nav{
-  .nav{
-      .nav-link{
-          padding: 24px 16px;
-          text-align: center;
-          margin-bottom: 8px;
-          .nav-icon{
-              font-size: 24px;
-          }
-      }
+    .nav-link.active {
+      color: var(--#{$prefix}emphasis-color);
+    }
+  }
+}
+
+.tab-content-flush > * {
+  > .card,
+  > .row > [class*="col"] > .card {
+    margin-bottom: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+
+    > .card-body {
+      padding: 0;
+    }
+  }
+
+  > .row {
+    margin-top: 0 !important;
+  }
+}
+
+.nav-pills {
+  gap: .25rem;
+
+  .nav-link {
+    padding: .5rem .875rem;
+    font-weight: $font-weight-medium;
+    color: var(--#{$prefix}secondary-color);
+
+    &:hover:not(.active) {
+      background: var(--#{$prefix}tertiary-bg);
+      color: var(--#{$prefix}emphasis-color);
+    }
+  }
+}
+
+.nav-segmented {
+  display: inline-flex;
+  padding: .25rem;
+  gap: .125rem;
+  background: var(--#{$prefix}tertiary-bg);
+  border-radius: var(--#{$prefix}border-radius-sm);
+
+  .nav-link {
+    padding: .375rem .875rem;
+    border-radius: calc(var(--#{$prefix}border-radius-sm) - 2px);
+    color: var(--#{$prefix}secondary-color);
+    font-weight: $font-weight-medium;
+
+    &.active {
+      background: var(--#{$prefix}secondary-bg);
+      color: var(--#{$prefix}emphasis-color);
+      box-shadow: var(--#{$prefix}box-shadow-sm);
+    }
+  }
+}
+
+.vertical-nav .nav .nav-link {
+  padding: 24px 16px;
+  text-align: center;
+  margin-bottom: 8px;
+
+  .nav-icon {
+    font-size: 24px;
   }
 }

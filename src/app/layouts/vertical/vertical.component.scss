@@ -11,7 +11,7 @@ $banner-height: 32px;
   align-items: center;
   justify-content: center;
   padding: 0 16px;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.3px;
   white-space: nowrap;
   overflow: hidden;
@@ -43,12 +43,11 @@ $banner-height: 32px;
   padding-top: $banner-height;
 
   #page-topbar { top: $banner-height; }
-  .vertical-menu { top: calc(70px + #{$banner-height}); }
+  .vertical-menu { top: calc(60px + #{$banner-height}); }
 }
 
 @media (max-width: 575px) {
   .env-banner {
-    font-size: 11px;
     .env-banner-sep, & > span:last-child { display: none; }
   }
 }

@@ -4,7 +4,7 @@
       <div class="modal-header">
         <div>
           <h5 class="modal-title mb-0">{{ 'DOMAINS.TITLE' | translate }}</h5>
-          <div class="text-muted font-size-13" *ngIf="tenant">
+          <div class="text-muted font-size-14" *ngIf="tenant">
             {{ tenant.title }} <span class="mx-1">·</span> platx.net/{{ tenant.domain }}
           </div>
         </div>
@@ -17,7 +17,7 @@
             <input type="text" class="form-control" formControlName="host"
               [placeholder]="'DOMAINS.HOST_PLACEHOLDER' | translate" autocomplete="off"
               (blur)="normalizeHostInput()" dir="ltr" />
-            <div class="text-danger font-size-12 mt-1" *ngIf="addForm.get('host')?.touched && addForm.get('host')?.hasError('pattern')">
+            <div class="text-danger font-size-14 mt-1" *ngIf="addForm.get('host')?.touched && addForm.get('host')?.hasError('pattern')">
               {{ 'DOMAINS.INVALID' | translate }}
             </div>
           </div>
@@ -58,7 +58,7 @@
                   </button>
                 </ng-container>
                 <ng-container *ngIf="domainToRemove?.id === d.id">
-                  <span class="font-size-13 text-danger">{{ 'DOMAINS.UNLINK_ASK' | translate }}</span>
+                  <span class="font-size-14 text-danger">{{ 'DOMAINS.UNLINK_ASK' | translate }}</span>
                   <button type="button" class="btn btn-danger btn-sm" [disabled]="saving" (click)="confirmRemove()">{{ 'DOMAINS.YES' | translate }}</button>
                   <button type="button" class="btn btn-light btn-sm" (click)="cancelRemove()">{{ 'DOMAINS.NO' | translate }}</button>
                 </ng-container>

@@ -3,7 +3,7 @@
   .info-value-sm {
     font-size: 16px;
     font-weight: 600;
-    color: #111827;
+    color: var(--bs-emphasis-color);
     margin-top: 6px;
   }
 
@@ -14,17 +14,17 @@
   }
 
   .btn-action {
-    border: 1px solid #e5e7eb;
-    background: #fff;
-    color: #111827;
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-secondary-bg);
+    color: var(--bs-emphasis-color);
     font-weight: 500;
     font-size: 14px;
     padding: 8px 16px;
     border-radius: 8px;
 
     &:hover:not(:disabled) {
-      background: #f9fafb;
-      border-color: #d1d5db;
+      background: var(--bs-tertiary-bg);
+      border-color: var(--bs-border-color);
     }
 
     &:disabled {
@@ -33,7 +33,7 @@
   }
 
   .history-table {
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--bs-border-color);
     border-radius: 10px;
     overflow: hidden;
   }
@@ -42,9 +42,9 @@
     display: grid;
     grid-template-columns: 2fr 1.2fr 1.2fr 1.2fr 1fr;
     padding: 14px 18px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--bs-border-color);
     font-size: 14px;
-    color: #111827;
+    color: var(--bs-emphasis-color);
     align-items: center;
 
     &:last-child {
@@ -54,10 +54,10 @@
   }
 
   .history-head {
-    background: #f9fafb;
-    font-size: 12px;
+    background: var(--bs-tertiary-bg);
+    font-size: 14px;
     text-transform: uppercase;
-    color: #6b7280;
+    color: var(--bs-secondary-color);
     font-weight: 600;
     letter-spacing: 0.4px;
   }
@@ -76,9 +76,9 @@
 
   .limit-row {
     padding: 10px 12px;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--bs-border-color);
     border-radius: 8px;
-    background: #fff;
+    background: var(--bs-secondary-bg);
   }
 
   .limit-meta {
@@ -90,13 +90,13 @@
   }
 
   .limit-name {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
-    color: #111827;
+    color: var(--bs-emphasis-color);
   }
 
   .limit-badge {
-    font-size: 11px;
+    font-size: 14px;
     padding: 2px 8px;
     border-radius: 999px;
     font-weight: 500;
@@ -107,14 +107,14 @@
     }
 
     &.limit-badge-period {
-      background: #f3f4f6;
-      color: #6b7280;
+      background: var(--bs-tertiary-bg);
+      color: var(--bs-secondary-color);
     }
   }
 
   .limit-bar {
     height: 5px;
-    background: #f3f4f6;
+    background: var(--bs-tertiary-bg);
     border-radius: 999px;
     overflow: hidden;
     margin-bottom: 3px;
@@ -138,8 +138,8 @@
   .limit-numbers {
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
-    color: #6b7280;
+    font-size: 14px;
+    color: var(--bs-secondary-color);
     margin-bottom: 4px;
   }
 
@@ -150,7 +150,7 @@
   }
 
   .btn-xs {
-    font-size: 12px;
+    font-size: 14px;
     padding: 4px 10px;
     border-radius: 6px;
   }

@@ -1,12 +1,5 @@
-//
-// _dropdown.scss
-//
-
 .dropdown-menu {
-  box-shadow: $box-shadow-lg;
-  animation-name: DropDownSlide;
-  animation-duration: 0.3s;
-  animation-fill-mode: both;
+  box-shadow: $box-shadow;
   margin: 0;
   position: absolute;
   z-index: 1000;
@@ -16,27 +9,45 @@
   }
 }
 
+.dropdown-item {
+  border-radius: calc(var(--#{$prefix}border-radius-sm) - 1px);
+  cursor: pointer;
+}
 
+.dropdown-toggle::after {
+  display: none;
+}
+
+.card-drop,
+.conversation-list .dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--#{$prefix}border-radius-sm);
+  color: var(--#{$prefix}secondary-color);
+  font-size: 1.125rem;
+
+  &:hover {
+    color: var(--#{$prefix}emphasis-color);
+    background-color: var(--#{$prefix}tertiary-bg);
+  }
+}
 
 .dropdown-menu-end[style] {
   left: auto !important;
   right: 0 !important;
 }
 
+.dropdown.d-inline-block.show {
+  display: inline-block !important;
+}
+
 .dropdown-menu[data-popper-placement^="right"],
 .dropdown-menu[data-popper-placement^="top"],
 .dropdown-menu[data-popper-placement^="left"] {
   top: auto !important;
-  animation: none !important;
-}
-
-@keyframes DropDownSlide {
-  100% {
-    transform: translateY(0);
-  }
-  0% {
-    transform: translateY(10px);
-  }
 }
 
 @media (min-width: 600px) {
@@ -49,24 +60,7 @@
   }
 }
 
-// Dropdown Mega Menu
-
-.dropdown-mega {
-  position: static !important;
-}
-
-.dropdown-megamenu[style] {
-  padding: 20px;
-  left: 20px !important;
-  right: 20px !important;
-}
-
-// Dropdown size
-
-.dropdown-mega-menu-xl {
-  width: 40rem;
-}
-
-.dropdown-mega-menu-lg {
-  width: 26rem;
+.dropup .dropdown-menu {
+  inset: auto auto auto 0 !important;
+  transform: translateY(-160px) !important;
 }

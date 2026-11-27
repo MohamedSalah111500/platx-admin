@@ -39,7 +39,7 @@
                   <div class="d-flex align-items-start justify-content-between gap-2">
                     <div>
                       <h5 class="mb-1">{{ plan.displayName || plan.name }}</h5>
-                      <div class="text-muted font-size-12" dir="ltr">{{ plan.name }}</div>
+                      <div class="text-muted font-size-14" dir="ltr">{{ plan.name }}</div>
                     </div>
                     @if (plan.isCustom) {
                     <span class="badge bg-primary-subtle text-primary">{{ 'PLANS.CUSTOM_BADGE' | translate }}</span>
@@ -52,7 +52,7 @@
                     {{ plan.monthlyPrice | number }}
                     <small>{{ 'CONTACT.PLATFORM.CURRENCY' | translate }} / {{ 'CONTACT.PLATFORM.PER_MONTH' | translate }}</small>
                   </div>
-                  <div class="text-muted font-size-12">
+                  <div class="text-muted font-size-14">
                     {{ 'PLANS.YEARLY' | translate }}: {{ plan.yearlyPrice | number }} {{ 'CONTACT.PLATFORM.CURRENCY' | translate }}
                   </div>
 

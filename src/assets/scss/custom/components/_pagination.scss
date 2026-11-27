@@ -1,19 +1,21 @@
-// 
-// _pagination.scss
-// 
+.pagination {
+    --#{$prefix}pagination-active-bg:            var(--#{$prefix}emphasis-color);
+    --#{$prefix}pagination-active-border-color:  var(--#{$prefix}emphasis-color);
+    --#{$prefix}pagination-active-color:         var(--#{$prefix}body-bg);
+    --#{$prefix}pagination-focus-box-shadow:     none;
+}
 
-// Pagination rounded (Custom)
-.pagination-rounded {
-    .page-link {
-        border-radius: 30px !important;
-        margin: 0 3px !important;
-        border: none;
-        width: 32px;
-        height: 32px;
-        padding: 0;
-        text-align: center;
-        line-height: 32px;
-        padding-left: 10px;
-        padding-right: 10px;
-    }
+.page-link {
+    display: inline-table;
+}
+
+.pagination-rounded .page-link {
+    border-radius: $border-radius-pill !important;
+    margin: 0 3px !important;
+    border: none;
+    width: 32px;
+    height: 32px;
+    padding: 0 10px;
+    text-align: center;
+    line-height: 32px;
 }

@@ -1,89 +1,67 @@
-//
-// authentication.scss
-//
+.account-pages {
+    min-height: 100vh;
+    background-color: var(--#{$prefix}tertiary-bg);
 
+    .card {
+        box-shadow: var(--#{$prefix}box-shadow-sm);
+    }
 
-// authentication home icon
+    p > a:not(.btn) {
+        color: var(--#{$prefix}primary);
+        font-weight: $font-weight-semibold;
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1.5px;
+
+        &:hover {
+            color: var(--#{$prefix}primary-hover);
+        }
+    }
+}
+
 .home-btn {
     position: absolute;
     top: 15px;
-    right: 25px;
+    inset-inline-end: 25px;
 }
 
-// auth 2
-
-.auth-logo{
-    .auth-logo-dark{
+.auth-logo {
+    .auth-logo-dark {
         display: var(--#{$prefix}display-block);
     }
-    .auth-logo-light{
+
+    .auth-logo-light {
         display: var(--#{$prefix}display-none);
     }
 }
 
-.auth-body-bg{
+.auth-body-bg {
     background-color: var(--#{$prefix}secondary-bg);
 }
 
-
-// auth-pass-inputgroup
-
-.auth-pass-inputgroup{
-    input[type="input"] + .btn .mdi-eye-outline{
-        &:before{
-            content: "\F06D1";
-        }
-    }
-}
-
-// authentication full page
-
-.auth-full-bg{
-    background-color: rgba($primary, 0.25);
+.auth-full-bg {
+    background-color: var(--#{$prefix}primary-bg-subtle);
     display: flex;
 
-    @media (min-width: 1200px){
+    @media (min-width: 1200px) {
         height: 100vh;
     }
-
-
-    &::before{
-        content: "";
-        position: absolute;
-        width: 300px;
-        height: 300px;
-        border-radius: 50%;
-    }
-
-    .bg-overlay{
-       // background: url("../../../images/bg-auth-overlay.png");
-        background-size: cover;
-        background-repeat: no-repeat;
-        background-position: center;
-    }
 }
 
-.auth-full-page-content{
+.auth-full-page-content {
     display: flex;
 
-    @media (min-width: 1200px){
+    @media (min-width: 1200px) {
         min-height: 100vh;
     }
 }
 
-.auth-review-carousel{
-    &.owl-theme {
-        .owl-dots {
-            .owl-dot{
-                span{
-                    background-color: rgba($primary, 0.25);
-                }
-                &.active, &:hover{
-                    span{
-                        background-color: $primary;
-                    }
-                }
-            }
-        }
+.profile-user-wid {
+    margin-top: -26px;
+
+    .avatar-title {
+        background-color: var(--#{$prefix}secondary-bg) !important;
+        border: 1px solid var(--#{$prefix}border-color-translucent);
+        box-shadow: var(--#{$prefix}box-shadow-sm);
+        padding: 6px;
     }
 }

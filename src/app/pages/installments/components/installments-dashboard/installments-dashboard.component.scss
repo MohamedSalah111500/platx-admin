@@ -2,12 +2,12 @@
 
   .form-select-clean {
     border-radius: 8px;
-    border-color: #e5e7eb;
+    border-color: var(--bs-border-color);
     font-size: 14px;
   }
 
   .history-table {
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--bs-border-color);
     border-radius: 10px;
     overflow: hidden;
   }
@@ -16,9 +16,9 @@
     display: grid;
     grid-template-columns: 2fr 1.2fr 1fr 1.2fr 1fr;
     padding: 14px 18px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--bs-border-color);
     font-size: 14px;
-    color: #111827;
+    color: var(--bs-emphasis-color);
     align-items: center;
     gap: 12px;
 
@@ -29,10 +29,10 @@
   }
 
   .history-head {
-    background: #f9fafb;
-    font-size: 12px;
+    background: var(--bs-tertiary-bg);
+    font-size: 14px;
     text-transform: uppercase;
-    color: #6b7280;
+    color: var(--bs-secondary-color);
     font-weight: 600;
     letter-spacing: 0.4px;
   }

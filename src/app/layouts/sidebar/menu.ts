@@ -45,18 +45,16 @@ export const MENU: MenuItem[] = [
     ],
   },
   {
-    id: 2,
+    id: 6,
     label: "MENUITEMS.MANAGE_TENANT.TEXT",
-    icon: "bx-cog",
+    icon: "bx-buildings",
     link: "/tenant",
   },
   {
-    id: 2,
+    id: 7,
     label: "MENUITEMS.CUSTOMER_CONTACT.TEXT",
-    icon: "bx-user",
+    icon: "bx-message-square-dots",
     link: "/customer-contact",
-    // Shared with the sales team, but per person: the row shows for a CRM user
-    // only when the owner granted him this page.
     roles: ["SuperAdmin", "CrmSupervisor", "CrmAgent"],
     page: CrmPage.CustomerContact,
   },
@@ -113,9 +111,7 @@ export const MENU: MenuItem[] = [
   {
     id: 3,
     label: "MENUITEMS.MANAGEMENT.TEXT",
-    icon: "bx-cog",
-    // Plans is the one row here the owner can share, so the section opens for a
-    // CRM user who was granted it; the other rows stay owner-only.
+    icon: "bx-receipt",
     roles: ["SuperAdmin", "CrmSupervisor", "CrmAgent"],
     page: CrmPage.Plans,
     subItems: [

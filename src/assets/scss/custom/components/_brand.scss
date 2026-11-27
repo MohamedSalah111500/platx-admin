@@ -1,0 +1,227 @@
+// Everything tinted by the tenant primary color resolves through
+// --bs-primary at runtime, so a single setProperty() re-brands the UI.
+
+.btn-primary {
+    --#{$prefix}btn-color:                  var(--#{$prefix}primary-contrast);
+    --#{$prefix}btn-bg:                     var(--#{$prefix}primary);
+    --#{$prefix}btn-border-color:           var(--#{$prefix}primary);
+    --#{$prefix}btn-hover-color:            var(--#{$prefix}primary-contrast);
+    --#{$prefix}btn-hover-bg:               var(--#{$prefix}primary-hover);
+    --#{$prefix}btn-hover-border-color:     var(--#{$prefix}primary-hover);
+    --#{$prefix}btn-active-color:           var(--#{$prefix}primary-contrast);
+    --#{$prefix}btn-active-bg:              var(--#{$prefix}primary-active);
+    --#{$prefix}btn-active-border-color:    var(--#{$prefix}primary-active);
+    --#{$prefix}btn-disabled-color:         var(--#{$prefix}primary-contrast);
+    --#{$prefix}btn-disabled-bg:            var(--#{$prefix}primary);
+    --#{$prefix}btn-disabled-border-color:  var(--#{$prefix}primary);
+    --#{$prefix}btn-focus-shadow-rgb:       var(--#{$prefix}primary-rgb);
+}
+
+.btn-outline-primary {
+    --#{$prefix}btn-color:                  var(--#{$prefix}primary);
+    --#{$prefix}btn-border-color:           var(--#{$prefix}primary);
+    --#{$prefix}btn-hover-color:            var(--#{$prefix}primary-contrast);
+    --#{$prefix}btn-hover-bg:               var(--#{$prefix}primary);
+    --#{$prefix}btn-hover-border-color:     var(--#{$prefix}primary);
+    --#{$prefix}btn-active-color:           var(--#{$prefix}primary-contrast);
+    --#{$prefix}btn-active-bg:              var(--#{$prefix}primary-active);
+    --#{$prefix}btn-active-border-color:    var(--#{$prefix}primary-active);
+    --#{$prefix}btn-disabled-color:         var(--#{$prefix}primary);
+    --#{$prefix}btn-disabled-border-color:  var(--#{$prefix}primary);
+    --#{$prefix}btn-focus-shadow-rgb:       var(--#{$prefix}primary-rgb);
+}
+
+.btn-soft-primary {
+    color: var(--#{$prefix}primary);
+    background-color: rgba(var(--#{$prefix}primary-rgb), .1);
+    border-color: transparent;
+
+    &:hover,
+    &:focus,
+    &:active {
+        color: var(--#{$prefix}primary-contrast);
+        background-color: var(--#{$prefix}primary);
+        border-color: transparent;
+    }
+}
+
+.btn-link {
+    --#{$prefix}btn-color:                  var(--#{$prefix}primary);
+    --#{$prefix}btn-hover-color:            var(--#{$prefix}primary-hover);
+    --#{$prefix}btn-active-color:           var(--#{$prefix}primary-active);
+    --#{$prefix}btn-focus-shadow-rgb:       var(--#{$prefix}primary-rgb);
+}
+
+.form-check-input {
+    &:focus {
+        border-color: var(--#{$prefix}primary);
+        box-shadow: 0 0 0 3px rgba(var(--#{$prefix}primary-rgb), .15);
+    }
+
+    &:checked,
+    &[type=checkbox]:indeterminate {
+        background-color: var(--#{$prefix}primary);
+        border-color: var(--#{$prefix}primary);
+    }
+}
+
+.form-switch .form-check-input:focus:not(:checked) {
+    --#{$prefix}form-switch-bg: #{escape-svg($form-switch-bg-image)};
+}
+
+.form-range {
+    &::-webkit-slider-thumb {
+        background-color: var(--#{$prefix}primary);
+    }
+
+    &::-moz-range-thumb {
+        background-color: var(--#{$prefix}primary);
+    }
+}
+
+.nav-pills {
+    --#{$prefix}nav-pills-link-active-bg:        var(--#{$prefix}neutral-bg);
+    --#{$prefix}nav-pills-link-active-color:     var(--#{$prefix}neutral-color);
+}
+
+.dropdown-menu {
+    --#{$prefix}dropdown-link-active-bg:         var(--#{$prefix}tertiary-bg);
+    --#{$prefix}dropdown-link-active-color:      var(--#{$prefix}emphasis-color);
+}
+
+.list-group {
+    --#{$prefix}list-group-active-bg:            var(--#{$prefix}tertiary-bg);
+    --#{$prefix}list-group-active-border-color:  var(--#{$prefix}border-color);
+    --#{$prefix}list-group-active-color:         var(--#{$prefix}emphasis-color);
+}
+
+.alert-primary {
+    --#{$prefix}alert-color:                     var(--#{$prefix}emphasis-color);
+    --#{$prefix}alert-bg:                        var(--#{$prefix}tertiary-bg);
+    --#{$prefix}alert-border-color:              var(--#{$prefix}border-color);
+    --#{$prefix}alert-link-color:                var(--#{$prefix}primary);
+}
+
+.progress,
+.progress-stacked {
+    --#{$prefix}progress-bar-bg:                 var(--#{$prefix}primary);
+    --#{$prefix}progress-bar-color:              var(--#{$prefix}primary-contrast);
+}
+
+ui-switch .switch.checked {
+    background-color: var(--#{$prefix}primary);
+    border-color: var(--#{$prefix}primary);
+}
+
+.ngx-slider {
+    .ngx-slider-pointer,
+    .ngx-slider-selection,
+    .ngx-slider-tick.ngx-slider-selected {
+        background-color: var(--#{$prefix}primary) !important;
+    }
+}
+
+.ng-select {
+    .ng-select-container {
+        color: var(--#{$prefix}body-color);
+        background-color: var(--#{$prefix}secondary-bg);
+        border-color: var(--#{$prefix}border-color-translucent);
+        border-radius: $input-border-radius;
+    }
+
+    &.ng-select-multiple .ng-select-container,
+    &.ng-select-single .ng-select-container {
+        min-height: $input-height;
+    }
+
+    &.ng-select-single .ng-select-container {
+        height: $input-height;
+    }
+
+    &.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+        border-color: var(--#{$prefix}primary);
+        box-shadow: 0 0 0 3px rgba(var(--#{$prefix}primary-rgb), .15);
+    }
+
+    &.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
+        background-color: var(--#{$prefix}tertiary-bg);
+        color: var(--#{$prefix}emphasis-color);
+        border: 1px solid var(--#{$prefix}border-color);
+        border-radius: .25rem;
+    }
+}
+
+.ng-dropdown-panel {
+    background-color: var(--#{$prefix}secondary-bg);
+    border-color: var(--#{$prefix}border-color);
+    box-shadow: var(--#{$prefix}box-shadow);
+    border-radius: var(--#{$prefix}border-radius-sm);
+
+    .ng-dropdown-panel-items .ng-option {
+        color: var(--#{$prefix}body-color);
+        background-color: var(--#{$prefix}secondary-bg);
+
+        &.ng-option-marked {
+            background-color: var(--#{$prefix}tertiary-bg);
+            color: var(--#{$prefix}emphasis-color);
+        }
+
+        &.ng-option-selected,
+        &.ng-option-selected.ng-option-marked {
+            background-color: var(--#{$prefix}tertiary-bg);
+            color: var(--#{$prefix}emphasis-color);
+            font-weight: 500;
+        }
+    }
+}
+
+// Decorative primary tints are neutralised app-wide: the brand color is
+// reserved for primary buttons, links and the active sidebar icon.
+.bg-primary-subtle,
+.bg-soft-primary,
+.avatar-title.bg-primary {
+    background-color: var(--#{$prefix}neutral-soft) !important;
+}
+
+.bg-primary-subtle .text-primary,
+.bg-soft-primary.text-primary,
+.avatar-title.bg-primary.text-primary {
+    color: var(--#{$prefix}emphasis-color) !important;
+}
+
+.border-primary {
+    border-color: var(--#{$prefix}border-color-translucent) !important;
+}
+
+.card-header.bg-primary {
+    background-color: transparent !important;
+    color: var(--#{$prefix}emphasis-color) !important;
+}
+
+.text-primary:not(a):not(.btn):not(.dropdown-item) {
+    color: var(--#{$prefix}emphasis-color) !important;
+}
+
+i.text-primary,
+.text-primary > i {
+    color: var(--#{$prefix}secondary-color) !important;
+}
+
+.bg-primary:not(.btn):not(.badge):not(.progress-bar):not(.avatar-title):not(.card-header) {
+    background-color: var(--#{$prefix}neutral-bg) !important;
+    color: var(--#{$prefix}neutral-color);
+}
+
+i.text-info,
+i.text-success,
+i.text-warning,
+i.text-secondary,
+.dropdown-item > i:not(.text-danger),
+.btn-link > i:not(.text-danger) {
+    color: var(--#{$prefix}secondary-color) !important;
+}
+
+.bg-info:not(.btn):not(.badge):not(.progress-bar) {
+    background-color: var(--#{$prefix}tertiary-bg) !important;
+    color: var(--#{$prefix}emphasis-color);
+}

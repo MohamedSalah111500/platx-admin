@@ -104,7 +104,7 @@
                   <option [ngValue]="100">{{ 'TENANT.PER_PAGE' | translate: { count: 100 } }}</option>
                 </select>
               </div>
-              <button type="button" class="btn btn-outline-secondary align-self-end" [disabled]="loading"
+              <button type="button" class="btn btn-light align-self-end" [disabled]="loading"
                 (click)="refresh()" [title]="'TENANT.REFRESH' | translate">
                 <i class="mdi mdi-refresh" [class.mdi-spin]="loading"></i>
               </button>
@@ -145,8 +145,8 @@
                       </div>
                       <div class="name-wrap">
                         <div class="fw-semibold text-dark text-truncate">{{ item.title }}</div>
-                        <div class="font-size-12 text-muted text-truncate">
-                          <i class="mdi mdi-web font-size-11 me-1"></i>{{ item.domain || '—' }}
+                        <div class="font-size-14 text-muted text-truncate">
+                          <i class="mdi mdi-web font-size-14 me-1"></i>{{ item.domain || '—' }}
                         </div>
                       </div>
                     </div>
@@ -154,11 +154,11 @@
 
                   <!-- Contact -->
                   <td>
-                    <div class="font-size-13" *ngIf="item.email">
+                    <div class="font-size-14" *ngIf="item.email">
                       <i class="mdi mdi-email-outline text-primary me-1"></i>
                       <a href="mailto:{{ item.email }}" class="text-body">{{ item.email }}</a>
                     </div>
-                    <div class="font-size-12 text-muted" *ngIf="item.phoneNumber">
+                    <div class="font-size-14 text-muted" *ngIf="item.phoneNumber">
                       <i class="mdi mdi-phone-outline me-1"></i>{{ item.phoneNumber }}
                     </div>
                     <span *ngIf="!item.email && !item.phoneNumber" class="text-muted">—</span>
@@ -172,7 +172,7 @@
                       </div>
                     </ng-container>
                     <ng-template #noPlan>
-                      <div class="text-muted font-size-13">{{ 'TENANT.NO_PLAN' | translate }}</div>
+                      <div class="text-muted font-size-14">{{ 'TENANT.NO_PLAN' | translate }}</div>
                     </ng-template>
                   </td>
 
@@ -183,7 +183,7 @@
                         <span class="pill-dot"></span>
                         {{ subPillLabel(meta) }}
                       </span>
-                      <div class="font-size-11 text-muted mt-1" *ngIf="meta.sub">
+                      <div class="font-size-14 text-muted mt-1" *ngIf="meta.sub">
                         {{ 'TENANT.RENEWAL.ENDS' | translate }} {{ meta.sub.endDate | date:'mediumDate' }}
                       </div>
                     </ng-container>
@@ -191,10 +191,10 @@
 
                   <!-- Created -->
                   <td>
-                    <div class="font-size-13 fw-medium text-dark">
+                    <div class="font-size-14 fw-medium text-dark">
                       {{ relativeCreated(item.creationTime) }}
                     </div>
-                    <div class="font-size-11 text-muted">
+                    <div class="font-size-14 text-muted">
                       {{ item.creationTime | date:'mediumDate' }}
                     </div>
                   </td>
@@ -263,7 +263,7 @@
                     <div class="empty-block">
                       <i class="mdi mdi-domain-off font-size-32 text-muted mb-2 d-block"></i>
                       <div class="fw-semibold text-dark">{{ 'TENANT.EMPTY_TITLE' | translate }}</div>
-                      <div class="text-muted font-size-13">{{ 'TENANT.EMPTY_HINT' | translate }}</div>
+                      <div class="text-muted font-size-14">{{ 'TENANT.EMPTY_HINT' | translate }}</div>
                     </div>
                   </td>
                 </tr>

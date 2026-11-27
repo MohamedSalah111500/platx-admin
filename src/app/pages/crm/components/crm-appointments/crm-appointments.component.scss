@@ -1,26 +1,26 @@
 .appointments-page {
   // FullCalendar chrome — align with the rest of the CRM look
   ::ng-deep .fc {
-    --fc-border-color: #e5e7eb;
+    --fc-border-color: var(--bs-border-color);
     --fc-page-bg-color: transparent;
-    --fc-today-bg-color: rgba(99, 102, 241, 0.06);
-    --fc-neutral-bg-color: #f9fafb;
-    --fc-button-bg-color: #f3f4f6;
-    --fc-button-border-color: #e5e7eb;
-    --fc-button-text-color: #111827;
-    --fc-button-hover-bg-color: #e5e7eb;
-    --fc-button-hover-border-color: #d1d5db;
-    --fc-button-active-bg-color: #4f46e5;
-    --fc-button-active-border-color: #4f46e5;
+    --fc-today-bg-color: rgba(var(--bs-primary-rgb), 0.06);
+    --fc-neutral-bg-color: var(--bs-tertiary-bg);
+    --fc-button-bg-color: var(--bs-tertiary-bg);
+    --fc-button-border-color: var(--bs-border-color);
+    --fc-button-text-color: var(--bs-emphasis-color);
+    --fc-button-hover-bg-color: var(--bs-border-color);
+    --fc-button-hover-border-color: var(--bs-border-color);
+    --fc-button-active-bg-color: var(--bs-primary);
+    --fc-button-active-border-color: var(--bs-primary);
     font-family: inherit;
 
     .fc-toolbar-title { font-size: 16px; font-weight: 700; }
-    .fc-button { text-transform: none; font-size: 13px; border-radius: 8px; }
+    .fc-button { text-transform: none; font-size: 14px; border-radius: 8px; }
     .fc-button-active { color: #fff !important; }
-    .fc-daygrid-day-number { font-size: 12px; color: #6b7280; text-decoration: none; }
-    .fc-event { border-radius: 6px; font-size: 12px; padding: 2px 4px; cursor: pointer; }
+    .fc-daygrid-day-number { font-size: 14px; color: var(--bs-secondary-color); text-decoration: none; }
+    .fc-event { border-radius: 6px; font-size: 14px; padding: 2px 4px; cursor: pointer; }
     .fc-event:hover { filter: brightness(0.92); }
-    .fc-list-event:hover td { background: #f9fafb; }
+    .fc-list-event:hover td { background: var(--bs-tertiary-bg); }
   }
 
   .reminder-note {
@@ -28,11 +28,11 @@
     align-items: center;
     gap: 8px;
     padding: 10px 14px;
-    background: #eef2ff;
+    background: rgba(var(--bs-primary-rgb), .08);
     color: #3730a3;
-    border: 1px solid #c7d2fe;
+    border: 1px solid rgba(var(--bs-primary-rgb), .3);
     border-radius: 10px;
-    font-size: 13px;
+    font-size: 14px;
     i { font-size: 18px; }
   }
 
@@ -50,12 +50,12 @@
     justify-content: space-between;
     gap: 8px;
     padding: 10px 12px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--bs-border-color);
     border-radius: 10px;
-    background: #fff;
+    background: var(--bs-secondary-bg);
     cursor: pointer;
     transition: border-color 0.15s ease, background 0.15s ease;
-    &:hover { border-color: #d1d5db; background: #f9fafb; }
+    &:hover { border-color: var(--bs-border-color); background: var(--bs-tertiary-bg); }
   }
 
   .appointment-when {
@@ -64,22 +64,22 @@
     gap: 12px;
     padding: 14px;
     border-radius: 10px;
-    background: #eef2ff;
-    border: 1px solid #c7d2fe;
+    background: rgba(var(--bs-primary-rgb), .08);
+    border: 1px solid rgba(var(--bs-primary-rgb), .3);
     margin-bottom: 16px;
 
-    > i { font-size: 22px; color: #4f46e5; margin-top: 2px; }
+    > i { font-size: 22px; color: var(--bs-primary); margin-top: 2px; }
 
     &.fu-overdue  { background: #fef2f2; border-color: #fecaca; > i { color: #b91c1c; } }
     &.fu-today    { background: #fffbeb; border-color: #fde68a; > i { color: #b45309; } }
-    &.fu-upcoming { background: #eef2ff; border-color: #c7d2fe; > i { color: #4f46e5; } }
+    &.fu-upcoming { background: rgba(var(--bs-primary-rgb), .08); border-color: rgba(var(--bs-primary-rgb), .3); > i { color: var(--bs-primary); } }
   }
 
   // Follow-up state pills (mini)
   .pill.fu-overdue  { background: #fee2e2; color: #b91c1c; }
   .pill.fu-today    { background: #fef3c7; color: #92400e; }
-  .pill.fu-upcoming { background: #eef2ff; color: #4338ca; }
-  .pill.fu-none     { background: #f3f4f6; color: #6b7280; }
+  .pill.fu-upcoming { background: rgba(var(--bs-primary-rgb), .08); color: var(--bs-primary); }
+  .pill.fu-none     { background: var(--bs-tertiary-bg); color: var(--bs-secondary-color); }
 
   @media (max-width: 575px) {
     ::ng-deep .fc .fc-toolbar {
@@ -93,43 +93,43 @@
 // Dark-mode adjustments for the calendar (surface, borders, today highlight)
 [data-bs-theme="dark"] .appointments-page {
   ::ng-deep .fc {
-    --fc-border-color: #374151;
-    --fc-today-bg-color: rgba(99, 102, 241, 0.15);
-    --fc-neutral-bg-color: #111827;
-    --fc-button-bg-color: #1f2937;
-    --fc-button-border-color: #374151;
-    --fc-button-text-color: #e5e7eb;
+    --fc-border-color: var(--bs-body-color);
+    --fc-today-bg-color: rgba(var(--bs-primary-rgb), 0.15);
+    --fc-neutral-bg-color: var(--bs-emphasis-color);
+    --fc-button-bg-color: var(--bs-emphasis-color);
+    --fc-button-border-color: var(--bs-body-color);
+    --fc-button-text-color: var(--bs-border-color);
     --fc-button-hover-bg-color: #2d3748;
-    --fc-button-hover-border-color: #4b5563;
+    --fc-button-hover-border-color: var(--bs-body-color);
 
-    .fc-daygrid-day-number { color: #9ca3af; }
-    .fc-col-header-cell-cushion { color: #d1d5db; }
-    .fc-list-day-cushion { background: #111827 !important; color: #d1d5db; }
+    .fc-daygrid-day-number { color: var(--bs-secondary-color); }
+    .fc-col-header-cell-cushion { color: var(--bs-border-color); }
+    .fc-list-day-cushion { background: var(--bs-emphasis-color) !important; color: var(--bs-border-color); }
     .fc-list-event:hover td { background: #232f42 !important; }
-    .fc-list-event-title, .fc-list-event-time { color: #e5e7eb; }
+    .fc-list-event-title, .fc-list-event-time { color: var(--bs-border-color); }
   }
 
   .reminder-note {
-    background: rgba(99, 102, 241, 0.15);
-    color: #c7d2fe;
-    border-color: rgba(99, 102, 241, 0.4);
+    background: rgba(var(--bs-primary-rgb), 0.15);
+    color: rgba(var(--bs-primary-rgb), .3);
+    border-color: rgba(var(--bs-primary-rgb), 0.4);
   }
 
   .appointment-row {
-    background: #1f2937;
-    border-color: #374151;
-    &:hover { background: #232f42; border-color: #4b5563; }
-    .text-dark, .fw-semibold.text-dark { color: #f3f4f6 !important; }
+    background: var(--bs-emphasis-color);
+    border-color: var(--bs-body-color);
+    &:hover { background: #232f42; border-color: var(--bs-body-color); }
+    .text-dark, .fw-semibold.text-dark { color: var(--bs-tertiary-bg) !important; }
   }
 
   .appointment-when {
-    &, &.fu-upcoming { background: rgba(99, 102, 241, 0.15); border-color: rgba(99, 102, 241, 0.4); > i { color: #a5b4fc; } }
+    &, &.fu-upcoming { background: rgba(var(--bs-primary-rgb), 0.15); border-color: rgba(var(--bs-primary-rgb), 0.4); > i { color: rgba(var(--bs-primary-rgb), .3); } }
     &.fu-overdue  { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); > i { color: #fca5a5; } }
     &.fu-today    { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.4); > i { color: #fcd34d; } }
   }
 
   .pill.fu-overdue  { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
   .pill.fu-today    { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
-  .pill.fu-upcoming { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; }
-  .pill.fu-none     { background: #374151; color: #9ca3af; }
+  .pill.fu-upcoming { background: rgba(var(--bs-primary-rgb), 0.18); color: rgba(var(--bs-primary-rgb), .3); }
+  .pill.fu-none     { background: var(--bs-body-color); color: var(--bs-secondary-color); }
 }

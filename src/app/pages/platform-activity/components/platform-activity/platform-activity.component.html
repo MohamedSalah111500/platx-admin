@@ -9,7 +9,7 @@
             <i class="bx bx-pulse text-primary me-1"></i>
             {{ "PLATFORM_ACTIVITY.HEADING" | translate }}
           </h4>
-          <p class="text-muted mb-0 font-size-13">{{ "PLATFORM_ACTIVITY.SUBTITLE" | translate }}</p>
+          <p class="text-muted mb-0 font-size-14">{{ "PLATFORM_ACTIVITY.SUBTITLE" | translate }}</p>
         </div>
 
         <div class="d-flex flex-wrap align-items-center gap-2">
@@ -28,7 +28,7 @@
       </div>
 
       @if (board) {
-      <p class="text-muted font-size-13 mt-3 mb-0">
+      <p class="text-muted font-size-14 mt-3 mb-0">
         {{ "PLATFORM_ACTIVITY.GENERATED_AT" | translate }}
         <span [title]="board.generatedAt | date: 'medium'">{{ board.generatedAt | date: "shortTime" }}</span>
       </p>
@@ -89,7 +89,7 @@
         <i class="bx {{ group.icon }} font-size-20" [ngClass]="'text-' + (group.tone === 'muted' ? 'muted' : group.tone)"></i>
         <h5 class="mb-0">{{ "PLATFORM_ACTIVITY.GROUP_" + group.key | translate }}</h5>
         <span class="pill pill-muted pill-sm">{{ group.rows.length }}</span>
-        <span class="text-muted font-size-13 d-none d-md-inline">
+        <span class="text-muted font-size-14 d-none d-md-inline">
           {{ "PLATFORM_ACTIVITY.GROUP_HINT_" + group.key | translate }}
         </span>
       </div>
@@ -149,7 +149,7 @@
                   <i class="bx bx-envelope me-1"></i>{{ "PLATFORM_ACTIVITY.SEND_ALERT" | translate }}
                 </a>
                 } @else {
-                <span class="text-muted font-size-13">{{ "PLATFORM_ACTIVITY.NO_ADMIN" | translate }}</span>
+                <span class="text-muted font-size-14">{{ "PLATFORM_ACTIVITY.NO_ADMIN" | translate }}</span>
                 }
               </td>
             </tr>

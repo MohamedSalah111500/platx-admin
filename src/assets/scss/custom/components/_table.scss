@@ -1,17 +1,32 @@
-// 
-// _table.scss
-// 
-
 .table {
-  th {
-      font-weight: $font-weight-bold;
+  > thead th {
+    font-size: .8125rem;
+    font-weight: $font-weight-medium;
+    color: var(--#{$prefix}secondary-color);
+    text-transform: none;
+    letter-spacing: 0;
+    border-bottom-width: 1px;
+    white-space: nowrap;
+  }
+
+  > :not(:first-child) {
+    border-top: 0;
+  }
+
+  > :not(caption) > * > * {
+    box-shadow: none;
+  }
+
+  > tbody > tr:last-child > * {
+    border-bottom: 0;
   }
 }
 
-.table-dark>:not(:last-child)>:last-child>*{
-  border-bottom-color:  $table-dark-border-color;
+.table-light {
+  --#{$prefix}table-bg:           var(--#{$prefix}tertiary-bg);
+  --#{$prefix}table-color:        var(--#{$prefix}secondary-color);
+  --#{$prefix}table-border-color: var(--#{$prefix}border-color);
 }
-
 
 .table-bordered {
   border: $table-border-width solid $table-border-color;
@@ -23,6 +38,27 @@
   }
 }
 
-.table>:not(:first-child) {
-    border-top: 0;
+.table-responsive {
+  min-height: 200px;
+}
+
+.card-body > .table-responsive:first-child,
+.card-body > .table-responsive:last-child {
+  margin-inline: calc(#{$card-spacer-x} * -1);
+
+  .table > :not(caption) > * > :first-child {
+    padding-inline-start: $card-spacer-x;
+  }
+
+  .table > :not(caption) > * > :last-child {
+    padding-inline-end: $card-spacer-x;
+  }
+}
+
+.card-body > .table-responsive:first-child {
+  margin-top: calc(#{$card-spacer-y} * -1);
+}
+
+.card-body > .table-responsive:last-child {
+  margin-bottom: calc(#{$card-spacer-y} * -1);
 }

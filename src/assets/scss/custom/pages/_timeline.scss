@@ -1,83 +1,34 @@
-// 
-// timeline.scss
-//
+.verti-timeline {
+  border-inline-start: 2px dashed var(--#{$prefix}border-color-translucent);
+  margin-inline-start: 10px;
 
-/************** Horizontal timeline **************/ 
+  .event-list {
+    position: relative;
+    padding: 0 0 2.5rem 0;
+    padding-inline-start: 30px;
 
-
-.hori-timeline{
-    .events{
-        .event-list{
-            text-align: center;
-            display: block;
-
-            .event-down-icon{
-                position: relative;
-                &::before{
-                    content: "";
-                    position: absolute;
-                    width: 100%;
-                    top: 16px;
-                    left: 0;
-                    right: 0;
-                    border-bottom: 3px dashed var(--#{$prefix}border-color);
-                }
-                .down-arrow-icon{
-                    position: relative;
-                    background-color: var(--#{$prefix}secondary-bg);
-                    padding: 4px;
-                }
-            }
-
-            &:hover{
-                .down-arrow-icon{
-                    animation: fade-down 1.5s infinite linear;
-                }
-            }
-
-            &.active{
-                .down-arrow-icon{
-                    animation: fade-down 1.5s infinite linear;
-                    &:before {
-                        content: "\ec4c";
-                    }
-                }
-            }
-        }
+    .event-timeline-dot {
+      position: absolute;
+      inset-inline-start: -9px;
+      top: 0;
+      z-index: 9;
+      font-size: 16px;
+      background: var(--#{$prefix}body-bg);
+      color: var(--#{$prefix}tertiary-color);
     }
-}
 
-
-/************** vertical timeline **************/ 
-
-.verti-timeline{
-    border-left: 3px dashed var(--#{$prefix}border-color);
-    margin: 0 10px;
-    .event-list{
-        position: relative;
-        padding: 0px 0px 40px 30px;
-
-        .event-timeline-dot{
-            position: absolute;
-            left: -9px;
-            top: 0px;
-            z-index: 9;
-            font-size: 16px;
-        }
-        .event-content{
-            position: relative;
-            border: 2px solid var(--#{$prefix}border-color);
-            border-radius: 7px;
-        }
-
-        &.active{
-            .event-timeline-dot{
-                color: $primary;
-            }
-        }
-
-        &:last-child{
-            padding-bottom: 0px;
-        }
+    .event-content {
+      position: relative;
+      border: 1px solid var(--#{$prefix}border-color);
+      border-radius: var(--#{$prefix}border-radius);
     }
+
+    &.active .event-timeline-dot {
+      color: var(--#{$prefix}primary);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
 }

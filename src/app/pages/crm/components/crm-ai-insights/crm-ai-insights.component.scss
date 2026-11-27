@@ -36,7 +36,7 @@
 
     .suggestion {
       padding: 4px 10px;
-      font-size: 12px;
+      font-size: 14px;
     }
   }
 }
@@ -46,15 +46,15 @@
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--bs-border-color);
   border-radius: 999px;
-  background: #fff;
-  color: #374151;
-  font-size: 13px;
+  background: var(--bs-secondary-bg);
+  color: var(--bs-body-color);
+  font-size: 14px;
   transition: border-color 0.15s, color 0.15s;
 
   &:hover:not(:disabled) {
-    border-color: #7c63fd;
+    border-color: var(--bs-primary);
     color: #5b45e0;
   }
 
@@ -71,7 +71,7 @@
     justify-content: flex-end;
 
     .bubble {
-      background: #7c63fd;
+      background: var(--bs-primary);
       color: #fff;
       border-color: transparent;
     }
@@ -83,15 +83,15 @@
   padding: 10px 14px;
   border: 1px solid #eef0f4;
   border-radius: 14px;
-  background: #fff;
-  color: #111827;
+  background: var(--bs-secondary-bg);
+  color: var(--bs-emphasis-color);
   font-size: 14px;
   line-height: 1.8;
 
   &.thinking {
     display: inline-flex;
     align-items: center;
-    color: #6b7280;
+    color: var(--bs-secondary-color);
   }
 }
 
@@ -103,9 +103,9 @@
 .bubble-meta {
   margin-top: 8px;
   padding-top: 6px;
-  border-top: 1px dashed #e5e7eb;
-  color: #6b7280;
-  font-size: 12px;
+  border-top: 1px dashed var(--bs-border-color);
+  color: var(--bs-secondary-color);
+  font-size: 14px;
 }
 
 .composer {
@@ -127,6 +127,6 @@
 
   > i {
     font-size: 40px;
-    color: #9ca3af;
+    color: var(--bs-secondary-color);
   }
 }
