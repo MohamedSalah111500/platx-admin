@@ -24,7 +24,7 @@ export class CrmAgentsComponent implements OnInit {
 
   createModel = { firstName: "", lastName: "", email: "", password: "", isSupervisor: false };
   editTarget: CrmAgent | null = null;
-  editModel = { firstName: "", lastName: "", isActive: true, isSupervisor: false };
+  editModel = { firstName: "", lastName: "", email: "", isActive: true, isSupervisor: false };
   resetTarget: CrmAgent | null = null;
   resetModel = { newPassword: "" };
   pagesTarget: CrmAgent | null = null;
@@ -104,16 +104,16 @@ export class CrmAgentsComponent implements OnInit {
 
   openEdit(agent: CrmAgent) {
     this.editTarget = agent;
-    this.editModel = { firstName: agent.firstName, lastName: agent.lastName, isActive: agent.isActive, isSupervisor: agent.isSupervisor };
+    this.editModel = { firstName: agent.firstName, lastName: agent.lastName, email: agent.email, isActive: agent.isActive, isSupervisor: agent.isSupervisor };
     this.submitted = false;
     this.editModal?.show();
   }
 
   saveEdit() {
     this.submitted = true;
-    if (!this.editTarget || !this.editModel.firstName.trim() || !this.editModel.lastName.trim() || this.saving) return;
+    if (!this.editTarget || !this.editModel.firstName.trim() || !this.editModel.lastName.trim() || !this.editModel.email.trim() || this.saving) return;
     this.saving = true;
-    this.crm.updateAgent(this.editTarget.id, this.editModel).subscribe({
+    this.crm.updateAgent(this.editTarget.id, { ...this.editModel, email: this.editModel.email.trim() }).subscribe({
       next: () => {
         this.saving = false;
         this.toastr.success(this.t("CRM.AGENTS.TOAST.UPDATED"), this.crmTitle());

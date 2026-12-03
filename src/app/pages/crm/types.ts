@@ -253,6 +253,7 @@ export interface CrmAgentCreatePayload {
 export interface CrmAgentUpdatePayload {
   firstName: string;
   lastName: string;
+  email?: string;
   isActive: boolean;
   /** Omit to keep the current role. */
   isSupervisor?: boolean;
