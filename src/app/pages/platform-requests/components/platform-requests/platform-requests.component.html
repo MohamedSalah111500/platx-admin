@@ -1,0 +1,209 @@
+<div class="container-fluid">
+  <app-page-title [title]="'PLATFORM_REQUESTS.TITLE' | translate" [breadcrumbItems]="breadCrumbItems"></app-page-title>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+        <div>
+          <h5 class="card-title mb-1">{{ 'PLATFORM_REQUESTS.TITLE' | translate }}</h5>
+          <p class="text-muted mb-0">
+            {{ (isOwner ? 'PLATFORM_REQUESTS.OWNER_HINT' : 'PLATFORM_REQUESTS.MEMBER_HINT') | translate }}
+          </p>
+        </div>
+        @if (!isOwner) {
+        <button type="button" class="btn btn-primary" (click)="createAnother()">
+          <i class="bx bx-plus me-1"></i>{{ 'PLATFORM_REQUESTS.NEW' | translate }}
+        </button>
+        }
+      </div>
+
+      <div class="btn-group flex-wrap mb-3" role="group">
+        @for (tab of tabs; track $index) {
+        <button type="button" class="btn" [class.btn-primary]="status === tab" [class.btn-light]="status !== tab"
+          (click)="setStatus(tab)">
+          {{ tabLabel(tab) | translate }}
+        </button>
+        }
+      </div>
+
+      @if (loading) {
+      <div class="text-center py-5"><div class="spinner-border text-primary" role="status"></div></div>
+      } @else if (failed) {
+      <div class="text-center py-5">
+        <p class="text-muted">{{ 'PLATFORM_REQUESTS.LOAD_FAILED' | translate }}</p>
+        <button type="button" class="btn btn-light" (click)="load()">{{ 'PLATFORM_REQUESTS.RETRY' | translate }}</button>
+      </div>
+      } @else if (items.length === 0) {
+      <div class="text-center text-muted py-5">
+        <i class="bx bx-inbox d-block mb-2 font-size-24"></i>
+        {{ 'PLATFORM_REQUESTS.EMPTY' | translate }}
+      </div>
+      } @else {
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>{{ 'PLATFORM_REQUESTS.COL.PLATFORM' | translate }}</th>
+              <th>{{ 'PLATFORM_REQUESTS.COL.TEACHER' | translate }}</th>
+              @if (isOwner) {
+              <th>{{ 'PLATFORM_REQUESTS.COL.REQUESTED_BY' | translate }}</th>
+              }
+              <th>{{ 'PLATFORM_REQUESTS.COL.AMOUNT' | translate }}</th>
+              <th>{{ 'PLATFORM_REQUESTS.COL.DATE' | translate }}</th>
+              <th>{{ 'PLATFORM_REQUESTS.COL.STATUS' | translate }}</th>
+              <th class="text-end"></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of items; track item.id) {
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ item.title }}</div>
+                <div class="text-muted" dir="ltr">platx.net/{{ item.domain }}</div>
+              </td>
+              <td>
+                <div>{{ item.teacherName }}</div>
+                <div class="text-muted" dir="ltr">{{ item.teacherEmail }}</div>
+              </td>
+              @if (isOwner) {
+              <td>{{ item.requestedByName || '—' }}</td>
+              }
+              <td dir="ltr" class="text-nowrap">{{ item.subscriptionAmount ?? 0 | number }} {{ 'CONTACT.PLATFORM.CURRENCY' | translate }}</td>
+              <td class="text-nowrap">{{ item.createdAt | date: 'd MMM yyyy' }}</td>
+              <td>
+                <span class="badge rounded-pill font-size-14 fw-medium" [ngClass]="statusClass(item.status)">
+                  {{ statusLabel(item.status) | translate }}
+                </span>
+              </td>
+              <td class="text-end">
+                <button type="button" class="btn btn-sm" [class.btn-primary]="isOwner && item.status === Status.Pending"
+                  [class.btn-light]="!(isOwner && item.status === Status.Pending)" (click)="open(detailsTpl, item)">
+                  {{ (isOwner && item.status === Status.Pending ? 'PLATFORM_REQUESTS.REVIEW' : 'PLATFORM_REQUESTS.VIEW') | translate }}
+                </button>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (totalCount > size) {
+      <div class="d-flex justify-content-end mt-3">
+        <pagination [totalItems]="totalCount" [itemsPerPage]="size" [(ngModel)]="page" (pageChanged)="onPageChange($event)"
+          [boundaryLinks]="true" previousText="‹" nextText="›" firstText="«" lastText="»" class="pagination-rounded"></pagination>
+      </div>
+      }
+      }
+    </div>
+  </div>
+</div>
+
+<ng-template #detailsTpl>
+  <div class="modal-header">
+    <h5 class="modal-title">{{ selected?.title || ('PLATFORM_REQUESTS.TITLE' | translate) }}</h5>
+    <button type="button" class="btn-close" (click)="modalRef?.hide()"></button>
+  </div>
+  <div class="modal-body">
+    @if (detailsLoading || !selected) {
+    <div class="text-center py-5"><div class="spinner-border text-primary" role="status"></div></div>
+    } @else {
+    @if (coverUrl) {
+    <div class="ratio ratio-21x9 mb-3">
+      <img [src]="coverUrl" class="rounded-3 object-fit-cover" alt="" />
+    </div>
+    }
+    <div class="d-flex align-items-center gap-3 mb-3">
+      @if (logoUrl) {
+      <img [src]="logoUrl" class="rounded-3 border object-fit-contain p-1" width="64" height="64" alt="" />
+      }
+      <div>
+        <div class="fw-semibold font-size-16">{{ selected.title }}</div>
+        <div class="text-muted" dir="ltr">platx.net/{{ selected.domain }}</div>
+      </div>
+      <span class="badge rounded-pill font-size-14 fw-medium ms-auto" [ngClass]="statusClass(selected.status)">
+        {{ statusLabel(selected.status) | translate }}
+      </span>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <div class="text-muted">{{ 'PLATFORM_REQUESTS.COL.TEACHER' | translate }}</div>
+        <div class="fw-medium">{{ selected.payload.firstName }} {{ selected.payload.lastName }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="text-muted">{{ 'PLATFORM_REQUESTS.FIELD.EMAIL' | translate }}</div>
+        <div class="fw-medium" dir="ltr">{{ selected.payload.email }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="text-muted">{{ 'PLATFORM_REQUESTS.FIELD.PHONE' | translate }}</div>
+        <div class="fw-medium" dir="ltr">{{ selected.payload.phoneNumber }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="text-muted">{{ 'PLATFORM_REQUESTS.COL.REQUESTED_BY' | translate }}</div>
+        <div class="fw-medium">{{ selected.requestedByName || '—' }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="text-muted">{{ 'PLATFORM_REQUESTS.COL.AMOUNT' | translate }}</div>
+        <div class="fw-medium">{{ selected.payload.subscriptionAmount ?? 0 | number }} {{ 'CONTACT.PLATFORM.CURRENCY' | translate }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="text-muted">{{ 'PLATFORM_REQUESTS.FIELD.DURATION' | translate }}</div>
+        <div class="fw-medium">{{ 'PLATFORM_REQUESTS.FIELD.DAYS' | translate: { days: selected.payload.subscriptionDurationDays ?? 30 } }}</div>
+      </div>
+      @if (selected.payload.description) {
+      <div class="col-12">
+        <div class="text-muted">{{ 'TENANT_FORM.DESCRIPTION' | translate }}</div>
+        <div>{{ selected.payload.description }}</div>
+      </div>
+      }
+    </div>
+
+    @if (limits.length) {
+    <h6 class="mb-2">{{ 'TENANT_FORM.SECTION.CAPABILITIES' | translate }}</h6>
+    <div class="row g-2 mb-3">
+      @for (limit of limits; track limit.key) {
+      <div class="col-sm-6 col-lg-4">
+        <div class="d-flex justify-content-between gap-2 border rounded-3 px-3 py-2 h-100">
+          <span class="text-muted">{{ limitName(limit.key) | translate }}</span>
+          <span class="fw-semibold text-nowrap">
+            @if (limit.value === -1) { {{ 'TENANT_FORM.UNLIMITED' | translate }} }
+            @else { {{ limit.value | number }} }
+          </span>
+        </div>
+      </div>
+      }
+    </div>
+    }
+
+    @if (selected.status === Status.Rejected && selected.rejectReason) {
+    <div class="alert alert-danger mb-0">
+      <div class="fw-semibold">{{ 'PLATFORM_REQUESTS.REJECT_REASON' | translate }}</div>
+      {{ selected.rejectReason }}
+    </div>
+    }
+
+    @if (isOwner && selected.status === Status.Pending && rejecting) {
+    <label class="form-label" for="rejectReason">{{ 'PLATFORM_REQUESTS.REJECT_REASON' | translate }}</label>
+    <textarea id="rejectReason" class="form-control" rows="3" maxlength="1000" [(ngModel)]="rejectReason"
+      [placeholder]="'PLATFORM_REQUESTS.REJECT_PLACEHOLDER' | translate"></textarea>
+    }
+    }
+  </div>
+  @if (isOwner && selected?.status === Status.Pending) {
+  <div class="modal-footer">
+    @if (rejecting) {
+    <button type="button" class="btn btn-light" [disabled]="busy" (click)="rejecting = false">{{ 'COMMON.CANCEL' | translate }}</button>
+    <button type="button" class="btn btn-danger" [disabled]="busy" (click)="reject()">
+      @if (busy) { <span class="spinner-border spinner-border-sm me-1" role="status"></span> }
+      {{ 'PLATFORM_REQUESTS.CONFIRM_REJECT' | translate }}
+    </button>
+    } @else {
+    <button type="button" class="btn btn-light text-danger" [disabled]="busy" (click)="rejecting = true">{{ 'PLATFORM_REQUESTS.REJECT' | translate }}</button>
+    <button type="button" class="btn btn-primary" [disabled]="busy" (click)="approve()">
+      @if (busy) { <span class="spinner-border spinner-border-sm me-1" role="status"></span> }
+      {{ 'PLATFORM_REQUESTS.APPROVE' | translate }}
+    </button>
+    }
+  </div>
+  }
+</ng-template>

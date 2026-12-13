@@ -12,6 +12,12 @@
   </div>
   } @else {
   <form (ngSubmit)="save()" novalidate>
+    @if (needsApproval) {
+    <div class="alert alert-info d-flex align-items-start gap-2">
+      <i class="bx bx-info-circle font-size-18 mt-1"></i>
+      <span>{{ 'TENANT_FORM.APPROVAL_HINT' | translate }}</span>
+    </div>
+    }
     @if (source) {
     <div class="card source-card">
       <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
@@ -251,7 +257,7 @@
         @if (saving) {
         <span class="spinner-border spinner-border-sm me-1" role="status"></span>
         }
-        {{ (isCreate ? 'TENANT_FORM.CREATE' : 'TENANT_FORM.UPDATE') | translate }}
+        {{ (needsApproval ? 'TENANT_FORM.SEND_FOR_APPROVAL' : isCreate ? 'TENANT_FORM.CREATE' : 'TENANT_FORM.UPDATE') | translate }}
       </button>
     </div>
   </form>

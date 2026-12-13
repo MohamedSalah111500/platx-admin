@@ -30,6 +30,12 @@ const routes: Routes = [
   },
 
   {
+    path: "platform-requests",
+    canActivate: [crmPageGuard(CrmPage.CreatePlatform)],
+    loadChildren: () =>
+      import("./platform-requests/platform-requests.module").then((m) => m.PlatformRequestsModule),
+  },
+  {
     path: "plans",
     canActivate: [crmPageGuard(CrmPage.Plans)],
     loadChildren: () =>

@@ -425,6 +425,9 @@
     },
     "EXTERNAL_USAGE": {
       "TEXT": "External usage"
+    },
+    "PLATFORM_REQUESTS": {
+      "TEXT": "Platform requests"
     }
   },
   "TENANT_SUB": {
@@ -881,7 +884,8 @@
       "UPDATED": "Platform updated successfully",
       "SAVE_FAILED": "Failed to save the platform",
       "LOAD_FAILED": "Failed to load data",
-      "TEMPLATE_FAILED": "Failed to load the plan capabilities"
+      "TEMPLATE_FAILED": "Failed to load the plan capabilities",
+      "REQUEST_SENT": "The request was sent to the owner for approval."
     },
     "ADDON_FEATURES_TITLE": "Add-on features",
     "ADDON_FEATURES_HINT": "The extra features the teacher chooses on the build-your-platform page.",
@@ -906,7 +910,9 @@
       "RULES": "PNG, JPG or WebP, up to {{size}} MB.",
       "TYPE_ERROR": "Choose a PNG, JPG or WebP image.",
       "SIZE_ERROR": "The image is larger than {{size}} MB."
-    }
+    },
+    "APPROVAL_HINT": "This platform will not be created right away. The request goes to the owner, and the platform is created as soon as he approves it.",
+    "SEND_FOR_APPROVAL": "Send for approval"
   },
   "RENEWAL": {
     "TITLE": "Renewal Requests",
@@ -2010,5 +2016,47 @@
     "STREAM_FACTOR": "Streaming factor",
     "STREAM_FACTOR_HINT": "Times a stored GB is watched per month",
     "ESTIMATE_NOTE": "Streaming is not measured — it is derived from the library size. Tune the factor against a real Bunny invoice."
+  },
+  "PLATFORM_REQUESTS": {
+    "TITLE": "Platform requests",
+    "OWNER_HINT": "Platforms requested by the sales team. A platform is created only after you approve it.",
+    "MEMBER_HINT": "Your platform requests and the owner's decision on each.",
+    "NEW": "New platform request",
+    "ALL": "All",
+    "EMPTY": "No requests here.",
+    "LOAD_FAILED": "The requests could not be loaded.",
+    "RETRY": "Retry",
+    "REVIEW": "Review",
+    "VIEW": "View",
+    "APPROVE": "Approve and create",
+    "REJECT": "Reject",
+    "CONFIRM_REJECT": "Confirm rejection",
+    "REJECT_REASON": "Reason for rejection",
+    "REJECT_PLACEHOLDER": "Optional: tell the requester why",
+    "STATUS": {
+      "PENDING": "Awaiting approval",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
+    "COL": {
+      "PLATFORM": "Platform",
+      "TEACHER": "Teacher",
+      "REQUESTED_BY": "Requested by",
+      "AMOUNT": "Amount due",
+      "DATE": "Request date",
+      "STATUS": "Status"
+    },
+    "FIELD": {
+      "EMAIL": "Teacher email",
+      "PHONE": "Teacher phone",
+      "DURATION": "Subscription period",
+      "DAYS": "{{days}} days"
+    },
+    "TOAST": {
+      "APPROVED": "The platform was created.",
+      "REJECTED": "The request was rejected.",
+      "ACTION_FAILED": "The action could not be completed.",
+      "LOAD_FAILED": "The request could not be loaded."
+    }
   }
 }

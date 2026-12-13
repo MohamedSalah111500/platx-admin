@@ -25,6 +25,7 @@ import {
 import { SubscriptionService } from "../../services/subscription.service";
 import { TenantService } from "../../services/tenantService.service";
 import { CurrentUserService } from "src/app/core/services/current-user.service";
+import { PlatformRequestsService } from "src/app/pages/platform-requests/platform-requests.service";
 import { Tenant } from "../../types";
 import { LimitDefinition, LimitValueType, SubscriptionPlan } from "../../types/subscription.types";
 
@@ -94,7 +95,8 @@ export class AddEditComponent implements OnInit {
     private subscriptionService: SubscriptionService,
     private toastr: ToastrService,
     private translate: TranslateService,
-    private currentUser: CurrentUserService
+    private currentUser: CurrentUserService,
+    private platformRequests: PlatformRequestsService
   ) {}
 
   get isCreate(): boolean {
@@ -184,6 +186,10 @@ export class AddEditComponent implements OnInit {
     if (!formsValid || this.saving || this.domainStatus === "taken") return;
 
     this.saving = true;
+    if (this.needsApproval) {
+      this.submitForApproval();
+      return;
+    }
     const creating = this.isCreate;
     const request$: Observable<string | null> = creating
       ? this.tenantService.postCreateTenant(this.buildCreatePayload()).pipe(map((response) => response?.tenantId ?? null))
@@ -208,13 +214,32 @@ export class AddEditComponent implements OnInit {
     this.router.navigate([this.source ? "/customer-contact" : this.homeRoute]);
   }
 
+  get needsApproval(): boolean {
+    return this.isCreate && !this.currentUser.isSuperAdmin;
+  }
+
   private get homeRoute(): string {
-    return this.currentUser.isSuperAdmin ? "/tenant" : "/crm/leads";
+    return this.currentUser.isSuperAdmin ? "/tenant" : "/platform-requests";
   }
 
   private afterSaveRoute(createdId: string | null): string[] {
-    if (!this.currentUser.isSuperAdmin) return [this.source ? "/customer-contact" : this.homeRoute];
     return createdId ? ["/tenant/subscription", createdId] : ["/tenant"];
+  }
+
+  private submitForApproval(): void {
+    this.platformRequests.submit(this.buildCreatePayload()).subscribe({
+      next: () => {
+        this.saving = false;
+        this.toastr.success(this.translate.instant("TENANT_FORM.TOAST.REQUEST_SENT"));
+        this.router.navigate(["/platform-requests"]);
+      },
+      error: (err) => {
+        this.saving = false;
+        this.toastr.error(
+          errorMapper(err?.error?.errors) ?? err?.error?.message ?? this.translate.instant("TENANT_FORM.TOAST.SAVE_FAILED")
+        );
+      },
+    });
   }
 
   private watchDomain(): void {

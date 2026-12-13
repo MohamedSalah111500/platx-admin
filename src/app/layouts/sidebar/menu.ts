@@ -60,6 +60,14 @@ export const MENU: MenuItem[] = [
     crmOnly: true,
   },
   {
+    id: 9,
+    label: "MENUITEMS.PLATFORM_REQUESTS.TEXT",
+    icon: "bx-task",
+    link: "/platform-requests",
+    roles: ["CrmSupervisor", "CrmAgent"],
+    page: CrmPage.CreatePlatform,
+  },
+  {
     id: 7,
     label: "MENUITEMS.CUSTOMER_CONTACT.TEXT",
     icon: "bx-message-square-dots",
