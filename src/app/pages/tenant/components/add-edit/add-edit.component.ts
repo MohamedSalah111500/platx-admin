@@ -23,6 +23,7 @@ import {
 } from "src/app/shared/platform-request";
 import { SubscriptionService } from "../../services/subscription.service";
 import { TenantService } from "../../services/tenantService.service";
+import { CurrentUserService } from "src/app/core/services/current-user.service";
 import { Tenant } from "../../types";
 import { LimitDefinition, LimitValueType, SubscriptionPlan } from "../../types/subscription.types";
 
@@ -86,7 +87,8 @@ export class AddEditComponent implements OnInit {
     private tenantService: TenantService,
     private subscriptionService: SubscriptionService,
     private toastr: ToastrService,
-    private translate: TranslateService
+    private translate: TranslateService,
+    private currentUser: CurrentUserService
   ) {}
 
   get isCreate(): boolean {
@@ -184,7 +186,7 @@ export class AddEditComponent implements OnInit {
       next: (createdId) => {
         this.saving = false;
         this.toastr.success(this.translate.instant(creating ? "TENANT_FORM.TOAST.CREATED" : "TENANT_FORM.TOAST.UPDATED"));
-        this.router.navigate(createdId ? ["/tenant/subscription", createdId] : ["/tenant"]);
+        this.router.navigate(this.afterSaveRoute(createdId));
       },
       error: (err) => {
         this.saving = false;
@@ -196,7 +198,16 @@ export class AddEditComponent implements OnInit {
   }
 
   cancel(): void {
-    this.router.navigate([this.source ? "/customer-contact" : "/tenant"]);
+    this.router.navigate([this.source ? "/customer-contact" : this.homeRoute]);
+  }
+
+  private get homeRoute(): string {
+    return this.currentUser.isSuperAdmin ? "/tenant" : "/crm/leads";
+  }
+
+  private afterSaveRoute(createdId: string | null): string[] {
+    if (!this.currentUser.isSuperAdmin) return [this.source ? "/customer-contact" : this.homeRoute];
+    return createdId ? ["/tenant/subscription", createdId] : ["/tenant"];
   }
 
   private readSourceFromState(): CreatePlatformFromContactState | null {

@@ -97,6 +97,9 @@
         "DEFAULT": "Default"
       }
     },
+    "CREATE_PLATFORM": {
+      "TEXT": "Create platform"
+    },
     "MANAGE_TENANT": {
       "TEXT": "Manage Tenant",
       "BADGE": "04",
@@ -1475,7 +1478,8 @@
     },
     "PAGES": {
       "CUSTOMER_CONTACT": "Customer contact",
-      "PLANS": "Plans & pricing"
+      "PLANS": "Plans & pricing",
+      "CREATE_PLATFORM": "Create platforms"
     },
     "AI": {
       "PAGE_TITLE": "Sales AI Assistant",

@@ -143,7 +143,7 @@ export class SidebarComponent implements OnInit, AfterViewInit, OnChanges {
   initialize(): void {
     const isSuperAdmin = this.currentUser.isSuperAdmin;
     const visible = (item: MenuItem) =>
-      isSuperAdmin ||
+      (isSuperAdmin && !item.crmOnly) ||
       item.isTitle ||
       (this.currentUser.hasAnyRole(item.roles) &&
         (!item.page || this.pageAccess.has(item.page)));

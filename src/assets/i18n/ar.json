@@ -97,6 +97,9 @@
         "DEFAULT": "الافتراضية"
       }
     },
+    "CREATE_PLATFORM": {
+      "TEXT": "إنشاء منصة"
+    },
     "MANAGE_TENANT": {
       "TEXT": "إدارة المنصات",
       "BADGE": "04",
@@ -1475,7 +1478,8 @@
     },
     "PAGES": {
       "CUSTOMER_CONTACT": "تواصل العملاء",
-      "PLANS": "الباقات والأسعار"
+      "PLANS": "الباقات والأسعار",
+      "CREATE_PLATFORM": "إنشاء المنصات"
     },
     "AI": {
       "PAGE_TITLE": "المساعد الذكي للمبيعات",

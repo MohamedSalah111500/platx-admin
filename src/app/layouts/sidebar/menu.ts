@@ -51,6 +51,15 @@ export const MENU: MenuItem[] = [
     link: "/tenant",
   },
   {
+    id: 8,
+    label: "MENUITEMS.CREATE_PLATFORM.TEXT",
+    icon: "bx-plus-circle",
+    link: "/tenant/add-edit",
+    roles: ["CrmSupervisor", "CrmAgent"],
+    page: CrmPage.CreatePlatform,
+    crmOnly: true,
+  },
+  {
     id: 7,
     label: "MENUITEMS.CUSTOMER_CONTACT.TEXT",
     icon: "bx-message-square-dots",

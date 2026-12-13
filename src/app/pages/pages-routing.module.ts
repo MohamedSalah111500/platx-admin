@@ -17,7 +17,6 @@ const routes: Routes = [
   },
   {
     path: "tenant",
-    canActivate: [superAdminGuard],
     loadChildren: () =>
       import("./tenant/tenant.module").then((m) => m.TenantModule),
   },

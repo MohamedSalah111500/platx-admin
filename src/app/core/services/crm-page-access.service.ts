@@ -8,13 +8,15 @@ import { environment } from "src/environments/environment";
 export enum CrmPage {
   CustomerContact = 1,
   Plans = 2,
+  CreatePlatform = 3,
 }
 
-export const CRM_PAGES: CrmPage[] = [CrmPage.CustomerContact, CrmPage.Plans];
+export const CRM_PAGES: CrmPage[] = [CrmPage.CustomerContact, CrmPage.Plans, CrmPage.CreatePlatform];
 
 export const CRM_PAGE_LABELS: Record<CrmPage, string> = {
   [CrmPage.CustomerContact]: "CRM.PAGES.CUSTOMER_CONTACT",
   [CrmPage.Plans]: "CRM.PAGES.PLANS",
+  [CrmPage.CreatePlatform]: "CRM.PAGES.CREATE_PLATFORM",
 };
 
 const STORAGE_KEY = "crmPages";

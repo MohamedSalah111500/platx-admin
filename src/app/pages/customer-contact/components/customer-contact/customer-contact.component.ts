@@ -5,6 +5,7 @@ import { PageChangedEvent } from "ngx-bootstrap/pagination";
 import { ToastrService } from "ngx-toastr";
 import { TranslateService } from "@ngx-translate/core";
 import { CurrentUserService } from "src/app/core/services/current-user.service";
+import { CrmPage, CrmPageAccessService } from "src/app/core/services/crm-page-access.service";
 import { CreatePlatformFromContactState, CustomerContact } from "../../types";
 import { Router } from "@angular/router";
 import {
@@ -56,11 +57,12 @@ export class CustomerContactComponent implements OnInit {
     public customerContactService: CustomerContactService,
     private translate: TranslateService,
     private currentUser: CurrentUserService,
+    private pageAccess: CrmPageAccessService,
     private router: Router
   ) {}
 
   get canCreatePlatform(): boolean {
-    return this.currentUser.isSuperAdmin;
+    return this.currentUser.isSuperAdmin || this.pageAccess.has(CrmPage.CreatePlatform);
   }
 
   // Sales members read and answer submissions; removing one stays with the owner.
