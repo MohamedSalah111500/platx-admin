@@ -24,11 +24,12 @@ import { TenantFeaturesComponent } from './components/tenant-features/tenant-fea
 import { TenantWhatsAppCountriesComponent } from './components/tenant-whatsapp-countries/tenant-whatsapp-countries.component';
 import { TenantLandingThemeComponent } from './components/tenant-landing-theme/tenant-landing-theme.component';
 import { TenantOnlinePaymentsComponent } from './components/tenant-online-payments/tenant-online-payments.component';
+import { TenantImageFieldComponent } from './components/tenant-image-field/tenant-image-field.component';
 import { StorageGbPipe } from 'src/app/shared/storage/storage-size.pipe';
 
 
 @NgModule({
-  declarations: [TenantComponent, AddEditComponent,FileUploadComponent, SubscriptionSectionComponent, TenantSubscriptionComponent, InstallmentsSectionComponent, TenantDomainsComponent, TenantFeaturesComponent, TenantWhatsAppCountriesComponent, TenantLandingThemeComponent, TenantOnlinePaymentsComponent],
+  declarations: [TenantComponent, AddEditComponent,FileUploadComponent, SubscriptionSectionComponent, TenantSubscriptionComponent, InstallmentsSectionComponent, TenantDomainsComponent, TenantFeaturesComponent, TenantWhatsAppCountriesComponent, TenantLandingThemeComponent, TenantOnlinePaymentsComponent, TenantImageFieldComponent],
   imports: [
     CommonModule,
     TenantRoutingModule,

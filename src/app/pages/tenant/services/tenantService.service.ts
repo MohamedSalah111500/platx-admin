@@ -2,7 +2,7 @@
 
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
-import { Observable, Observer } from "rxjs";
+import { Observable, Observer, map } from "rxjs";
 import {
   CreateTenantResponse,
   GetAllTenantsResponse,
@@ -76,6 +76,12 @@ export class TenantService {
         }
       );
     });
+  }
+
+  isDomainAvailable(domain: string): Observable<boolean> {
+    return this.http
+      .get<{ status: string }>(TENANT_URLS.VALIDATE_DOMAIN(domain))
+      .pipe(map((result) => result.status === "not-exist"));
   }
 
   postCreateTenant(payload: FormData): Observable<CreateTenantResponse> {

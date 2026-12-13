@@ -1,0 +1,38 @@
+<div class="image-field" [class.is-logo]="isLogo">
+  <label class="drop-area rounded-3 mb-0" [class.is-dragging]="dragging" [class.has-image]="previewUrl"
+    (dragover)="onDragOver($event)" (dragleave)="dragging = false" (drop)="onDrop($event)">
+    <input type="file" class="d-none" [accept]="accept" (change)="onSelect($event)" />
+    @if (previewUrl) {
+    <img [src]="previewUrl" [alt]="(isLogo ? 'TENANT_FORM.LOGO_FILE' : 'TENANT_FORM.COVER_FILE') | translate" />
+    <span class="change-chip">
+      <i class="bx bx-camera me-1"></i>{{ 'TENANT_FORM.IMAGE.CHANGE' | translate }}
+    </span>
+    } @else {
+    <span class="empty-state text-center px-3">
+      <i class="bx" [class.bx-image-add]="!isLogo" [class.bx-badge]="isLogo"></i>
+      <span class="d-block fw-semibold text-body">{{ 'TENANT_FORM.IMAGE.CHOOSE' | translate }}</span>
+      <span class="d-block text-muted">{{ 'TENANT_FORM.IMAGE.DROP' | translate }}</span>
+    </span>
+    }
+  </label>
+
+  <div class="flex-grow-1 min-w-0">
+    <div class="text-muted">
+      {{ (isLogo ? 'TENANT_FORM.IMAGE.LOGO_HINT' : 'TENANT_FORM.IMAGE.COVER_HINT') | translate }}
+    </div>
+    <div class="text-muted">{{ 'TENANT_FORM.IMAGE.RULES' | translate: { size: maxSizeMb } }}</div>
+    @if (error) {
+    <div class="text-danger mt-1">
+      {{ (error === 'type' ? 'TENANT_FORM.IMAGE.TYPE_ERROR' : 'TENANT_FORM.IMAGE.SIZE_ERROR') | translate: { size: maxSizeMb } }}
+    </div>
+    }
+    @if (fileName) {
+    <div class="d-flex align-items-center gap-2 mt-2">
+      <span class="text-truncate" dir="ltr">{{ fileName }}</span>
+      <button type="button" class="btn btn-sm btn-light text-danger flex-shrink-0" (click)="remove()">
+        {{ 'TENANT_FORM.IMAGE.REMOVE' | translate }}
+      </button>
+    </div>
+    }
+  </div>
+</div>

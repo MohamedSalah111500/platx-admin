@@ -1,39 +1,38 @@
 .source-card {
-  border: 1px solid #e0dbff;
-  background: #faf9ff;
+  border: 1px solid var(--bs-primary-border-subtle);
+  background: var(--bs-primary-bg-subtle);
 }
 
 .source-total {
   font-size: 24px;
   font-weight: 700;
-  color: #111827;
   font-variant-numeric: tabular-nums;
 }
 
 .source-total small {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
-  color: #6b7280;
+  color: var(--bs-secondary-color);
 }
 
 .section-subtitle {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  color: #6b7280;
+  color: var(--bs-secondary-color);
   margin-bottom: 12px;
 }
 
 .capability-item {
   height: 100%;
   padding: 12px 14px;
-  border: 1px solid #eef0f4;
+  border: 1px solid var(--bs-border-color);
   border-radius: 10px;
   transition: border-color 0.15s, background 0.15s;
 }
 
 .feature-item.is-on {
-  border-color: #c9bffd;
-  background: #faf9ff;
+  border-color: var(--bs-primary-border-subtle);
+  background: var(--bs-primary-bg-subtle);
 }
 
 .subscription-summary {
@@ -44,11 +43,10 @@
   gap: 8px;
   padding: 12px 14px;
   border-radius: 10px;
-  background: #f9fafb;
+  background: var(--bs-tertiary-bg);
 }
 
 .subscription-summary strong {
   font-size: 18px;
-  color: #111827;
   font-variant-numeric: tabular-nums;
 }

@@ -1,10 +1,11 @@
 import { limitName, limitOrder } from "src/app/shared/limit-catalog";
-import { Component, OnInit } from "@angular/core";
+import { Component, DestroyRef, OnInit, inject } from "@angular/core";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FormControl, FormGroup, Validators } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { TranslateService } from "@ngx-translate/core";
 import { ToastrService } from "ngx-toastr";
-import { Observable, forkJoin, map } from "rxjs";
+import { Observable, catchError, debounceTime, filter, forkJoin, map, of, switchMap, tap } from "rxjs";
 import { CreatePlatformFromContactState } from "src/app/pages/customer-contact/types";
 import { errorMapper } from "src/app/utiltis/functions";
 import {
@@ -35,6 +36,7 @@ interface FeatureGroup {
 
 const CUSTOM_TEMPLATE = "custom";
 const DEFAULT_AI_QUOTA = 30;
+const DOMAIN_PATTERN = /^[a-z0-9][a-z0-9-]{0,38}[a-z0-9]$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EDIT_LOCKED_FIELDS = ["FirstName", "LastName", "Email", "IsActive"] as const;
 
@@ -58,7 +60,11 @@ export class AddEditComponent implements OnInit {
   plans: SubscriptionPlan[] = [];
   numberDefinitions: LimitDefinition[] = [];
   featureGroups: FeatureGroup[] = [];
+  domainStatus: "idle" | "checking" | "available" | "taken" = "idle";
+  logoUrl: string | null = null;
+  coverUrl: string | null = null;
   private currentQuotaAI = DEFAULT_AI_QUOTA;
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly tenantForm = new FormGroup({
     FirstName: new FormControl("", { nonNullable: true, validators: [Validators.required] }),
@@ -66,11 +72,11 @@ export class AddEditComponent implements OnInit {
     Email: new FormControl("", { nonNullable: true, validators: [Validators.required, Validators.email] }),
     PhoneNumber: new FormControl("", { nonNullable: true, validators: [Validators.required] }),
     Title: new FormControl("", { nonNullable: true, validators: [Validators.required] }),
-    Domain: new FormControl("", { nonNullable: true, validators: [Validators.required] }),
+    Domain: new FormControl("", { nonNullable: true, validators: [Validators.required, Validators.pattern(DOMAIN_PATTERN)] }),
     Description: new FormControl("", { nonNullable: true }),
     IsActive: new FormControl(true, { nonNullable: true }),
-    LogoFile: new FormControl<unknown>(null),
-    CoverFile: new FormControl<unknown>(null),
+    LogoFile: new FormControl<File | null>(null),
+    CoverFile: new FormControl<File | null>(null),
   });
 
   readonly subscriptionForm = new FormGroup({
@@ -114,6 +120,7 @@ export class AddEditComponent implements OnInit {
 
     if (this.isCreate) {
       this.source = this.readSourceFromState();
+      this.watchDomain();
       this.loadCreateData();
     } else {
       this.loadTenant(this.tenantId!);
@@ -165,7 +172,7 @@ export class AddEditComponent implements OnInit {
     });
   }
 
-  onFileUploadSuccess(control: "LogoFile" | "CoverFile", file: unknown): void {
+  onImageChange(control: "LogoFile" | "CoverFile", file: File | null): void {
     this.tenantForm.controls[control].setValue(file);
   }
 
@@ -174,7 +181,7 @@ export class AddEditComponent implements OnInit {
     const formsValid = this.isCreate
       ? this.tenantForm.valid && this.subscriptionForm.valid && this.limitsForm.valid
       : this.tenantForm.valid;
-    if (!formsValid || this.saving) return;
+    if (!formsValid || this.saving || this.domainStatus === "taken") return;
 
     this.saving = true;
     const creating = this.isCreate;
@@ -208,6 +215,35 @@ export class AddEditComponent implements OnInit {
   private afterSaveRoute(createdId: string | null): string[] {
     if (!this.currentUser.isSuperAdmin) return [this.source ? "/customer-contact" : this.homeRoute];
     return createdId ? ["/tenant/subscription", createdId] : ["/tenant"];
+  }
+
+  private watchDomain(): void {
+    const domain = this.tenantForm.controls.Domain;
+    domain.valueChanges
+      .pipe(
+        map((value) => this.toSlug(value)),
+        tap((slug) => {
+          if (slug !== domain.value) domain.setValue(slug, { emitEvent: false });
+          this.domainStatus = "idle";
+        }),
+        debounceTime(400),
+        filter((slug) => DOMAIN_PATTERN.test(slug)),
+        tap(() => (this.domainStatus = "checking")),
+        switchMap((slug) => this.tenantService.isDomainAvailable(slug).pipe(catchError(() => of(null)))),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((available) => {
+        this.domainStatus = available === null ? "idle" : available ? "available" : "taken";
+      });
+  }
+
+  private toSlug(value: string): string {
+    return value
+      .toLowerCase()
+      .replace(/[\s_]+/g, "-")
+      .replace(/[^a-z0-9-]/g, "")
+      .replace(/-{2,}/g, "-")
+      .slice(0, 40);
   }
 
   private readSourceFromState(): CreatePlatformFromContactState | null {
@@ -254,9 +290,11 @@ export class AddEditComponent implements OnInit {
           Domain: tenant.domain ?? "",
           Description: tenant.description ?? "",
           IsActive: tenant.isActive ?? true,
-          LogoFile: tenant.logoFile ?? null,
-          CoverFile: tenant.coverFile ?? null,
         });
+        this.logoUrl = tenant.logoFile?.url ?? null;
+        this.coverUrl = tenant.coverFile?.url ?? null;
+        this.tenantForm.controls.Domain.setValidators(Validators.required);
+        this.tenantForm.controls.Domain.updateValueAndValidity();
         for (const control of EDIT_LOCKED_FIELDS) this.tenantForm.controls[control].disable();
         this.loading = false;
       },

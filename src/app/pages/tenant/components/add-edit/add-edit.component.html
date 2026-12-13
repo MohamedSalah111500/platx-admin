@@ -32,73 +32,112 @@
 
     <div class="card" [formGroup]="tenantForm">
       <div class="card-body">
-        <h5 class="card-title mb-3">{{ 'TENANT_FORM.SECTION.TEACHER' | translate }}</h5>
+        <h5 class="card-title mb-1">{{ 'TENANT_FORM.SECTION.TEACHER' | translate }}</h5>
+        <p class="text-muted mb-3">{{ 'TENANT_FORM.TEACHER_HINT' | translate }}</p>
         <div class="row">
-          <div class="col-lg-6 mb-3">
-            <label class="form-label" for="firstName">{{ 'TENANT_FORM.FIRST_NAME' | translate }} *</label>
-            <input id="firstName" type="text" class="form-control" formControlName="FirstName"
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="firstName">{{ 'TENANT_FORM.FIRST_NAME' | translate }} <span class="text-danger">*</span></label>
+            <input id="firstName" type="text" class="form-control" formControlName="FirstName" autocomplete="off"
+              [placeholder]="'TENANT_FORM.EX_FIRST' | translate"
               [class.is-invalid]="isInvalid(tenantForm.controls.FirstName)" />
             <div class="invalid-feedback">{{ 'TENANT_FORM.FIRST_NAME_REQ' | translate }}</div>
           </div>
-          <div class="col-lg-6 mb-3">
-            <label class="form-label" for="lastName">{{ 'TENANT_FORM.LAST_NAME' | translate }} *</label>
-            <input id="lastName" type="text" class="form-control" formControlName="LastName"
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="lastName">{{ 'TENANT_FORM.LAST_NAME' | translate }} <span class="text-danger">*</span></label>
+            <input id="lastName" type="text" class="form-control" formControlName="LastName" autocomplete="off"
+              [placeholder]="'TENANT_FORM.EX_LAST' | translate"
               [class.is-invalid]="isInvalid(tenantForm.controls.LastName)" />
             <div class="invalid-feedback">{{ 'TENANT_FORM.LAST_NAME_REQ' | translate }}</div>
           </div>
-          <div class="col-lg-6 mb-3">
-            <label class="form-label" for="email">{{ 'TENANT_FORM.EMAIL' | translate }} *</label>
-            <input id="email" type="email" class="form-control" formControlName="Email" dir="ltr"
-              placeholder="example@domain.com" [class.is-invalid]="isInvalid(tenantForm.controls.Email)" />
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="email">{{ 'TENANT_FORM.EMAIL' | translate }} <span class="text-danger">*</span></label>
+            <input id="email" type="email" class="form-control" formControlName="Email" dir="ltr" autocomplete="off"
+              placeholder="teacher@example.com" [class.is-invalid]="isInvalid(tenantForm.controls.Email)" />
             <div class="invalid-feedback">{{ 'TENANT_FORM.EMAIL_INVALID' | translate }}</div>
+            @if (isCreate) {
+            <div class="form-text">{{ 'TENANT_FORM.EMAIL_HINT' | translate }}</div>
+            }
           </div>
-          <div class="col-lg-6 mb-3">
-            <label class="form-label" for="phone">{{ 'TENANT_FORM.PHONE' | translate }} *</label>
-            <input id="phone" type="tel" class="form-control" formControlName="PhoneNumber" dir="ltr"
-              [class.is-invalid]="isInvalid(tenantForm.controls.PhoneNumber)" />
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="phone">{{ 'TENANT_FORM.PHONE' | translate }} <span class="text-danger">*</span></label>
+            <input id="phone" type="tel" class="form-control" formControlName="PhoneNumber" dir="ltr" autocomplete="off"
+              placeholder="+20 100 000 0000" [class.is-invalid]="isInvalid(tenantForm.controls.PhoneNumber)" />
             <div class="invalid-feedback">{{ 'TENANT_FORM.PHONE_REQ' | translate }}</div>
           </div>
         </div>
+      </div>
+    </div>
 
-        <h5 class="card-title mb-3 mt-2">{{ 'TENANT_FORM.SECTION.PLATFORM' | translate }}</h5>
+    <div class="card" [formGroup]="tenantForm">
+      <div class="card-body">
+        <h5 class="card-title mb-1">{{ 'TENANT_FORM.SECTION.PLATFORM' | translate }}</h5>
+        <p class="text-muted mb-3">{{ 'TENANT_FORM.PLATFORM_HINT' | translate }}</p>
         <div class="row">
-          <div class="col-lg-6 mb-3">
-            <label class="form-label" for="title">{{ 'TENANT_FORM.PLATFORM_TITLE' | translate }} *</label>
-            <input id="title" type="text" class="form-control" formControlName="Title"
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="title">{{ 'TENANT_FORM.PLATFORM_TITLE' | translate }} <span class="text-danger">*</span></label>
+            <input id="title" type="text" class="form-control" formControlName="Title" autocomplete="off"
+              [placeholder]="'TENANT_FORM.EX_TITLE' | translate"
               [class.is-invalid]="isInvalid(tenantForm.controls.Title)" />
             <div class="invalid-feedback">{{ 'TENANT_FORM.TITLE_REQ' | translate }}</div>
           </div>
-          <div class="col-lg-6 mb-3">
-            <label class="form-label" for="domain">{{ 'TENANT_FORM.DOMAIN' | translate }} *</label>
-            <input id="domain" type="text" class="form-control" formControlName="Domain" dir="ltr"
-              [class.is-invalid]="isInvalid(tenantForm.controls.Domain)" />
-            <div class="invalid-feedback">{{ 'TENANT_FORM.DOMAIN_REQ' | translate }}</div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="domain">{{ 'TENANT_FORM.DOMAIN' | translate }} <span class="text-danger">*</span></label>
+            <div class="input-group has-validation" dir="ltr">
+              <span class="input-group-text">platx.net/</span>
+              <input id="domain" type="text" class="form-control" formControlName="Domain" autocomplete="off" spellcheck="false"
+                placeholder="my-academy"
+                [class.is-invalid]="isInvalid(tenantForm.controls.Domain) || domainStatus === 'taken'"
+                [class.is-valid]="isCreate && domainStatus === 'available'" />
+              @if (isCreate && domainStatus === 'checking') {
+              <span class="input-group-text"><span class="spinner-border spinner-border-sm text-muted" role="status"></span></span>
+              }
+            </div>
+            @if (domainStatus === 'taken') {
+            <div class="text-danger mt-1">{{ 'TENANT_FORM.DOMAIN_TAKEN' | translate }}</div>
+            } @else if (isInvalid(tenantForm.controls.Domain)) {
+            <div class="text-danger mt-1">
+              {{ (tenantForm.controls.Domain.hasError('required') ? 'TENANT_FORM.DOMAIN_REQ' : 'TENANT_FORM.DOMAIN_PATTERN') | translate }}
+            </div>
+            } @else if (isCreate && domainStatus === 'available') {
+            <div class="text-success mt-1">{{ 'TENANT_FORM.DOMAIN_AVAILABLE' | translate }}</div>
+            } @else if (isCreate) {
+            <div class="form-text">{{ 'TENANT_FORM.DOMAIN_HINT' | translate }}</div>
+            }
           </div>
-          <div class="col-lg-12 mb-3">
+          <div class="col-12 mb-3">
             <label class="form-label" for="description">
               {{ 'TENANT_FORM.DESCRIPTION' | translate }} <span class="text-muted">({{ 'TENANT_FORM.OPTIONAL' | translate }})</span>
             </label>
-            <textarea id="description" rows="2" class="form-control" formControlName="Description"></textarea>
+            <textarea id="description" rows="3" class="form-control" formControlName="Description"
+              [placeholder]="'TENANT_FORM.DESCRIPTION_PLACEHOLDER' | translate"></textarea>
           </div>
-          <div class="col-lg-6 mb-3">
+        </div>
+
+        <h6 class="mb-3">{{ 'TENANT_FORM.SECTION.BRANDING' | translate }}</h6>
+        <div class="row g-4 mb-3">
+          <div class="col-lg-5">
             <label class="form-label">
               {{ 'TENANT_FORM.LOGO_FILE' | translate }} <span class="text-muted">({{ 'TENANT_FORM.OPTIONAL' | translate }})</span>
             </label>
-            <platx-file-upload [imageFile]="tenantForm.controls.LogoFile.value"
-              (fileUploadSuccess)="onFileUploadSuccess('LogoFile', $event)"></platx-file-upload>
+            <platx-tenant-image-field kind="logo" [existingUrl]="logoUrl"
+              (fileChange)="onImageChange('LogoFile', $event)"></platx-tenant-image-field>
           </div>
-          <div class="col-lg-6 mb-3">
+          <div class="col-lg-7">
             <label class="form-label">
               {{ 'TENANT_FORM.COVER_FILE' | translate }} <span class="text-muted">({{ 'TENANT_FORM.OPTIONAL' | translate }})</span>
             </label>
-            <platx-file-upload [imageFile]="tenantForm.controls.CoverFile.value"
-              (fileUploadSuccess)="onFileUploadSuccess('CoverFile', $event)"></platx-file-upload>
+            <platx-tenant-image-field kind="cover" [existingUrl]="coverUrl"
+              (fileChange)="onImageChange('CoverFile', $event)"></platx-tenant-image-field>
           </div>
-          <div class="col-lg-6 mb-1">
-            <label class="form-label d-block">{{ 'TENANT_FORM.IS_ACTIVE' | translate }}</label>
-            <ui-switch [uncheckedLabel]="'TENANT_FORM.INACTIVE' | translate" [checkedLabel]="'TENANT_FORM.ACTIVE' | translate"
-              size="small" formControlName="IsActive"></ui-switch>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-top pt-3">
+          <div>
+            <div class="fw-semibold">{{ 'TENANT_FORM.IS_ACTIVE' | translate }}</div>
+            <div class="text-muted">{{ 'TENANT_FORM.IS_ACTIVE_HINT' | translate }}</div>
           </div>
+          <ui-switch [uncheckedLabel]="'TENANT_FORM.INACTIVE' | translate" [checkedLabel]="'TENANT_FORM.ACTIVE' | translate"
+            size="small" formControlName="IsActive"></ui-switch>
         </div>
       </div>
     </div>
@@ -107,7 +146,7 @@
     <div class="card" [formGroup]="subscriptionForm">
       <div class="card-body">
         <h5 class="card-title mb-1">{{ 'TENANT_FORM.SECTION.SUBSCRIPTION' | translate }}</h5>
-        <p class="text-muted font-size-14 mb-3">{{ 'TENANT_FORM.SUBSCRIPTION_HINT' | translate }}</p>
+        <p class="text-muted mb-3">{{ 'TENANT_FORM.SUBSCRIPTION_HINT' | translate }}</p>
         <div class="row">
           <div class="col-lg-4 mb-3">
             <label class="form-label" for="template">{{ 'TENANT_FORM.TEMPLATE' | translate }}</label>
@@ -147,7 +186,7 @@
     <div class="card" [formGroup]="limitsForm">
       <div class="card-body">
         <h5 class="card-title mb-1">{{ 'TENANT_FORM.SECTION.CAPABILITIES' | translate }}</h5>
-        <p class="text-muted font-size-14 mb-3">{{ 'TENANT_FORM.CAPABILITIES_HINT' | translate }}</p>
+        <p class="text-muted mb-3">{{ 'TENANT_FORM.CAPABILITIES_HINT' | translate }}</p>
 
         <h6 class="section-subtitle">{{ 'TENANT_FORM.LIMITS_TITLE' | translate }}</h6>
         <div class="row">
